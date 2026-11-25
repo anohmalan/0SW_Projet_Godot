@@ -11,9 +11,7 @@ var coeurs := 3
 var invincible := 0.0
 var _player: Player
 
-
 func _ready() -> void:
-	# Les cœurs ne sont remplis qu'une fois par partie : initialiser() ne touche qu'à la vie.
 	coeurs = coeurs_max
 
 
@@ -22,7 +20,6 @@ func perdre_coeur() -> int:
 	coeurs = maxi(coeurs - 1, 0)
 	_player.coeurs_changes.emit(coeurs, coeurs_max)
 	return coeurs
-
 
 func initialiser(player: Player) -> void:
 	_player = player
@@ -46,7 +43,6 @@ func recevoir_degats(quantite: int, origine_x: float = INF, recul: bool = true) 
 		_player.velocity = Vector2(sens * 200.0, -220.0)
 	_player.state_machine.change_state(&"PlayerHurt")
 
-
 ## Renvoie false si le soin est inutile (mort ou vie déjà pleine).
 func soigner(quantite: int) -> bool:
 	if vie == 0 or vie >= vie_max:
@@ -63,10 +59,8 @@ func update(delta: float) -> void:
 		if invincible <= 0.0:
 			_player.visuel.modulate.a = 1.0
 
-
 func activer_invincibilite() -> void:
 	invincible = duree_invincible
-
 
 func arreter_invincibilite() -> void:
 	invincible = 0.0
