@@ -9,6 +9,7 @@ var _suivant := 0
 
 
 func _ready() -> void:
+	add_to_group(&"pools") # compté par le panneau de débogage (F12)
 	for i in taille:
 		var b: Balle = scene_balle.instantiate()
 		add_child(b)
@@ -31,7 +32,7 @@ func tout_desactiver() -> void:
 			b.desactiver()
 
 
-# Pour l'affichage F12 plus tard.
+# Utilisé par le panneau de débogage (F12).
 func nombre_actives() -> int:
 	var n := 0
 	for b in _balles:

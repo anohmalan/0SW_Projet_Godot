@@ -130,6 +130,17 @@ func _brancher_ennemi(ennemi: Enemy) -> void:
 			ajouter_points(ennemi.points))
 
 
+## Données du niveau pour le panneau de débogage (F12).
+func donnees_debogage() -> Dictionary:
+	return {
+		"identifiant": identifiant,
+		"temps": _temps_niveau,
+		"score": _score,
+		"ennemis_vaincus": _ennemis_vaincus,
+		"morts": _morts,
+	}
+
+
 ## Ajoute des points au score de la partie (ennemis, butins via le groupe « niveau »).
 func ajouter_points(points: int) -> void:
 	_score += points

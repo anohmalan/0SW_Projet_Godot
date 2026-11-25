@@ -21,6 +21,7 @@ ApparencePlayer="*uid://c1vvgox4rr12l"
 Parametres="*res://scripts/parametres.gd"
 Progression="*res://scripts/progression.gd"
 Audio="*res://scripts/audio.gd"
+Debogage="*res://scripts/debogage.gd"
 
 [editor_plugins]
 
