@@ -1,14 +1,12 @@
 class_name Drapeau
 extends Area2D
 
-## Drapeau de fin de niveau : le joueur qui le touche termine le niveau.
-## Placé n'importe où au-dessus du sol, il s'y pose tout seul au démarrage.
-
 signal atteint
 
 const COULEUR := Color("#3FE0FF")
 const COULEUR_ATTEINT := Color("#FFD23F")
 
+@export var poser_au_sol := false
 @export var hauteur_mat := 130.0
 @export var largeur_tissu := 52.0
 @export var hauteur_tissu := 34.0
@@ -18,26 +16,22 @@ var _atteint := false
 
 
 func _ready() -> void:
-	add_to_group(&"drapeau") # repéré par la mini-carte
+	add_to_group(&"drapeau")
 	body_entered.connect(_sur_entree)
-	_poser_au_sol.call_deferred()
+	if poser_au_sol:
+		_descendre_au_sol.call_deferred()
 
 
-func _poser_au_sol() -> void:
+func _descendre_au_sol() -> void:
 	Geometrie.poser_au_sol(self)
 
-
-## Rectangle global occupé par le dessin (mât, tissu, halo), avec une petite marge.
 func zone_visible() -> Rect2:
 	var haut := hauteur_mat + 80.0
 	return Rect2(global_position + Vector2(-80.0, -haut), Vector2(80.0 + largeur_tissu + 80.0, haut + 20.0))
 
-
 func _process(delta: float) -> void:
 	_temps += delta
 	queue_redraw()
-
-
 
 func _sur_entree(corps: Node2D) -> void:
 	var player := corps as Player
@@ -57,7 +51,6 @@ func _draw() -> void:
 	draw_rect(Rect2(-12.0, -5.0, 24.0, 5.0), Color(0.12, 0.2, 0.19))
 	draw_line(Vector2.ZERO, Vector2(0.0, -hauteur_mat), Color(0.85, 0.92, 0.9), 4.0)
 	draw_circle(Vector2(0.0, -hauteur_mat), 4.0, couleur)
-	# Tissu qui ondule : l'amplitude augmente vers le bout libre.
 	var haut := PackedVector2Array()
 	var bas := PackedVector2Array()
 	var segments := 10
