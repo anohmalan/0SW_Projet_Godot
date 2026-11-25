@@ -7,11 +7,9 @@ var _selection := {}
 var _cartes_actives: Array = []
 var _cache := {}
 
-
 func initialiser(donnees: SpriterAnimations, ordre_categories: Array) -> void:
 	_donnees = donnees
 	_ordre_categories = ordre_categories.duplicate()
-
 
 func definir_carte(categorie: String, nom_carte: String = "") -> bool:
 	if nom_carte == "":
@@ -24,11 +22,9 @@ func definir_carte(categorie: String, nom_carte: String = "") -> bool:
 	_recalculer()
 	return true
 
-
 func appliquer_apparence(selection: Dictionary) -> void:
 	_selection = selection.duplicate()
 	_recalculer()
-
 
 func variantes(categorie: String) -> Array:
 	var res := []
@@ -37,10 +33,8 @@ func variantes(categorie: String) -> Array:
 			res.append(nom)
 	return res
 
-
 func cartes_actives() -> Array:
 	return _cartes_actives.duplicate()
-
 
 func resoudre(dossier: int, fichier: int) -> Array:
 	var cle := dossier * 1000 + fichier
@@ -59,7 +53,6 @@ func resoudre(dossier: int, fichier: int) -> Array:
 				break
 	_cache[cle] = [d, f]
 	return [d, f]
-
 
 func _recalculer() -> void:
 	_cartes_actives.clear()

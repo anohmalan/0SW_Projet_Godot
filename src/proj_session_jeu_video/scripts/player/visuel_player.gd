@@ -60,10 +60,6 @@ func _ready() -> void:
 
 	jouer("Idle")
 
-
-## Le .scml contient aussi les entités "Effects" (explosion) et "Bullet". L'import en fait
-## des squelettes frères de celui du soldat, aux noms générés (@Skeleton2D@…) qui changent
-## à chaque réimport : on les masque donc par code plutôt que dans la scène.
 func _masquer_autres_entites() -> void:
 	if entite_joueur == null:
 		return
@@ -72,13 +68,10 @@ func _masquer_autres_entites() -> void:
 		if enfant != entite_joueur and enfant is CanvasItem:
 			enfant.visible = false
 
-
-## Un seul matériau sur le Visuel : chaque pièce du squelette Spriter en hérite.
 func _installer_materiau_flash() -> void:
 	_materiau_flash.shader = SHADER_FLASH
 	material = _materiau_flash
 	_heriter_materiau(self)
-
 
 func _heriter_materiau(noeud: Node) -> void:
 	for enfant in noeud.get_children():
@@ -86,8 +79,6 @@ func _heriter_materiau(noeud: Node) -> void:
 			enfant.use_parent_material = true
 		_heriter_materiau(enfant)
 
-
-## Blanchit le soldat d'un coup, puis revient à la normale en `duree` secondes.
 func flasher(couleur: Color = Color.WHITE, duree: float = 0.18) -> void:
 	if _tween_flash:
 		_tween_flash.kill()
@@ -97,9 +88,7 @@ func flasher(couleur: Color = Color.WHITE, duree: float = 0.18) -> void:
 	_tween_flash.tween_property(_materiau_flash, "shader_parameter/intensite", 0.0, duree) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
-
 func jouer(nom: String, relancer: bool = false, depart: float = 0.0) -> void:
-	# Les animations Spriter de saut et de couteau durent 1 s ou plus : on les joue deux fois plus vite.
 	vitesse = 2.0 if nom.begins_with("Jump") or nom.ends_with("Melee") else 1.0
 
 	var nom_importe: String = _imported_adapter.jouer(nom, relancer, depart, vitesse, nom_animation)
@@ -118,7 +107,6 @@ func changer_variante(nom: String) -> void:
 
 
 func position_bouche(bouche_y: float = 0.3) -> Vector2:
-	# Le changement d'arme peut précéder sa customisation différée dans ce tick.
 	_appliquer_customisation_importee()
 	var position: Vector2 = _imported_adapter.position_bouche(bouche_y)
 	return position
