@@ -16,6 +16,15 @@ extends Node2D
 
 const MARGE_EXPLORATION := 32.0 # pixels ajoutés autour de ce que montre la caméra
 
+@export_group("Score")
+## Temps de référence (s) : chaque seconde gagnée en dessous rapporte points_par_seconde.
+@export var temps_reference := 300.0
+@export var points_par_seconde := 10
+@export var points_par_coeur := 300
+@export var bonus_sans_mort := 500
+## Score total à atteindre pour chaque étoile (1, 2 et 3) sur l'écran de fin.
+@export var seuils_etoiles: Array[int] = [2500, 4000, 5000]
+
 @onready var player: Player = $Player
 @onready var pool_balles: PoolBalles = $PoolBalles
 @onready var pool_orbes: PoolBalles = $PoolOrbes
@@ -30,12 +39,15 @@ const MARGE_EXPLORATION := 32.0 # pixels ajoutés autour de ce que montre la cam
 var _temps_niveau := 0.0
 var _ennemis_vaincus := 0
 var _morts := 0
+## Points gagnés en jeu (ennemis, butins), avant les bonus de fin.
+var _score := 0
 
 var _carte_niveau: CarteNiveau
 var _attente_exploration := 0.0
 
 
 func _ready() -> void:
+	add_to_group(&"niveau") # les butins y envoient leurs points
 	Audio.musique(piste_musique)
 	Audio.ambiance(piste_ambiance)
 	player.tir_demande.connect(_on_tir_demande)
@@ -44,6 +56,7 @@ func _ready() -> void:
 	if pixels_nets:
 		_ajuster_zoom_pixels_nets()
 	hud.brancher(player)
+	hud.afficher_score(0, 0)
 	# Une seule image du niveau, partagée par la mini-carte et la grande carte.
 	_carte_niveau = CarteNiveau.new(carte)
 	hud.minimap.configurer(_carte_niveau, player)
@@ -111,7 +124,29 @@ func _zone_du_niveau() -> Rect2:
 
 func _brancher_ennemi(ennemi: Enemy) -> void:
 	ennemi.tir_demande.connect(_on_tir_ennemi)
-	ennemi.est_mort.connect(func() -> void: _ennemis_vaincus += 1)
+	ennemi.est_mort.connect(func() -> void:
+		if ennemi.tue_par_joueur:
+			_ennemis_vaincus += 1
+			ajouter_points(ennemi.points))
+
+
+## Ajoute des points au score de la partie (ennemis, butins via le groupe « niveau »).
+func ajouter_points(points: int) -> void:
+	_score += points
+	hud.afficher_score(_score, points)
+
+
+## Score final : points de jeu + bonus. Sans victoire, seuls les points de jeu comptent.
+func _calculer_score(victoire: bool) -> Dictionary:
+	var detail := {"points": _score, "bonus_temps": 0, "bonus_coeurs": 0, "bonus_sans_mort": 0}
+	if victoire:
+		detail["bonus_temps"] = maxi(0, int((temps_reference - _temps_niveau) * points_par_seconde))
+		detail["bonus_coeurs"] = player.sante.coeurs * points_par_coeur
+		detail["bonus_sans_mort"] = bonus_sans_mort if _morts == 0 else 0
+	detail["total"] = detail["points"] + detail["bonus_temps"] + detail["bonus_coeurs"] + detail["bonus_sans_mort"]
+	detail["seuils"] = seuils_etoiles
+	detail["etoiles"] = EtoilesNote.nombre_etoiles(detail["total"], seuils_etoiles) if victoire else 0
+	return detail
 
 
 func _on_tir_demande(position_tir: Vector2, direction: Vector2, arme: Arme) -> void:
@@ -123,8 +158,10 @@ func _on_tir_ennemi(position_tir: Vector2, direction: Vector2, arme: Arme) -> vo
 
 
 func _on_drapeau_atteint() -> void:
-	var records: Dictionary = Progression.enregistrer_victoire(identifiant, _temps_niveau, _morts, _ennemis_vaincus)
-	ecran_fin.afficher(_temps_niveau, _ennemis_vaincus, _morts, true, records)
+	var score := _calculer_score(true)
+	var records: Dictionary = Progression.enregistrer_victoire(
+		identifiant, _temps_niveau, _morts, _ennemis_vaincus, score["total"], score["etoiles"])
+	ecran_fin.afficher(_temps_niveau, _ennemis_vaincus, _morts, true, records, score)
 
 
 ## Chaque mort coûte un cœur. S'il en reste, le joueur réapparaît là où il se tenait en
@@ -133,7 +170,7 @@ func _on_player_est_mort() -> void:
 	_morts += 1
 	var restants := player.sante.perdre_coeur()
 	if restants <= 0:
-		ecran_fin.afficher(_temps_niveau, _ennemis_vaincus, _morts, false)
+		ecran_fin.afficher(_temps_niveau, _ennemis_vaincus, _morts, false, {}, _calculer_score(false))
 		return
 	pool_balles.tout_desactiver()
 	pool_orbes.tout_desactiver()

@@ -28,6 +28,8 @@ enum Comportement { TIREUR, KAMIKAZE, SENTINELLE }
 @export var hauteur_vol := 90.0      # altitude visée au-dessus du joueur
 @export var delai_attaque := 1.6
 @export var degats_contact := 10
+## Points rapportés au joueur s'il tue cet ennemi.
+@export var points := 100
 
 @export_group("Butin")
 @export var scene_butin: PackedScene = preload("res://scenes/butin.tscn")
@@ -52,6 +54,8 @@ var position_depart := Vector2.ZERO
 var temps_depuis_attaque := 99.0
 var arme: Arme
 var _temps := 0.0
+## Faux si l'ennemi est mort sans l'aide du joueur (kamikaze qui explose).
+var tue_par_joueur := true
 var _materiau_flash := ShaderMaterial.new()
 var _tween_flash: Tween
 
@@ -129,6 +133,8 @@ func exploser() -> void:
 	if player != null and distance_joueur(player) <= rayon_explosion:
 		player.recevoir_degats(degats_explosion, global_position.x)
 	vie = 0
+	# Autodestruction : ne compte ni comme ennemi vaincu ni pour le score.
+	tue_par_joueur = false
 	desactiver_collisions()
 	barre_vie.cacher()
 	lacher_butin()

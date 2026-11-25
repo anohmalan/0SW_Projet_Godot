@@ -14,3 +14,4 @@ portee_detection = 480.0
 portee_attaque = 450.0
 delai_attaque = 1.1
 chance_butin = 0.9
+points = 250

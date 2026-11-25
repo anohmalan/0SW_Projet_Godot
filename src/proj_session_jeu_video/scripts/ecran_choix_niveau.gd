@@ -115,14 +115,20 @@ func _creer_carte(niveau: Dictionary, debloque: bool) -> Button:
 	return carte
 
 
-## Ligne de progression sous le nom : « TERMINÉ · Record 1:23 · 0 mort », ou vide.
+## Progression sous le nom : « TERMINÉ · Record 1:23 · 0 mort » et le meilleur score, ou vide.
 func _texte_progression(identifiant: String) -> String:
 	if not Progression.est_termine(identifiant):
 		return " "
 	var records: Dictionary = Progression.records(identifiant)
 	var morts := int(records.get("moins_de_morts", 0))
-	return "TERMINÉ · Record %s · %d mort%s" % [
+	var texte := "TERMINÉ · Record %s · %d mort%s" % [
 		Progression.formater_temps(float(records.get("meilleur_temps", 0.0))), morts, "s" if morts > 1 else ""]
+	if records.has("meilleur_score"):
+		texte += "
+Meilleur score : %s" % EcranVictoire.formater_points(int(records["meilleur_score"]))
+	if records.has("etoiles"):
+		texte += " · %d/3 étoiles" % int(records["etoiles"])
+	return texte
 
 
 ## Aperçu en direct : la scène du monde rendue dans un SubViewport, cadrée sur ses tuiles.

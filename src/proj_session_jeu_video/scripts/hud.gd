@@ -1,7 +1,7 @@
 class_name HUD
 extends CanvasLayer
 
-## Affiche la vie, l'arme et les munitions du joueur à partir de ses signaux.
+## Affiche la vie, l'arme, les munitions et les cœurs du joueur, le score et des messages.
 
 const COULEUR_PLEINE := Color("#00D995")
 const COULEUR_CRITIQUE := Color("#FF3355")
@@ -16,12 +16,17 @@ const COULEUR_TEXTE := Color("#F1F5DF")
 @onready var minimap: Minimap = %Minimap
 @onready var _message: Label = %Message
 @onready var _coeurs: CoeursHUD = %Coeurs
+@onready var _score: Label = %Score
+@onready var _gain: Label = %GainScore
 
 var _style_vie: StyleBoxFlat
 var _vie_precedente := -1
 var _tween_vie: Tween
 var _tween_flash: Tween
 var _tween_message: Tween
+var _tween_score: Tween
+var _tween_gain: Tween
+var _position_gain := Vector2.ZERO
 
 
 func _ready() -> void:
@@ -29,6 +34,31 @@ func _ready() -> void:
 	_style_vie = _barre_vie.get_theme_stylebox("fill").duplicate()
 	_barre_vie.add_theme_stylebox_override("fill", _style_vie)
 	_message.modulate.a = 0.0
+	_gain.modulate.a = 0.0
+	_position_gain = _gain.position
+
+
+## Met à jour le score ; un gain positif s'affiche en « +N » qui monte et s'efface.
+func afficher_score(score: int, gain: int) -> void:
+	_score.text = "SCORE  %s" % EcranVictoire.formater_points(score)
+	if gain <= 0:
+		return
+	# Petit « coup » sur le score.
+	_score.pivot_offset = _score.size * 0.5
+	if _tween_score:
+		_tween_score.kill()
+	_score.scale = Vector2.ONE * 1.2
+	_tween_score = create_tween()
+	_tween_score.tween_property(_score, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	# « +N » qui monte en s'effaçant.
+	_gain.text = "+%s" % EcranVictoire.formater_points(gain)
+	if _tween_gain:
+		_tween_gain.kill()
+	_gain.position = _position_gain
+	_gain.modulate.a = 1.0
+	_tween_gain = create_tween().set_parallel(true)
+	_tween_gain.tween_property(_gain, "position:y", _position_gain.y - 14.0, 0.8)
+	_tween_gain.tween_property(_gain, "modulate:a", 0.0, 0.8).set_delay(0.3)
 
 
 ## Message bref au centre-haut de l'écran (ex. « Point de passage activé »).

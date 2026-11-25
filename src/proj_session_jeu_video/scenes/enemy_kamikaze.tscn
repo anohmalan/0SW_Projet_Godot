@@ -13,3 +13,4 @@ vie_max = 20
 portee_detection = 340.0
 portee_attaque = 55.0
 chance_butin = 0.3
+points = 150

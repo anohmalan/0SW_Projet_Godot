@@ -47,6 +47,20 @@ static func style(fond: Color, bordure: Color, illumine: bool) -> StyleBoxFlat:
 	return resultat
 
 
+## Navigation en boucle de gauche à droite entre des boutons alignés.
+static func chainer_focus_horizontal(boutons: Array[Button]) -> void:
+	for i in boutons.size():
+		var bouton := boutons[i]
+		var precedent := boutons[posmod(i - 1, boutons.size())]
+		var suivant := boutons[(i + 1) % boutons.size()]
+		bouton.focus_neighbor_left = bouton.get_path_to(precedent)
+		bouton.focus_neighbor_right = bouton.get_path_to(suivant)
+		bouton.focus_previous = bouton.get_path_to(precedent)
+		bouton.focus_next = bouton.get_path_to(suivant)
+		bouton.focus_neighbor_top = bouton.get_path()
+		bouton.focus_neighbor_bottom = bouton.get_path()
+
+
 ## Navigation en boucle de haut en bas entre des boutons empilés.
 static func chainer_focus_vertical(boutons: Array[Button]) -> void:
 	for i in boutons.size():

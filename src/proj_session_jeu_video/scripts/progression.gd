@@ -2,7 +2,7 @@ extends Node
 
 ## Progression du joueur, sauvegardée dans user://progression.cfg. Autoload « Progression ».
 ## Pour chaque niveau (identifiant libre, ex. "niveau_1") : terminé ou non, et ses records
-## (meilleur temps, moins de morts, plus d'ennemis vaincus).
+## (meilleur temps, moins de morts, plus d'ennemis vaincus, meilleur score).
 
 const CHEMIN := "user://progression.cfg"
 const SECTION_NIVEAUX := "niveaux"
@@ -31,8 +31,10 @@ func est_debloque(index: int, identifiants: Array) -> bool:
 
 
 ## Enregistre une victoire et renvoie, pour l'écran de fin, les anciens records et ceux battus :
-## { ancien_temps, nouveau_temps (bool), nouveau_morts (bool), nouveau_ennemis (bool), premiere_fois (bool) }
-func enregistrer_victoire(identifiant: String, temps: float, morts: int, ennemis: int) -> Dictionary:
+## { ancien_temps, ancien_score, nouveau_temps, nouveau_morts, nouveau_ennemis, nouveau_score (bool),
+##   premiere_fois (bool) }
+func enregistrer_victoire(identifiant: String, temps: float, morts: int, ennemis: int,
+		score: int = 0, etoiles: int = 0) -> Dictionary:
 	var ancien: Dictionary = _niveaux.get(identifiant, {})
 	var premiere_fois := not bool(ancien.get("termine", false))
 	var resultat := {
@@ -41,12 +43,16 @@ func enregistrer_victoire(identifiant: String, temps: float, morts: int, ennemis
 		"nouveau_temps": premiere_fois or temps < float(ancien.get("meilleur_temps", INF)),
 		"nouveau_morts": premiere_fois or morts < int(ancien.get("moins_de_morts", 1 << 30)),
 		"nouveau_ennemis": premiere_fois or ennemis > int(ancien.get("plus_d_ennemis", -1)),
+		"ancien_score": int(ancien.get("meilleur_score", -1)),
+		"nouveau_score": premiere_fois or score > int(ancien.get("meilleur_score", -1)),
 	}
 	_niveaux[identifiant] = {
 		"termine": true,
 		"meilleur_temps": temps if resultat["nouveau_temps"] else float(ancien["meilleur_temps"]),
 		"moins_de_morts": morts if resultat["nouveau_morts"] else int(ancien["moins_de_morts"]),
 		"plus_d_ennemis": ennemis if resultat["nouveau_ennemis"] else int(ancien["plus_d_ennemis"]),
+		"meilleur_score": score if resultat["nouveau_score"] else int(ancien.get("meilleur_score", 0)),
+		"etoiles": maxi(etoiles, int(ancien.get("etoiles", 0))),
 	}
 	_enregistrer()
 	return resultat

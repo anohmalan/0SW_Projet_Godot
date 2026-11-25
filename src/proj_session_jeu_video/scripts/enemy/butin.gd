@@ -5,6 +5,8 @@ extends CharacterBody2D
 
 enum Type { SOIN, MUNITIONS_POMPE, MUNITIONS_SNIPER }
 
+## Points rapportés par un butin ramassé (transmis au niveau via le groupe « niveau »).
+const POINTS := 25
 const QUANTITES := { Type.SOIN: 20, Type.MUNITIONS_POMPE: 6, Type.MUNITIONS_SNIPER: 3 }
 const INDEX_ARME := { Type.MUNITIONS_POMPE: 1, Type.MUNITIONS_SNIPER: 2 } # voir Arme.catalogue()
 const POIDS := { Type.SOIN: 4, Type.MUNITIONS_POMPE: 3, Type.MUNITIONS_SNIPER: 2 }
@@ -70,12 +72,14 @@ func _appliquer(player: Player) -> bool:
 		var soigne := player.sante.soigner(QUANTITES[type])
 		if soigne:
 			Audio.jouer("soin")
+			get_tree().call_group(&"niveau", &"ajouter_points", POINTS)
 		return soigne
 	var i: int = INDEX_ARME[type]
 	if player.arsenal.munitions[i] >= player.arsenal.armes[i].munitions_max:
 		return false
 	player.ajouter_munitions(i, QUANTITES[type])
 	Audio.jouer("munitions")
+	get_tree().call_group(&"niveau", &"ajouter_points", POINTS)
 	return true
 
 
