@@ -19,4 +19,4 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _retour_menu() -> void:
-	get_tree().change_scene_to_file(SCENE_MENU_PRINCIPAL)
+	Chargement.aller_a(SCENE_MENU_PRINCIPAL)

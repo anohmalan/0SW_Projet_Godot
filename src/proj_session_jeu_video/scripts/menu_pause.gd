@@ -78,14 +78,13 @@ func _fermer_reglages() -> void:
 	_reglages.grab_focus()
 
 
+## Le jeu reste en pause pendant le fondu ; Chargement le relance une fois l'écran noir.
 func _recommencer_niveau() -> void:
-	get_tree().paused = false
 	Audio.attenuer_musique(false)
-	get_tree().reload_current_scene()
+	Chargement.recharger()
 
 
 func _retour_menu_principal() -> void:
-	get_tree().paused = false
 	Audio.attenuer_musique(false)
-	get_tree().change_scene_to_file(SCENE_MENU_PRINCIPAL)
+	Chargement.aller_a(SCENE_MENU_PRINCIPAL)
 

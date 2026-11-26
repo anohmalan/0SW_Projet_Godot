@@ -101,11 +101,6 @@ func _process(_delta: float) -> void:
 		_programmer_customisation_importee()
 
 
-func changer_variante(nom: String) -> void:
-	var position_actuelle: float = _imported_adapter.position_animation_ms()
-	jouer(nom, true, position_actuelle)
-
-
 func position_bouche(bouche_y: float = 0.3) -> Vector2:
 	_appliquer_customisation_importee()
 	var position: Vector2 = _imported_adapter.position_bouche(bouche_y)
@@ -128,6 +123,7 @@ func variantes(categorie: String) -> Array:
 
 
 func _appliquer_customisation() -> void:
+	_imported_adapter.oublier_customisation()
 	_programmer_customisation_importee()
 
 

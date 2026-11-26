@@ -15,6 +15,9 @@ var _bouche_y := 0.3
 var _sprites_importes: Array[Sprite2D] = []
 var _infos_par_chemin := {}
 var _textures_cache := {}
+## Texture posée par la personnalisation sur chaque sprite. Si l'animation ne l'a pas
+## remplacée depuis, le sprite est déjà à jour : on le saute (appelé à chaque image).
+var _textures_posees := {}
 
 func initialiser(
 		prefixe_lib_anim: String,
@@ -62,11 +65,6 @@ func jouer(nom: String, relancer: bool, depart: float, vitesse: float, nom_anima
 		_animation_player.advance(0.0)
 	return nom_anim
 
-func position_animation_ms() -> float:
-	if _animation_player == null:
-		return 0.0
-	return _animation_player.current_animation_position * 1000.0
-
 func position_bouche(bouche_y: float) -> Vector2:
 	_bouche_y = bouche_y
 	if not _actualiser_point_bouche():
@@ -83,12 +81,21 @@ func _actualiser_point_bouche() -> bool:
 	_point_bouche_noeud.position = rect.position + Vector2(rect.size.x, rect.size.y * _bouche_y)
 	return true
 
+## À appeler quand la sélection change : tous les sprites seront retraités.
+func oublier_customisation() -> void:
+	_textures_posees.clear()
+
+
 func appliquer_customisation_importee(resoudre: Callable) -> void:
 	if _entite_importee_joueur == null:
 		return
+	var modifie := false
 	for sprite in _sprites_importes:
 		if sprite == null or sprite.texture == null:
 			continue
+		if _textures_posees.get(sprite) == sprite.texture:
+			continue
+		modifie = true
 		var source: Dictionary = _source_sprite(sprite)
 		if source.is_empty():
 			continue
@@ -103,13 +110,15 @@ func appliquer_customisation_importee(resoudre: Callable) -> void:
 		if texture_cible == null:
 			continue
 		sprite.texture = texture_cible
+		_textures_posees[sprite] = texture_cible
 		if String(_loader.dossiers[res_array[0]]["nom"]) == "head gear":
 			var pivot: Vector2 = cible_info["pivot"]
 			sprite.offset = Vector2(
 				-pivot.x * texture_cible.get_width(),
 				-pivot.y * texture_cible.get_height()
 			)
-	_actualiser_point_bouche()
+	if modifie:
+		_actualiser_point_bouche()
 
 func _echouer(message: String) -> bool:
 	last_error = message

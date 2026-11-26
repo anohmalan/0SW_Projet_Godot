@@ -1,0 +1,10 @@
+[gd_resource type="TileSet" format=3 uid="uid://cwn2f6iuvrc4f"]
+
+[ext_resource type="Texture2D" uid="uid://8v4021sqypsq" path="res://assets/tuiles/niveau_2_rendu.png" id="1_tunnel"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_grille"]
+texture = ExtResource("1_tunnel")
+0:0/0 = 0
+
+[resource]
+sources/0 = SubResource("TileSetAtlasSource_grille")

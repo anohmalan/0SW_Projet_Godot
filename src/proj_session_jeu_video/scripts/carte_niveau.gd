@@ -50,10 +50,14 @@ func _construire() -> void:
 		return
 	var image := Image.create(cases.size.x, cases.size.y, false, Image.FORMAT_RGBA8)
 	image.fill(Color.TRANSPARENT)
-	var a_physique := calque.tile_set.get_physics_layers_count() > 0
+	var tuiles := calque.tile_set
+	var a_physique := tuiles.get_physics_layers_count() > 0
 	for cellule in calque.get_used_cells():
-		var donnees := calque.get_cell_tile_data(cellule)
-		var solide := a_physique and donnees != null and donnees.get_collision_polygons_count(0) > 0
+		var solide := false
+		# Une case peut viser une source retirée du TileSet : on la traite alors comme décor.
+		if a_physique and tuiles.has_source(calque.get_cell_source_id(cellule)):
+			var donnees := calque.get_cell_tile_data(cellule)
+			solide = donnees != null and donnees.get_collision_polygons_count(0) > 0
 		image.set_pixelv(cellule - cases.position, COULEUR_SOLIDE if solide else COULEUR_DECOR)
 	_marquer_corps_statiques(image)
 	texture = ImageTexture.create_from_image(image)
