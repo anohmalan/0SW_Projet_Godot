@@ -136,15 +136,6 @@ func _actualiser_focus_choix() -> void:
 			"focus", _style_carte(fond, bordure, true)
 		)
 
-# func _ajouter_choix(carte: String, texte: String, groupe: ButtonGroup) -> void:
-# 	var bouton := Button.new()
-# 	bouton.text = texte
-# 	bouton.custom_minimum_size = Vector2(150, 70)
-# 	bouton.toggle_mode = true
-# 	bouton.button_group = groupe
-# 	bouton.button_pressed = _selection.get(_categorie, "") == carte
-# 	bouton.pressed.connect(_choisir.bind(_categorie, carte))
-# 	_grille.add_child(bouton)
 
 func _choisir(categorie: String, carte: String) -> void:
 	if carte.is_empty():
@@ -341,10 +332,8 @@ func _sauvegarder_et_quitter() -> void:
 	_retour_menu()
 
 func _retour_menu() -> void:
-	var erreur := get_tree().change_scene_to_file(
-		"res://scenes/menu_principal.tscn"
-	)
-	if erreur != OK:
+	var erreur := Chargement.aller_a("res://scenes/menu_principal.tscn")
+	if erreur != OK and erreur != ERR_BUSY:
 		_fermer_confirmation()
 
 
