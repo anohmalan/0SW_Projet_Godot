@@ -1,15 +1,10 @@
 extends Node
 
-## Données pour le débogage (autoload « Debogage »). F12 fait défiler trois modes :
-##   0. éteint
-##   1. panneau de données (performance, joueur, niveau, projectiles, ennemis)
-##   2. panneau + dessins dans le monde (portées et vision des ennemis, vitesse du joueur,
-##      dernière position sûre)
-## Fonctionne aussi pendant la pause, pour inspecter une situation figée.
+## Données pour le débogage  F12
 
 enum Mode { ETEINT, PANNEAU, PANNEAU_ET_MONDE }
 
-const INTERVALLE_TEXTE := 0.1 # secondes entre deux mises à jour du texte
+const INTERVALLE_TEXTE := 0.1 
 const MAX_ENNEMIS_LISTES := 8
 const COULEUR_DETECTION := Color(1.0, 0.85, 0.2, 0.35)
 const COULEUR_ATTAQUE := Color(1.0, 0.3, 0.3, 0.45)
@@ -24,6 +19,8 @@ var _panneau: PanelContainer
 var _texte: Label
 var _dessin: Node2D
 var _attente := 0.0
+var _memoire_min := INF
+var _memoire_max := 0.0
 
 
 func _ready() -> void:
@@ -38,13 +35,24 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	var touche := event as InputEventKey
-	if touche != null and touche.pressed and not touche.echo and touche.physical_keycode == KEY_F12:
-		mode = ((mode + 1) % Mode.size()) as Mode
-		_appliquer_mode()
-		get_viewport().set_input_as_handled()
+	if touche == null or not touche.pressed or touche.echo:
+		return
+	match touche.physical_keycode:
+		KEY_F12:
+			mode = ((mode + 1) % Mode.size()) as Mode
+			_appliquer_mode()
+			get_viewport().set_input_as_handled()
+		KEY_F3, KEY_F4:
+			var niveau := get_tree().get_first_node_in_group(&"niveau")
+			if niveau != null and niveau.has_method("forcer_fin"):
+				niveau.forcer_fin(touche.physical_keycode == KEY_F3)
+				get_viewport().set_input_as_handled()
 
 
 func _process(delta: float) -> void:
+	var memoire := Performance.get_monitor(Performance.MEMORY_STATIC)
+	_memoire_min = minf(_memoire_min, memoire)
+	_memoire_max = maxf(_memoire_max, memoire)
 	if mode == Mode.ETEINT:
 		return
 	_attente -= delta
@@ -59,11 +67,15 @@ func _appliquer_mode() -> void:
 	_calque.visible = mode != Mode.ETEINT
 	_dessin.visible = mode == Mode.PANNEAU_ET_MONDE
 	_attente = 0.0
-	set_process(mode != Mode.ETEINT)
 	_dessin.queue_redraw()
+	# Boîtes de collision de Godot : l'option est lue au moment de dessiner chaque forme.
+	var tree := get_tree()
+	tree.debug_collisions_hint = mode == Mode.PANNEAU_ET_MONDE
+	for forme in tree.root.find_children("*", "CollisionShape2D", true, false) 			+ tree.root.find_children("*", "CollisionPolygon2D", true, false):
+		(forme as CanvasItem).queue_redraw()
 
 
-# --- Panneau -----------------------------------------------------------------
+# --- Panneau ------
 
 func _construire_panneau() -> void:
 	_calque = CanvasLayer.new()
@@ -90,13 +102,15 @@ func _construire_panneau() -> void:
 
 func _texte_donnees() -> String:
 	var l: PackedStringArray = []
-	l.append("DÉBOGAGE  (F12 : %s)" % ["", "panneau", "panneau + monde"][mode])
-	l.append("FPS %d   image %.1f ms   nœuds %d   objets %d   mémoire %.1f Mo" % [
+	l.append("DÉBOGAGE  (F12 : %s)   F3 / F4 : fin gagnante / perdante" % ["", "panneau", "panneau + monde"][mode])
+	l.append("FPS %d   image %.1f ms   nœuds %d   objets %d" % [
 		Engine.get_frames_per_second(),
 		Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0,
 		Performance.get_monitor(Performance.OBJECT_NODE_COUNT),
-		Performance.get_monitor(Performance.OBJECT_COUNT),
-		Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0])
+		Performance.get_monitor(Performance.OBJECT_COUNT)])
+	l.append("Mémoire  actuelle %.1f Mo   min %.1f Mo   max %.1f Mo" % [
+		Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0,
+		_memoire_min / 1048576.0, _memoire_max / 1048576.0])
 	var scene := get_tree().current_scene
 	l.append("Scène : %s%s" % [scene.name if scene else "?", "   [PAUSE]" if get_tree().paused else ""])
 
@@ -116,6 +130,8 @@ func _texte_donnees() -> String:
 		if not arsenal.armes.is_empty():
 			var m := arsenal.munitions[arsenal.index_arme]
 			l.append("  arme %s   munitions %s" % [arsenal.armes[arsenal.index_arme].nom, "∞" if m < 0 else str(m)])
+		l.append("  jetpack %.2f / %.2f s%s" % [player.jetpack.carburant, player.jetpack.carburant_max,
+			"   EN MARCHE" if player.jetpack.en_marche else ""])
 		l.append("  dernière position sûre (%d, %d)" % [player.derniere_position_sure.x, player.derniere_position_sure.y])
 
 	var niveau := get_tree().get_first_node_in_group(&"niveau")
@@ -150,7 +166,7 @@ func _texte_donnees() -> String:
 	return "\n".join(l)
 
 
-# --- Dessins dans le monde ---------------------------------------------------
+# --- Dessins dans le monde ----------
 
 func _dessiner_monde() -> void:
 	if mode != Mode.PANNEAU_ET_MONDE:

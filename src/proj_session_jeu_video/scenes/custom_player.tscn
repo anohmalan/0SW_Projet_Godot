@@ -151,7 +151,7 @@ theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 3
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 36
-text = "CUSTOMISE TON SOLDAT"
+text = "PERSONNALISE TON SOLDAT"
 
 [node name="Contenu" type="HBoxContainer" parent="Marge/Colonne" unique_id=896565569]
 layout_mode = 2

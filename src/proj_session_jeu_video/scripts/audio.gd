@@ -7,6 +7,8 @@ extends Node
 ##   un fondu enchaîné ; relancer la même piste ne la redémarre pas.
 ## - Ambiance : Audio.ambiance("jungle_insectes") lit assets/audio/ambiance/<nom>.wav en boucle,
 ##   sous la musique et sur le bus Effets.
+## - Ctrl+M (clavier) ou R3 (clic du stick droit, manette) coupe ou rétablit le son partout
+##   (même en pause), avec une courte notification.
 ## Tourne pendant la pause (process_mode = Always) pour les sons des menus.
 
 const DOSSIER_EFFETS := "res://assets/audio/effets/"
@@ -39,6 +41,9 @@ var _ambiance := ""
 var _tween_ambiance: Tween
 var _attenue := false
 
+var _notification: Label
+var _tween_notification: Tween
+
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -67,6 +72,49 @@ func _ready() -> void:
 # --- Effets ------------------------------------------------------------------
 
 ## Joue un effet. Avec une position, il est placé dans le monde (atténué selon la distance).
+## Raccourci sourdine : Ctrl+M au clavier, R3 à la manette. Traité dans _input, donc avant
+## la grande carte (M seul l'ouvre, dans _unhandled_input).
+func _input(event: InputEvent) -> void:
+	if not _est_raccourci_sourdine(event):
+		return
+	get_viewport().set_input_as_handled()
+	Parametres.definir_sourdine(not Parametres.sourdine)
+	_notifier("Son coupé  (Ctrl+M / R3)" if Parametres.sourdine else "Son rétabli  (Ctrl+M / R3)")
+
+
+func _est_raccourci_sourdine(event: InputEvent) -> bool:
+	var touche := event as InputEventKey
+	if touche != null:
+		return touche.pressed and not touche.echo and touche.physical_keycode == KEY_M 			and touche.is_command_or_control_pressed()
+	var bouton := event as InputEventJoypadButton
+	return bouton != null and bouton.pressed and bouton.button_index == JOY_BUTTON_RIGHT_STICK
+
+
+func _notifier(texte: String) -> void:
+	if _notification == null:
+		var calque := CanvasLayer.new()
+		calque.layer = 60
+		add_child(calque)
+		_notification = Label.new()
+		_notification.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+		_notification.grow_horizontal = Control.GROW_DIRECTION_BOTH
+		_notification.offset_top = 24.0
+		_notification.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_notification.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_notification.add_theme_font_size_override("font_size", 22)
+		_notification.add_theme_color_override("font_color", Color("#F1F5DF"))
+		_notification.add_theme_color_override("font_outline_color", Color("#073A32"))
+		_notification.add_theme_constant_override("outline_size", 6)
+		calque.add_child(_notification)
+	_notification.text = texte
+	_notification.modulate.a = 1.0
+	if _tween_notification != null:
+		_tween_notification.kill()
+	_tween_notification = create_tween()
+	_tween_notification.tween_interval(1.2)
+	_tween_notification.tween_property(_notification, "modulate:a", 0.0, 0.4)
+
+
 func jouer(nom: String, position: Vector2 = Vector2.INF, volume_db: float = 0.0,
 		variation: float = -1.0) -> void:
 	var flux: AudioStream = _effets.get(nom)

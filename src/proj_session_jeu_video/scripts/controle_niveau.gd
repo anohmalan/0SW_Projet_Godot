@@ -183,6 +183,15 @@ func _on_drapeau_atteint() -> void:
 	ecran_fin.afficher(_temps_niveau, _ennemis_vaincus, _morts, true, records, score, niveau_suivant)
 
 
+## Touche de test (F3 / F4, voir Debogage) : affiche directement la fin gagnante ou perdante,
+## sans enregistrer de record.
+func forcer_fin(victoire: bool) -> void:
+	if ecran_fin.visible:
+		return
+	ecran_fin.afficher(_temps_niveau, _ennemis_vaincus, _morts, victoire, {}, _calculer_score(victoire),
+		niveau_suivant if victoire else "")
+
+
 ## Chaque mort coûte un cœur. S'il en reste, le joueur réapparaît là où il se tenait en
 ## dernier sur le décor ; le niveau (ennemis, butins) reste tel quel. Sinon : Game Over.
 func _on_player_est_mort() -> void:

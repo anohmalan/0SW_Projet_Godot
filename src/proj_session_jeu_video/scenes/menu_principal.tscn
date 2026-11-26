@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://b30rfggr6tg3y" path="res://assets/menu/icon_helmet.svg" id="8_icon_helmet"]
 [ext_resource type="Texture2D" uid="uid://dehickb5tjkdx" path="res://assets/menu/icon_settings.svg" id="9_icon_settings"]
 [ext_resource type="Texture2D" uid="uid://nv2c3y1828sm" path="res://assets/menu/icon_exit.svg" id="10_icon_exit"]
+[ext_resource type="Texture2D" path="res://assets/menu/icon_help.svg" id="11_icon_help"]
 
 [sub_resource type="Theme" id="Theme_iep14"]
 
@@ -109,29 +110,36 @@ alignment = 1
 
 [node name="Jouer" type="Button" parent="Marge/Colonne/Actions" unique_id=75889132]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(205, 70)
+custom_minimum_size = Vector2(190, 70)
 layout_mode = 2
 theme = SubResource("Theme_iep14")
 text = "Jouer"
 icon = ExtResource("7_icon_play")
 
+[node name="Instructions" type="Button" parent="Marge/Colonne/Actions" unique_id=1867240513]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 70)
+layout_mode = 2
+text = "Instructions"
+icon = ExtResource("11_icon_help")
+
 [node name="Customisation" type="Button" parent="Marge/Colonne/Actions" unique_id=1729213222]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(205, 70)
+custom_minimum_size = Vector2(190, 70)
 layout_mode = 2
 text = "Soldat"
 icon = ExtResource("8_icon_helmet")
 
 [node name="Reglages" type="Button" parent="Marge/Colonne/Actions" unique_id=1738125901]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(205, 70)
+custom_minimum_size = Vector2(190, 70)
 layout_mode = 2
 text = "Réglages"
 icon = ExtResource("9_icon_settings")
 
 [node name="Quitter" type="Button" parent="Marge/Colonne/Actions" unique_id=1643663068]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(205, 70)
+custom_minimum_size = Vector2(190, 70)
 layout_mode = 2
 text = "Quitter"
 icon = ExtResource("10_icon_exit")

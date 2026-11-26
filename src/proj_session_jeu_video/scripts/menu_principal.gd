@@ -7,6 +7,7 @@ extends Control
 @onready var _jouer: Button = %Jouer
 @onready var _customisation: Button = %Customisation
 @onready var _reglages: Button = %Reglages
+@onready var _instructions: Button = %Instructions
 @onready var _quitter: Button = %Quitter
 @onready var _statut: Label = %StatutMenu
 
@@ -29,10 +30,13 @@ func _ready() -> void:
 	_reglages.pressed.connect(
 		_ouvrir_scene.bind("res://scenes/reglages.tscn")
 	)
+	_instructions.pressed.connect(
+		_ouvrir_scene.bind("res://scenes/instructions.tscn")
+	)
 	_quitter.pressed.connect(_quitter_jeu)
 
 	var boutons: Array[Button] = [
-		_jouer, _customisation, _reglages, _quitter
+		_jouer, _instructions, _customisation, _reglages, _quitter
 	]
 
 	for index in range(boutons.size()):
@@ -77,8 +81,8 @@ func _process(delta: float) -> void:
 
 
 func _ouvrir_scene(chemin: String) -> void:
-	var erreur := get_tree().change_scene_to_file(chemin)
-	if erreur != OK:
+	var erreur := Chargement.aller_a(chemin)
+	if erreur != OK and erreur != ERR_BUSY:
 		_statut.text = "Impossible d'ouvrir la scène : " + error_string(erreur)
 		push_error("%s — %s" % [_statut.text, chemin])
 

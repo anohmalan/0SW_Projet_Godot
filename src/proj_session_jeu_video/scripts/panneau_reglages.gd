@@ -3,6 +3,8 @@ extends PanelContainer
 
 ## Panneau de réglages réutilisable (menu principal et menu pause) :
 ## plein écran, volumes, sourdine et configuration des touches.
+## Deux colonnes côte à côte (son et affichage | touches) ; la taille du panneau suit celle
+## de l'écran et la liste des touches défile, pour que tout tienne à l'écran.
 
 signal fermer_demande
 
@@ -25,18 +27,40 @@ var _capture := {}
 ## Heure (ms) du dernier son d'aperçu, pour ne pas en jouer un à chaque cran du curseur.
 var _dernier_apercu := 0
 const INTERVALLE_APERCU_MS := 120
+## Taille maximale du panneau et marge gardée autour, sur les petits écrans.
+const TAILLE_MAX := Vector2(1080, 540)
+const MARGE_ECRAN := 32.0
 
 
 func _ready() -> void:
 	add_theme_stylebox_override("panel", _style_panneau())
 	var colonne := VBoxContainer.new()
-	colonne.add_theme_constant_override("separation", 14)
+	colonne.add_theme_constant_override("separation", 12)
 	add_child(colonne)
+	colonne.add_child(_titre("RÉGLAGES", 28))
 
-	colonne.add_child(_titre("RÉGLAGES", 30))
-	colonne.add_child(_section_son_affichage())
-	colonne.add_child(_titre("TOUCHES", 22))
-	colonne.add_child(_section_touches())
+	var corps := HBoxContainer.new()
+	corps.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	corps.add_theme_constant_override("separation", 24)
+	colonne.add_child(corps)
+
+	var gauche := VBoxContainer.new()
+	gauche.add_theme_constant_override("separation", 10)
+	gauche.add_child(_sous_titre("SON ET AFFICHAGE"))
+	gauche.add_child(_section_son_affichage())
+	corps.add_child(gauche)
+
+	var separateur := ColorRect.new()
+	separateur.color = Color(COULEUR_BORDURE, 0.45)
+	separateur.custom_minimum_size.x = 2
+	corps.add_child(separateur)
+
+	var droite := VBoxContainer.new()
+	droite.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	droite.add_theme_constant_override("separation", 10)
+	droite.add_child(_sous_titre("TOUCHES"))
+	droite.add_child(_section_touches())
+	corps.add_child(droite)
 
 	var actions := HBoxContainer.new()
 	actions.alignment = BoxContainer.ALIGNMENT_END
@@ -45,17 +69,30 @@ func _ready() -> void:
 	reinitialiser.pressed.connect(Parametres.reinitialiser_touches)
 	actions.add_child(reinitialiser)
 	_bouton_retour = _bouton("Retour")
+	_bouton_retour.custom_minimum_size.x = 140
 	_bouton_retour.pressed.connect(func() -> void: fermer_demande.emit())
 	actions.add_child(_bouton_retour)
 	colonne.add_child(actions)
 
 	Parametres.touches_changees.connect(_rafraichir_touches)
+	# La case suit aussi le raccourci (Ctrl+M / R3) pendant que le panneau est ouvert.
+	Parametres.sourdine_changee.connect(_sourdine.set_pressed_no_signal)
+	get_viewport().size_changed.connect(_ajuster_taille)
+	_ajuster_taille()
 	rafraichir()
+
+
+## Le panneau occupe au plus TAILLE_MAX, et jamais plus que l'écran moins une marge.
+func _ajuster_taille() -> void:
+	var ecran := get_viewport().get_visible_rect().size - Vector2.ONE * MARGE_ECRAN * 2.0
+	custom_minimum_size = TAILLE_MAX.min(ecran)
 
 
 func _exit_tree() -> void:
 	if Parametres.touches_changees.is_connected(_rafraichir_touches):
 		Parametres.touches_changees.disconnect(_rafraichir_touches)
+	if Parametres.sourdine_changee.is_connected(_sourdine.set_pressed_no_signal):
+		Parametres.sourdine_changee.disconnect(_sourdine.set_pressed_no_signal)
 
 
 ## Remet les contrôles à jour depuis Parametres et place le focus en haut.
@@ -73,10 +110,6 @@ func rafraichir() -> void:
 
 func donner_focus() -> void:
 	_plein_ecran.grab_focus()
-
-
-func est_en_capture() -> bool:
-	return not _capture.is_empty()
 
 
 # --- Construction ------------------------------------------------------------
@@ -125,7 +158,7 @@ func _section_son_affichage() -> Control:
 
 	_sortie_audio = OptionButton.new()
 	_sortie_audio.clip_text = true
-	_sortie_audio.custom_minimum_size.x = 240
+	_sortie_audio.custom_minimum_size.x = 160
 	Audio.brancher_bouton(_sortie_audio)
 	_sortie_audio.item_selected.connect(func(index: int) -> void:
 		Parametres.definir_sortie_audio(_sortie_audio.get_item_metadata(index)))
@@ -150,7 +183,7 @@ func _remplir_sorties_audio() -> void:
 
 func _section_touches() -> Control:
 	var defilement := ScrollContainer.new()
-	defilement.custom_minimum_size = Vector2(0, 230)
+	defilement.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	defilement.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	defilement.follow_focus = true
 
@@ -167,12 +200,13 @@ func _section_touches() -> Control:
 
 	for action in Parametres.ACTIONS_MODIFIABLES:
 		var nom := _etiquette(Parametres.NOMS_ACTIONS.get(action, String(action)))
-		nom.custom_minimum_size.x = 160
+		nom.custom_minimum_size.x = 140
 		grille.add_child(nom)
 		_boutons_touches[action] = {}
 		for peripherique in [Parametres.Peripherique.CLAVIER, Parametres.Peripherique.MANETTE]:
 			var bouton := _bouton("")
-			bouton.custom_minimum_size = Vector2(190, 0)
+			bouton.custom_minimum_size = Vector2(170, 0)
+			bouton.add_theme_font_size_override("font_size", 15)
 			bouton.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			bouton.clip_text = true
 			bouton.pressed.connect(_demarrer_capture.bind(action, peripherique, bouton))
@@ -183,10 +217,24 @@ func _section_touches() -> Control:
 
 func _ajouter_ligne(grille: GridContainer, texte: String, controle: Control, valeur: Control) -> void:
 	var etiquette := _etiquette(texte)
-	etiquette.custom_minimum_size.x = 160
+	etiquette.custom_minimum_size.x = 120
 	grille.add_child(etiquette)
 	controle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	controle.focus_mode = Control.FOCUS_ALL
+	# Focus discret et arrondi, aux couleurs du menu (au lieu du cadre blanc par défaut).
+	var focus := StyleBoxFlat.new()
+	focus.draw_center = false
+	focus.border_color = COULEUR_ACCENT
+	focus.set_border_width_all(2)
+	focus.set_corner_radius_all(8)
+	focus.set_expand_margin_all(4)
+	controle.add_theme_stylebox_override("focus", focus)
+	if controle is OptionButton:
+		for etat in ["normal", "hover", "pressed"]:
+			controle.add_theme_stylebox_override(etat, _style_bouton(
+				COULEUR_FOND if etat == "normal" else Color("#10574B"), COULEUR_BORDURE, false))
+		controle.add_theme_color_override("font_color", COULEUR_TEXTE)
+		controle.add_theme_font_size_override("font_size", 16)
 	grille.add_child(controle)
 	grille.add_child(valeur if valeur != null else Control.new())
 
@@ -262,6 +310,12 @@ func _titre(texte: String, taille: int) -> Label:
 	return titre
 
 
+func _sous_titre(texte: String) -> Label:
+	var titre := _etiquette(texte, COULEUR_ACCENT)
+	titre.add_theme_font_size_override("font_size", 16)
+	return titre
+
+
 func _etiquette(texte: String, couleur: Color = COULEUR_TEXTE) -> Label:
 	var etiquette := Label.new()
 	etiquette.text = texte
@@ -277,7 +331,7 @@ func _curseur() -> HSlider:
 	curseur.min_value = 0.0
 	curseur.max_value = 100.0
 	curseur.step = 5.0
-	curseur.custom_minimum_size = Vector2(240, 24)
+	curseur.custom_minimum_size = Vector2(160, 24)
 	curseur.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	return curseur
 

@@ -80,20 +80,30 @@ Les signaux du joueur et ses méthodes `recevoir_degats`, `ajouter_munitions` et
 
 ## 5. Contrôles
 
-Les touches se modifient dans **Réglages → Touches**.
+Les touches se modifient dans **Réglages → Touches**. L'écran **Instructions** du menu principal les affiche à jour. Les noms de boutons de manette sont ceux d'une manette PlayStation.
 
 | Action | Clavier / souris | Manette |
 |---|---|---|
-| Se déplacer | `A` / `D` | Croix ou stick gauche |
-| Viser haut / s'accroupir | `W` / `S` | Croix ou stick gauche |
-| Sauter | `Espace` | `A` |
-| Tirer | `0` (pavé numérique) ou clic gauche | Gâchette droite |
-| Corps à corps | `F` ou clic droit | `X` |
-| Arme suivante / précédente | `→` / `←` | `RB` / `LB` |
-| Grande carte | `M` | `Select` (Back) |
-| Pause | `P` | `Start` |
-| Retour (menus) | `R` | `B` |
-| Panneau de débogage | `F12` | — |
+| Se déplacer | `A` / `D` | Croix directionnelle (Dir. ← →) ou stick gauche |
+| S'accroupir | `S` | Dir. ↓ ou stick gauche ↓ |
+| Sauter | `Espace` | Croix |
+| Jetpack (en l'air) | maintenir `Espace` | maintenir Croix |
+| Vol libre (en vol) | — | stick droit (direction et angle du soldat) |
+| Tirer | `Pavé 0` ou clic gauche | R2 |
+| Couteau (corps à corps) | `F` ou clic droit | Carré |
+| Arme suivante / précédente | `→` / `←` | R1 / L1 |
+| Grande carte | `M` | Créer |
+| Pause | `P` | Options |
+| Retour (menus) | `R` | Rond |
+
+### Raccourcis
+
+| Touche | Effet |
+|---|---|
+| `P` | Mettre en pause (menu : reprendre, recommencer, réglages, menu principal) |
+| `Ctrl` + `M` (manette : R3) | Couper / rétablir le son, partout dans le jeu |
+| `F12` | Données de débogage : panneau (FPS, mémoire actuelle / min / max, joueur, ennemis), puis dessins (boîtes de collision, vecteurs de vitesse, vision des ennemis) |
+| `F3` / `F4` | Aller directement à la scène de fin gagnante / perdante |
 
 ## 6. Niveaux
 
@@ -107,5 +117,9 @@ Chaque niveau donne un **score** (ennemis, temps, cœurs restants, bonus sans mo
 ## 7. Exporter le jeu
 
 1. Dans Godot : **Éditeur → Gérer les modèles d'exportation**, télécharger les modèles de la version utilisée.
-2. **Projet → Exporter**, choisir le préréglage **Windows Desktop**, puis **Exporter le projet**.
-3. L'exécutable est créé dans `builds/windows/` (dossier ignoré par Git).
+2. **Projet → Exporter**, choisir un préréglage, puis **Exporter le projet** :
+   - **Linux (borne arcade)** : crée `builds/linux/OperationDrapeaux.x86_64` ;
+   - **Windows Desktop** : crée `builds/windows/OperationDrapeaux.exe`.
+3. Le dossier `builds/` est ignoré par Git.
+
+Sur la borne, rendre le fichier exécutable si besoin : `chmod +x OperationDrapeaux.x86_64`.

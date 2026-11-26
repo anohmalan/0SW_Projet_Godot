@@ -4,6 +4,8 @@ extends Node
 ## dans user://parametres.cfg. Autoload « Parametres ».
 
 signal touches_changees
+## Émis quand la sourdine change (case des réglages ou raccourci Ctrl+M / R3).
+signal sourdine_changee(actif: bool)
 
 const CHEMIN := "user://parametres.cfg"
 
@@ -30,7 +32,7 @@ const NOMS_ACTIONS := {
 const NOMS_BOUTONS_MANETTE := {
 	0: "Croix", 1: "Rond", 2: "Carré", 3: "Triangle", 4: "Créer", 5: "PS",
 	6: "Options", 7: "L3", 8: "R3", 9: "L1", 10: "R1",
-	11: "Croix dir. ↑", 12: "Croix dir. ↓", 13: "Croix dir. ←", 14: "Croix dir. →",
+	11: "Dir. ↑", 12: "Dir. ↓", 13: "Dir. ←", 14: "Dir. →",
 }
 const NOMS_AXES_MANETTE := {
 	0: ["Stick G ←", "Stick G →"], 1: ["Stick G ↑", "Stick G ↓"],
@@ -56,6 +58,7 @@ func _ready() -> void:
 	_charger()
 	appliquer_audio()
 	appliquer_affichage()
+	_ajouter_validation_manette()
 	# Brancher une manette (ex. DualSense en USB) ajoute une carte son que Windows peut choisir
 	# par défaut : on réimpose alors la sortie choisie par le joueur.
 	Input.joy_connection_changed.connect(func(_appareil: int, _connecte: bool) -> void:
@@ -86,6 +89,7 @@ func definir_sourdine(actif: bool) -> void:
 	sourdine = actif
 	appliquer_audio()
 	enregistrer()
+	sourdine_changee.emit(actif)
 
 
 func definir_sortie_audio(nom: String) -> void:
@@ -125,6 +129,17 @@ func appliquer_affichage() -> void:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	elif not plein_ecran and est_plein_ecran:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+
+
+## Dans Godot 4.7, « ui_accept » (valider un bouton d'interface) ne contient que des touches
+## du clavier : on y ajoute le bouton du bas de la manette (Croix), pour valider dans tous
+## les menus (choix du niveau, pause, écran de fin, réglages…).
+func _ajouter_validation_manette() -> void:
+	var croix := InputEventJoypadButton.new()
+	croix.device = -1
+	croix.button_index = JOY_BUTTON_A
+	if not InputMap.action_has_event(&"ui_accept", croix):
+		InputMap.action_add_event(&"ui_accept", croix)
 
 
 func _regler_bus(nom: StringName, valeur: float) -> void:
@@ -208,8 +223,26 @@ static func normaliser(evenement: InputEvent) -> InputEvent:
 	return null
 
 
+## Noms français des touches spéciales (Godot les nomme en anglais : « Space », « Right »…).
+const NOMS_TOUCHES := {
+	KEY_SPACE: "Espace", KEY_ENTER: "Entrée", KEY_KP_ENTER: "Entrée (pavé)", KEY_ESCAPE: "Échap",
+	KEY_TAB: "Tab", KEY_BACKSPACE: "Retour arr.", KEY_SHIFT: "Maj", KEY_CTRL: "Ctrl", KEY_ALT: "Alt",
+	KEY_CAPSLOCK: "Verr. maj", KEY_INSERT: "Inser", KEY_DELETE: "Suppr", KEY_HOME: "Début",
+	KEY_END: "Fin", KEY_PAGEUP: "Page ↑", KEY_PAGEDOWN: "Page ↓",
+	KEY_LEFT: "←", KEY_RIGHT: "→", KEY_UP: "↑", KEY_DOWN: "↓",
+	KEY_KP_0: "Pavé 0", KEY_KP_1: "Pavé 1", KEY_KP_2: "Pavé 2", KEY_KP_3: "Pavé 3", KEY_KP_4: "Pavé 4",
+	KEY_KP_5: "Pavé 5", KEY_KP_6: "Pavé 6", KEY_KP_7: "Pavé 7", KEY_KP_8: "Pavé 8", KEY_KP_9: "Pavé 9",
+	KEY_KP_ADD: "Pavé +", KEY_KP_SUBTRACT: "Pavé -", KEY_KP_MULTIPLY: "Pavé ×", KEY_KP_DIVIDE: "Pavé ÷",
+	KEY_KP_PERIOD: "Pavé .",
+}
+
+
 static func nom_evenement(evenement: InputEvent) -> String:
 	if evenement is InputEventKey:
+		# Touches spéciales : nom français, d'après la position physique (indépendant du verr. num.).
+		var physique: Key = evenement.physical_keycode if evenement.physical_keycode != KEY_NONE else evenement.keycode
+		if NOMS_TOUCHES.has(physique):
+			return NOMS_TOUCHES[physique]
 		var code: Key = evenement.physical_keycode
 		if code != KEY_NONE:
 			code = DisplayServer.keyboard_get_keycode_from_physical(code)

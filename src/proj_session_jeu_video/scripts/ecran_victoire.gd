@@ -1,7 +1,7 @@
 class_name EcranVictoire
 extends CanvasLayer
 
-## Écran de fin de niveau : « Niveau terminé » (victoire) ou « Game Over » (plus de cœurs).
+## Écran de fin de niveau : « Niveau terminé » (victoire) ou « Mission échouée » (plus de cœurs).
 ## Deux blocs côte à côte (Partie / Score), puis les boutons sur une ligne : l'écran reste
 ## compact et tient sur l'écran du jeu.
 
@@ -27,17 +27,19 @@ var _scene_suivante := ""
 @onready var _rejouer: Button = %Rejouer
 @onready var _niveaux: Button = %Niveaux
 @onready var _menu_principal: Button = %MenuPrincipal
+@onready var _quitter: Button = %Quitter
 
 
 func _ready() -> void:
 	visible = false
-	for bouton in [_suivant, _rejouer, _niveaux, _menu_principal]:
+	for bouton in [_suivant, _rejouer, _niveaux, _menu_principal, _quitter]:
 		StyleMenu.styliser_bouton(bouton, 18, 0.0)
 		Audio.brancher_bouton(bouton)
 	_suivant.pressed.connect(func() -> void: _changer_scene(_scene_suivante))
 	_rejouer.pressed.connect(_changer_scene.bind(""))
 	_niveaux.pressed.connect(_changer_scene.bind(SCENE_CHOIX_NIVEAU))
 	_menu_principal.pressed.connect(_changer_scene.bind(SCENE_MENU_PRINCIPAL))
+	_quitter.pressed.connect(func() -> void: get_tree().quit())
 
 
 ## records : résultat de Progression.enregistrer_victoire() (vide pour un Game Over).
@@ -45,13 +47,13 @@ func _ready() -> void:
 ## niveau_suivant : scène du niveau suivant ; si renseigné (et victoire), bouton « Niveau suivant ».
 func afficher(temps: float, ennemis_vaincus: int, morts: int, victoire: bool = true,
 		records: Dictionary = {}, score: Dictionary = {}, niveau_suivant: String = "") -> void:
-	_titre.text = "NIVEAU TERMINÉ" if victoire else "GAME OVER"
+	_titre.text = "NIVEAU TERMINÉ" if victoire else "MISSION ÉCHOUÉE"
 	_titre.add_theme_color_override("font_color", COULEUR_VICTOIRE if victoire else COULEUR_DEFAITE)
 	_rejouer.text = "Rejouer" if victoire else "Réessayer"
 	_scene_suivante = niveau_suivant if victoire and ResourceLoader.exists(niveau_suivant) else ""
 	_suivant.visible = not _scene_suivante.is_empty()
 	var boutons: Array[Button] = []
-	for bouton in [_suivant, _rejouer, _niveaux, _menu_principal]:
+	for bouton in [_suivant, _rejouer, _niveaux, _menu_principal, _quitter]:
 		if bouton.visible:
 			boutons.append(bouton)
 	StyleMenu.chainer_focus_horizontal(boutons)
@@ -135,11 +137,10 @@ func _vider(conteneur: Node) -> void:
 
 ## Chemin vide : recharge le niveau en cours.
 func _changer_scene(chemin: String) -> void:
-	get_tree().paused = false
 	if chemin.is_empty():
-		get_tree().reload_current_scene()
+		Chargement.recharger()
 	else:
-		get_tree().change_scene_to_file(chemin)
+		Chargement.aller_a(chemin)
 
 
 ## 12450 → « 12 450 » (espace comme séparateur de milliers).

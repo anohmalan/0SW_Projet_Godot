@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://biopt84v10yqs"]
 
 [ext_resource type="Texture2D" uid="uid://bsfaleh2fjdh0" path="res://assets/menu/Champ de bataille sous les lueurs émeraude.png" id="1_jvvkr"]
+[ext_resource type="Script" path="res://scripts/arriere_plan_menu.gd" id="2_fond"]
 
 [node name="arriere_plan_menu" type="Node2D" unique_id=28243250]
+script = ExtResource("2_fond")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2054443959]
 position = Vector2(578, 339.25)
