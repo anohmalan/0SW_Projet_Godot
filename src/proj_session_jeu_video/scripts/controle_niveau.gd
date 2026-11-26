@@ -1,7 +1,15 @@
+class_name ControleNiveau
 extends Node2D
+
+## Contrôleur commun à tous les niveaux (racine de niveau_1.tscn, niveau_2.tscn…) : tirs,
+## morts et cœurs, score, cartes, fin de niveau. Chaque niveau règle ses propres valeurs.
 
 ## Identifiant du niveau dans la progression sauvegardée (doit correspondre à l'écran de choix).
 @export var identifiant := "niveau_1"
+## TileMapLayer du niveau (sert aux cartes et aux limites de la caméra).
+@export var chemin_carte: NodePath = ^"WorldNiveau1/TileMapLayer"
+## Scène ouverte par « Niveau suivant » sur l'écran de victoire (vide : pas de bouton).
+@export_file("*.tscn") var niveau_suivant := ""
 ## Piste de assets/audio/musique jouée pendant le niveau.
 @export var piste_musique := "niveau_1"
 ## Ambiance de assets/audio/ambiance jouée sous la musique (vide : aucune).
@@ -29,7 +37,7 @@ const MARGE_EXPLORATION := 32.0 # pixels ajoutés autour de ce que montre la cam
 @onready var pool_balles: PoolBalles = $PoolBalles
 @onready var pool_orbes: PoolBalles = $PoolOrbes
 @onready var conteneur_ennemis: Node2D = $Ennemis
-@onready var carte: TileMapLayer = $WorldNiveau1/TileMapLayer
+@onready var carte: TileMapLayer = get_node(chemin_carte)
 @onready var hud: HUD = $HUD
 @onready var drapeau: Drapeau = $Drapeau
 @onready var ecran_fin: EcranVictoire = $EcranVictoire
@@ -172,7 +180,7 @@ func _on_drapeau_atteint() -> void:
 	var score := _calculer_score(true)
 	var records: Dictionary = Progression.enregistrer_victoire(
 		identifiant, _temps_niveau, _morts, _ennemis_vaincus, score["total"], score["etoiles"])
-	ecran_fin.afficher(_temps_niveau, _ennemis_vaincus, _morts, true, records, score)
+	ecran_fin.afficher(_temps_niveau, _ennemis_vaincus, _morts, true, records, score, niveau_suivant)
 
 
 ## Chaque mort coûte un cœur. S'il en reste, le joueur réapparaît là où il se tenait en

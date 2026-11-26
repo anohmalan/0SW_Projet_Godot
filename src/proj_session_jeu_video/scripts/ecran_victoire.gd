@@ -12,6 +12,8 @@ const COULEUR_DEFAITE := Color("#FF3355")
 const COULEUR_RECORD := Color(1.0, 0.86, 0.25)
 const COULEUR_DISCRETE := Color(0.6, 0.75, 0.7)
 
+var _scene_suivante := ""
+
 @onready var _contenu: Control = $Centre
 @onready var _titre: Label = %Titre
 @onready var _etoiles: EtoilesNote = %Etoiles
@@ -21,6 +23,7 @@ const COULEUR_DISCRETE := Color(0.6, 0.75, 0.7)
 @onready var _grille_score: GridContainer = %GrilleScore
 @onready var _total: Label = %Total
 @onready var _record: Label = %Record
+@onready var _suivant: Button = %Suivant
 @onready var _rejouer: Button = %Rejouer
 @onready var _niveaux: Button = %Niveaux
 @onready var _menu_principal: Button = %MenuPrincipal
@@ -28,11 +31,10 @@ const COULEUR_DISCRETE := Color(0.6, 0.75, 0.7)
 
 func _ready() -> void:
 	visible = false
-	var boutons: Array[Button] = [_rejouer, _niveaux, _menu_principal]
-	for bouton in boutons:
+	for bouton in [_suivant, _rejouer, _niveaux, _menu_principal]:
 		StyleMenu.styliser_bouton(bouton, 18, 0.0)
 		Audio.brancher_bouton(bouton)
-	StyleMenu.chainer_focus_horizontal(boutons)
+	_suivant.pressed.connect(func() -> void: _changer_scene(_scene_suivante))
 	_rejouer.pressed.connect(_changer_scene.bind(""))
 	_niveaux.pressed.connect(_changer_scene.bind(SCENE_CHOIX_NIVEAU))
 	_menu_principal.pressed.connect(_changer_scene.bind(SCENE_MENU_PRINCIPAL))
@@ -40,11 +42,19 @@ func _ready() -> void:
 
 ## records : résultat de Progression.enregistrer_victoire() (vide pour un Game Over).
 ## score : détail du score (points, bonus_temps, bonus_coeurs, bonus_sans_mort, total).
+## niveau_suivant : scène du niveau suivant ; si renseigné (et victoire), bouton « Niveau suivant ».
 func afficher(temps: float, ennemis_vaincus: int, morts: int, victoire: bool = true,
-		records: Dictionary = {}, score: Dictionary = {}) -> void:
+		records: Dictionary = {}, score: Dictionary = {}, niveau_suivant: String = "") -> void:
 	_titre.text = "NIVEAU TERMINÉ" if victoire else "GAME OVER"
 	_titre.add_theme_color_override("font_color", COULEUR_VICTOIRE if victoire else COULEUR_DEFAITE)
 	_rejouer.text = "Rejouer" if victoire else "Réessayer"
+	_scene_suivante = niveau_suivant if victoire and ResourceLoader.exists(niveau_suivant) else ""
+	_suivant.visible = not _scene_suivante.is_empty()
+	var boutons: Array[Button] = []
+	for bouton in [_suivant, _rejouer, _niveaux, _menu_principal]:
+		if bouton.visible:
+			boutons.append(bouton)
+	StyleMenu.chainer_focus_horizontal(boutons)
 	var premiere_fois: bool = records.get("premiere_fois", false)
 	_sous_titre.text = "Premier passage réussi !" if premiere_fois else ""
 	_sous_titre.visible = premiere_fois
@@ -63,7 +73,7 @@ func afficher(temps: float, ennemis_vaincus: int, morts: int, victoire: bool = t
 	Audio.jouer("victoire" if victoire else "game_over")
 	_contenu.modulate.a = 0.0
 	create_tween().tween_property(_contenu, "modulate:a", 1.0, 0.4)
-	_rejouer.grab_focus()
+	boutons[0].grab_focus()
 
 
 func _remplir_partie(temps: float, ennemis: int, morts: int, records: Dictionary) -> void:

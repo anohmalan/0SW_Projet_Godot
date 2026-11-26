@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cyi3x6geyxjpi"
-path="res://.godot/imported/bg_new.png-e4e14c65f8121b92ee523d002cd9d7b1.ctex"
+uid="uid://dauqcdkjj2s73"
+path="res://.godot/imported/tunnel_king.png-963e9a6eaf1f57ef3b800d0d05e1529c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bg_new.png"
-dest_files=["res://.godot/imported/bg_new.png-e4e14c65f8121b92ee523d002cd9d7b1.ctex"]
+source_file="res://assets/tunnel_king.png"
+dest_files=["res://.godot/imported/tunnel_king.png-963e9a6eaf1f57ef3b800d0d05e1529c.ctex"]
 
 [params]
 

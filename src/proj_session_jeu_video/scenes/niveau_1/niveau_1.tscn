@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b8bfrc2yg18uv" path="res://scenes/player.tscn" id="2_lhb2u"]
 [ext_resource type="Script" uid="uid://cmmo2ppgt5b04" path="res://scripts/pool_balles.gd" id="3_lhb2u"]
 [ext_resource type="PackedScene" uid="uid://dhl8ra2bf3oj6" path="res://scenes/balle.tscn" id="4_balle"]
-[ext_resource type="Script" uid="uid://b7u2lsnyrbjy8" path="res://scripts/niveau_1/controle_niveau_1.gd" id="5_controle"]
+[ext_resource type="Script" uid="uid://b7u2lsnyrbjy8" path="res://scripts/controle_niveau.gd" id="5_controle"]
 [ext_resource type="PackedScene" uid="uid://lrii55565dve" path="res://scenes/enemy.tscn" id="6_enemy"]
 [ext_resource type="PackedScene" path="res://scenes/orbe_ennemi.tscn" id="7_orbe"]
 [ext_resource type="PackedScene" path="res://scenes/enemy_kamikaze.tscn" id="8_kamikaze"]
@@ -18,6 +18,7 @@
 
 [node name="Niveau1" type="Node2D" unique_id=689121013]
 script = ExtResource("5_controle")
+niveau_suivant = "res://scenes/niveau_2/niveau_2.tscn"
 
 [node name="Parallaxe" parent="." unique_id=1696757178 instance=ExtResource("15_parallaxe")]
 

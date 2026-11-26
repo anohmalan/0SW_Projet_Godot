@@ -55,6 +55,7 @@ func _construire() -> void:
 		var donnees := calque.get_cell_tile_data(cellule)
 		var solide := a_physique and donnees != null and donnees.get_collision_polygons_count(0) > 0
 		image.set_pixelv(cellule - cases.position, COULEUR_SOLIDE if solide else COULEUR_DECOR)
+	_marquer_corps_statiques(image)
 	texture = ImageTexture.create_from_image(image)
 
 	_brouillard = Image.create(cases.size.x, cases.size.y, false, Image.FORMAT_RGBA8)
@@ -62,6 +63,33 @@ func _construire() -> void:
 	_explore.resize(cases.size.x * cases.size.y)
 	_explore.fill(0)
 	texture_brouillard = ImageTexture.create_from_image(_brouillard)
+
+
+## Murs faits de StaticBody2D + CollisionShape2D rectangulaires (ex. niveau 2) : leurs cases
+## sont colorées comme des murs, au même titre que les tuiles qui ont une collision.
+func _marquer_corps_statiques(image: Image) -> void:
+	var monde := calque.get_parent()
+	if monde == null:
+		return
+	for corps in monde.find_children("*", "StaticBody2D", true, false):
+		for noeud in corps.find_children("*", "CollisionShape2D", true, false):
+			var forme := noeud as CollisionShape2D
+			var rectangle := forme.shape as RectangleShape2D
+			if rectangle == null or forme.disabled:
+				continue
+			# Les 4 coins en coordonnées du monde, puis en cases (gère rotation et échelle).
+			var demi := rectangle.size * 0.5
+			var mini_c := Vector2(INF, INF)
+			var maxi_c := Vector2(-INF, -INF)
+			for coin in [Vector2(-demi.x, -demi.y), Vector2(demi.x, -demi.y), Vector2(demi.x, demi.y), Vector2(-demi.x, demi.y)]:
+				var c := en_cases(forme.global_transform * coin)
+				mini_c = mini_c.min(c)
+				maxi_c = maxi_c.max(c)
+			var debut := Vector2i(mini_c.floor()).clamp(Vector2i.ZERO, cases.size)
+			var fin := Vector2i(maxi_c.ceil()).clamp(Vector2i.ZERO, cases.size)
+			for y in range(debut.y, fin.y):
+				for x in range(debut.x, fin.x):
+					image.set_pixel(x, y, COULEUR_SOLIDE)
 
 
 # --- Brouillard de guerre ----------------------------------------------------

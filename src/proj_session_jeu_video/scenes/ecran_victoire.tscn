@@ -159,6 +159,11 @@ layout_mode = 2
 alignment = 1
 theme_override_constants/separation = 12
 
+[node name="Suivant" type="Button" parent="Centre/Panneau/Colonne/Boutons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Niveau suivant"
+
 [node name="Rejouer" type="Button" parent="Centre/Panneau/Colonne/Boutons"]
 unique_name_in_owner = true
 layout_mode = 2

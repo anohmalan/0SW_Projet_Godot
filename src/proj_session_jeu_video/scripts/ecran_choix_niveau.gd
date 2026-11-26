@@ -17,9 +17,9 @@ const NIVEAUX := [
 	{
 		"id": "niveau_2",
 		"nom": "NIVEAU 2",
-		"sous_titre": "Bientôt disponible",
-		"scene": "",
-		"apercu": "",
+		"sous_titre": "Les tunnels du roi",
+		"scene": "res://scenes/niveau_2/niveau_2.tscn",
+		"apercu": "res://scenes/niveau_2/world_niveau_2.tscn",
 	},
 ]
 

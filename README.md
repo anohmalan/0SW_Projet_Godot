@@ -78,11 +78,34 @@ Les signaux du joueur et ses méthodes `recevoir_degats`, `ajouter_munitions` et
 3. Il atteint le drapeau de niveau : **victoire** (avec badge étoile si le temps cible est respecté).
 4. Si ses points de vie tombent à zéro : **défaite**.
 
-## 5. Contrôles *(pas fini)*
+## 5. Contrôles
 
-| Touche | Action |
-|---|---|
-| `Espace` `A` `D` | Déplacer le soldat |
-| `0` | Tirer
-| `R` | Relancer la simulation |
-| `Échap` | Quitter |
+Les touches se modifient dans **Réglages → Touches**.
+
+| Action | Clavier / souris | Manette |
+|---|---|---|
+| Se déplacer | `A` / `D` | Croix ou stick gauche |
+| Viser haut / s'accroupir | `W` / `S` | Croix ou stick gauche |
+| Sauter | `Espace` | `A` |
+| Tirer | `0` (pavé numérique) ou clic gauche | Gâchette droite |
+| Corps à corps | `F` ou clic droit | `X` |
+| Arme suivante / précédente | `→` / `←` | `RB` / `LB` |
+| Grande carte | `M` | `Select` (Back) |
+| Pause | `P` | `Start` |
+| Retour (menus) | `R` | `B` |
+| Panneau de débogage | `F12` | — |
+
+## 6. Niveaux
+
+| Niveau | Nom | Particularités |
+|---|---|---|
+| 1 | Niveau 1 | Plateformes mobiles, chutes à grande hauteur, parallaxe de jour. |
+| 2 | Les tunnels du roi | Réseau de tunnels, corniches métalliques pour monter d'un étage à l'autre. |
+
+Chaque niveau donne un **score** (ennemis, temps, cœurs restants, bonus sans mort) et une **note sur trois étoiles**. Le record et le meilleur score de chaque niveau sont sauvegardés.
+
+## 7. Exporter le jeu
+
+1. Dans Godot : **Éditeur → Gérer les modèles d'exportation**, télécharger les modèles de la version utilisée.
+2. **Projet → Exporter**, choisir le préréglage **Windows Desktop**, puis **Exporter le projet**.
+3. L'exécutable est créé dans `builds/windows/` (dossier ignoré par Git).
