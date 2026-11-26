@@ -15,6 +15,8 @@
 [ext_resource type="Script" path="res://scripts/player/camera_player.gd" id="13_camera"]
 [ext_resource type="Script" path="res://scripts/player/States/player_crouch.gd" id="14_crouch"]
 [ext_resource type="Script" path="res://scripts/player/States/player_melee.gd" id="15_melee"]
+[ext_resource type="Script" path="res://scripts/player/jetpack_player.gd" id="16_jetpack"]
+[ext_resource type="Script" path="res://scripts/player/States/player_fly.gd" id="17_fly"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_melee"]
 size = Vector2(64, 90)
@@ -58,6 +60,10 @@ player = NodePath("../..")
 script = ExtResource("7_fall")
 player = NodePath("../..")
 
+[node name="PlayerFly" type="Node" parent="StateMachine" unique_id=1802274615 node_paths=PackedStringArray("player")]
+script = ExtResource("17_fly")
+player = NodePath("../..")
+
 [node name="PlayerFire" type="Node" parent="StateMachine" unique_id=650034456 node_paths=PackedStringArray("player")]
 script = ExtResource("8_fire")
 player = NodePath("../..")
@@ -92,3 +98,7 @@ script = ExtResource("11_arsenal")
 
 [node name="Vie" type="Node" parent="." unique_id=2090986627]
 script = ExtResource("12_vie")
+
+[node name="Jetpack" type="Node2D" parent="." unique_id=1460221873]
+position = Vector2(-14, -62)
+script = ExtResource("16_jetpack")

@@ -7,6 +7,7 @@ signal tir_demande(position: Vector2, direction: Vector2, arme: Arme)
 signal arme_changee(arme: Arme, munitions: int)
 signal munitions_changees(munitions: int)
 signal est_mort
+signal carburant_change(carburant: float, carburant_max: float)
 
 @export_group("Déplacement")
 @export var vitesse := 220.0
@@ -36,6 +37,12 @@ signal est_mort
 ## Au-delà de cette pression sur "bas" (stick), le joueur s'accroupit : évite les accroupissements
 ## involontaires en courant avec le stick légèrement incliné.
 @export var seuil_accroupi := 0.6
+## Vitesse en avançant accroupi (le Spriter n'a pas d'animation dédiée : la pose accroupie
+## est animée par un léger balancement du visuel).
+@export var vitesse_accroupi := 90.0
+## Amplitude (pixels) et longueur de pas (pixels parcourus) du balancement accroupi.
+@export var balancement_accroupi := 3.0
+@export var foulee_accroupi := 45.0
 
 @export_group("Corps à corps")
 @export var degats_melee := 25
@@ -56,6 +63,10 @@ signal est_mort
 const EFFET_REAPPARITION := preload("res://scripts/player/effet_reapparition.gd")
 const DUREE_VISEE := 1.0      # durée de la pose de visée après un tir
 const DUREE_POSE_TIR := 0.25  # immobile, le joueur reste en état Fire pendant ce délai
+## Jetpack dans le dos (côté droit = joueur tourné à gauche) et centre de rotation du corps.
+const POSITION_JETPACK := Vector2(-14, -62)
+const CENTRE_CORPS := Vector2(0, -50)
+const VITESSE_INCLINAISON := 10.0
 
 var direction := 1
 var _temps_hors_sol := 0.0
@@ -80,6 +91,7 @@ var _distance_pas := 0.0
 @onready var camera: CameraPlayer = $Camera2D
 @onready var forme: CollisionShape2D = $CollisionShape2D
 @onready var zone_melee: Area2D = $ZoneMelee
+@onready var jetpack: JetpackPlayer = $Jetpack
 
 
 func _ready() -> void:
@@ -94,6 +106,9 @@ func _ready() -> void:
 	derniere_position_sure = global_position
 	sante.initialiser(self)
 	arsenal.initialiser(self)
+	jetpack.initialiser(self)
+	# Dessiné juste avant le visuel : la flamme sort de derrière le joueur, devant le décor.
+	move_child(jetpack, visuel.get_index())
 	visuel.appliquer_apparence(ApparencePlayer.selection)
 
 
@@ -114,6 +129,9 @@ func _physics_process(delta: float) -> void:
 	if libre and Input.is_action_just_pressed("melee") and temps_depuis_melee >= delai_melee:
 		state_machine.change_state(&"PlayerMelee")
 		libre = false
+	jetpack.mettre_a_jour(delta)
+	if not (etat is PlayerFly):
+		_redresser(delta)
 	state_machine.physics_update(delta)
 	var doit_tirer := false
 	if libre:
@@ -131,9 +149,10 @@ func _physics_process(delta: float) -> void:
 # --- Déplacement -------------------------------------------------------------
 
 ## Applique l'entrée gauche/droite avec inertie et oriente le joueur. Renvoie l'axe lu.
-func deplacer_horizontalement(delta: float) -> float:
+## vitesse_max : vitesse à atteindre (par défaut, celle de la course).
+func deplacer_horizontalement(delta: float, vitesse_max: float = -1.0) -> float:
 	var axe := Input.get_axis("gauche", "droite")
-	var cible := axe * vitesse
+	var cible := axe * (vitesse if vitesse_max < 0.0 else vitesse_max)
 	var acceleration := acceleration_air
 	if is_on_floor():
 		var demi_tour := axe != 0.0 and signf(axe) != signf(velocity.x) and velocity.x != 0.0
@@ -153,6 +172,35 @@ func orienter(d: int) -> void:
 	direction = d
 	visuel.scale = Vector2(echelle_visuel * d, echelle_visuel)
 	zone_melee.scale.x = d
+	_placer_jetpack()
+
+
+## Incline le corps dans la direction du vol libre (stick droit) ; droit si cap est nul.
+## Le joueur se tourne aussi du côté où il vole.
+func incliner_vol(cap: Vector2, delta: float) -> void:
+	var angle := 0.0 if cap == Vector2.ZERO else atan2(cap.x, -cap.y)
+	if absf(cap.x) > 0.2:
+		orienter(1 if cap.x > 0.0 else -1)
+	visuel.rotation = lerp_angle(visuel.rotation, angle, minf(1.0, VITESSE_INCLINAISON * delta))
+	_placer_jetpack()
+
+
+## Hors vol, le corps se redresse en douceur.
+func _redresser(delta: float) -> void:
+	if visuel.rotation == 0.0:
+		return
+	visuel.rotation = lerp_angle(visuel.rotation, 0.0, minf(1.0, VITESSE_INCLINAISON * 1.5 * delta))
+	if absf(visuel.rotation) < 0.01:
+		visuel.rotation = 0.0
+	_placer_jetpack()
+
+
+## Le jetpack (et sa flamme) reste dans le dos, en suivant l'inclinaison du corps.
+func _placer_jetpack() -> void:
+	if jetpack == null:
+		return
+	var dos := Vector2(POSITION_JETPACK.x * direction, POSITION_JETPACK.y)
+	jetpack.position = CENTRE_CORPS + (dos - CENTRE_CORPS).rotated(visuel.rotation)
 
 
 ## Au sol, ou à peine décollé : évite de basculer en chute pour une seule image
@@ -175,6 +223,17 @@ func essayer_de_sauter() -> bool:
 	return true
 
 
+## Vrai quand le joueur est en l'air depuis plus longtemps que la tolérance au bord :
+## un appui sur Saut ne peut alors plus être un saut normal (il allume le jetpack).
+func a_quitte_le_sol_depuis_longtemps() -> bool:
+	return _temps_hors_sol > tolerance_bord
+
+
+## Le jetpack freine la chute : la hauteur de chute se mesure à partir de là.
+func reprendre_mesure_chute() -> void:
+	_y_plus_haut = global_position.y
+
+
 ## Relâcher saut pendant la montée raccourcit le saut.
 func couper_saut_si_relache() -> void:
 	if Input.is_action_just_released("saut") and velocity.y < 0.0:
@@ -191,8 +250,9 @@ func consommer_saut() -> bool:
 # --- Chute -------------------------------------------------------------------
 
 ## Mémorise le point le plus haut en l'air et applique les dégâts de chute à l'atterrissage.
-## Retient la position du joueur quand il est debout sur le décor (TileMapLayer), et non sur
-## une plateforme mobile ou en plein recul : c'est là qu'il réapparaîtra s'il meurt.
+## Retient la position du joueur quand il est debout sur le décor fixe (tuiles ou murs
+## StaticBody2D, corniches comprises), et non sur une plateforme mobile (AnimatableBody2D)
+## ou en plein recul : c'est là qu'il réapparaîtra s'il meurt.
 func _memoriser_position_sure() -> void:
 	if not is_on_floor():
 		return
@@ -202,20 +262,34 @@ func _memoriser_position_sure() -> void:
 	var requete := PhysicsRayQueryParameters2D.create(
 		global_position + Vector2(0.0, -4.0), global_position + Vector2(0.0, 8.0), 1, [get_rid()])
 	var impact := get_world_2d().direct_space_state.intersect_ray(requete)
-	if not impact.is_empty() and impact["collider"] is TileMapLayer:
+	if impact.is_empty():
+		return
+	var support: Object = impact["collider"]
+	if support is TileMapLayer or (support is StaticBody2D and not support is AnimatableBody2D):
 		derniere_position_sure = global_position
 
 
-## Un pas toutes les « foulee » pixels parcourus en courant au sol.
+## Un pas toutes les « foulee » pixels parcourus au sol : en courant, ou plus doucement et
+## plus souvent en avançant accroupi.
 func _bruits_de_pas(delta: float) -> void:
-	if not is_on_floor() or not (state_machine.current_state is PlayerRun):
+	var etat := state_machine.current_state
+	var en_marche_accroupie := etat is PlayerCrouch and absf(velocity.x) > 10.0
+	if not is_on_floor() or not (etat is PlayerRun or en_marche_accroupie):
 		# Le premier pas tombe peu après le départ.
 		_distance_pas = foulee * 0.6
 		return
+	var longueur := foulee_accroupi if en_marche_accroupie else foulee
 	_distance_pas += absf(velocity.x) * delta
-	if _distance_pas >= foulee:
+	if _distance_pas >= longueur:
 		_distance_pas = 0.0
-		Audio.jouer_variante("pas", 3, Vector2.INF, -10.0)
+		Audio.jouer_variante("pas", 3, Vector2.INF, -18.0 if en_marche_accroupie else -10.0)
+
+
+## Balancement du visuel en avançant accroupi : un petit rebond à chaque pas.
+## distance : pixels parcourus depuis le début du déplacement (0 = immobile, pose normale).
+func balancer_accroupi(distance: float) -> void:
+	var rebond := absf(sin(distance / foulee_accroupi * PI)) * balancement_accroupi
+	visuel.position = Vector2(0, -170.0 * echelle_visuel - rebond)
 
 
 func _suivre_chute(etait_au_sol: bool) -> void:
@@ -312,6 +386,7 @@ func rafraichir() -> void:
 	vie_changee.emit(sante.vie, sante.vie_max)
 	coeurs_changes.emit(sante.coeurs, sante.coeurs_max)
 	arsenal.rafraichir()
+	jetpack.signaler()
 
 
 func recevoir_degats(quantite: int, origine_x: float = INF) -> void:
@@ -338,6 +413,7 @@ func reapparaitre(position_depart: Vector2) -> void:
 	_ignorer_chute = true
 	se_relever(true)
 	sante.initialiser(self)
+	jetpack.remplir()
 	camera.recentrer()
 	state_machine.change_state(&"PlayerIdle")
 	sante.activer_invincibilite()

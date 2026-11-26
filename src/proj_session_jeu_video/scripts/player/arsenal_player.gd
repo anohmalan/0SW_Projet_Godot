@@ -60,7 +60,8 @@ func tirer() -> void:
 	var arme := armes[index_arme]
 	temps_depuis_tir = 0.0
 	Audio.jouer(arme.son, Vector2.INF, -4.0)
-	var direction_base := Vector2(_player.direction, 0.0)
+	# Dans l'axe de l'arme : le corps peut être incliné pendant le vol libre.
+	var direction_base := Vector2(_player.direction, 0.0).rotated(_player.visuel.rotation)
 	var position_bouche: Vector2 = _player.visuel.position_bouche(arme.bouche_y)
 	var decalage_bouche := arme.decalage_bouche
 	decalage_bouche.x *= _player.direction

@@ -22,6 +22,8 @@ func physics_update(delta: float) -> void:
 	# Tolérance au bord : on peut encore sauter juste après avoir quitté un rebord.
 	if player.essayer_de_sauter():
 		Transitioned.emit(self, &"PlayerJump")
+	elif player.jetpack.peut_decoller():
+		Transitioned.emit(self, &"PlayerFly")
 
 func exit() -> void:
 	pass

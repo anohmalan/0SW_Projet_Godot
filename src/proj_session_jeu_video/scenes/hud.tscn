@@ -84,6 +84,28 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "100 / 100"
 
+[node name="LigneJetpack" type="HBoxContainer" parent="Marge/Panneau/Colonne"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="EtiquetteJetpack" type="Label" parent="Marge/Panneau/Colonne/LigneJetpack"]
+custom_minimum_size = Vector2(26, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "JET"
+
+[node name="BarreJetpack" type="ProgressBar" parent="Marge/Panneau/Colonne/LigneJetpack"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 8)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBox_fond_vie")
+max_value = 1.0
+step = 0.0
+value = 1.0
+show_percentage = false
+
 [node name="Coeurs" type="Control" parent="Marge/Panneau/Colonne"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(78, 26)

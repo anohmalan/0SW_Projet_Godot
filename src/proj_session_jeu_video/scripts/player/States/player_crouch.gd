@@ -1,22 +1,28 @@
 class_name PlayerCrouch
 extends BaseState
 
-## Accroupi : silhouette réduite, immobile, peut se retourner et tirer.
+## Accroupi : silhouette réduite ; avance lentement (gauche / droite), se retourne et tire.
 
 @export var player: Player
+
+## Pixels parcourus accroupi, pour le balancement du visuel.
+var _distance := 0.0
 
 func enter() -> void:
 	player.s_accroupir()
 	player.visuel.jouer(_animation())
+	_distance = 0.0
 
 func handle_inputs(_input_event: InputEvent) -> void:
 	pass
 
 func physics_update(delta: float) -> void:
-	player.freiner_horizontalement(delta)
-	var axe := Input.get_axis("gauche", "droite")
-	if axe != 0.0:
-		player.orienter(1 if axe > 0.0 else -1)
+	player.deplacer_horizontalement(delta, player.vitesse_accroupi)
+	if absf(player.velocity.x) > 10.0:
+		_distance += absf(player.velocity.x) * delta
+	else:
+		_distance = 0.0
+	player.balancer_accroupi(_distance)
 	# Sauter depuis l'accroupi : il faut d'abord pouvoir se relever.
 	if player.peut_se_relever() and player.essayer_de_sauter():
 		player.se_relever()
@@ -32,6 +38,7 @@ func update(_delta: float) -> void:
 		player.visuel.jouer(_animation())
 
 func exit() -> void:
+	player.balancer_accroupi(0.0)
 	# Pas de se_relever() ici : PlayerMelee garde la posture accroupie (Crouch_Melee).
 	pass
 

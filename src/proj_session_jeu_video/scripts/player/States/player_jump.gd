@@ -25,6 +25,9 @@ func update(_delta: float) -> void:
 func physics_update(delta: float) -> void:
 	player.deplacer_horizontalement(delta)
 	player.couper_saut_si_relache()
+	# Saut maintenu près du sommet (ou rappui en l'air) : le jetpack prend le relais.
+	if player.jetpack.peut_decoller():
+		Transitioned.emit(self, &"PlayerFly")
 
 func exit() -> void:
 	pass

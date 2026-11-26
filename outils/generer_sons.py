@@ -287,6 +287,38 @@ def sons_gameplay():
     return s
 
 
+def sons_jetpack():
+    """Jetpack : grondement de réacteur en boucle (raccord sans clic) et toussotement à sec.
+    Tirage aléatoire isolé : ajouter ces sons ne modifie pas les autres fichiers."""
+    etat = random.getstate()
+    random.seed(1969)
+    duree, fondu = 1.2, 0.25
+    total = duree + fondu
+    grondement = passe_bas(bruit(total), 700)
+    souffle_aigu = passe_bande(bruit(total), 1800, 5500)
+    # Battement de flamme (~19 Hz) : la poussée n'est pas parfaitement régulière.
+    son = []
+    for i, (g, a) in enumerate(zip(grondement, souffle_aigu)):
+        t = i / FREQ
+        battement = 1.0 + 0.18 * math.sin(2 * math.pi * 19 * t) + 0.08 * math.sin(2 * math.pi * 7.3 * t)
+        son.append((g * 1.0 + a * 0.22) * battement)
+    son = saturer(son, 1.6)
+    n, f = n_ech(duree), n_ech(fondu)
+    boucle = son[:n]
+    for i in range(f):
+        x = i / f
+        boucle[i] = boucle[i] * x + son[n + i] * (1 - x)
+    # Réservoir vide : trois toussotements de plus en plus faibles.
+    toux = []
+    for k, (delai, force) in enumerate([(0.0, 1.0), (0.13, 0.7), (0.24, 0.45)]):
+        bouffee = melanger(coup_sourd(random.uniform(120, 160), 0.06, 900),
+                           gain(enveloppe(passe_bande(bruit(0.08), 600, 3000), 0.003, 0.03), 0.6))
+        toux.append(decaler(gain(bouffee, force), delai))
+    s = {"jetpack": boucle, "jetpack_vide": melanger(*toux)}
+    random.setstate(etat)
+    return s
+
+
 def mort_joueur():
     """Mort du joueur : impact lourd, corps et équipement qui tombent, sifflement d'oreilles.
     Tirage aléatoire isolé : ajouter ce son ne modifie pas les autres fichiers."""
@@ -456,3 +488,7 @@ if __name__ == "__main__":
         ecrire(RACINE / "musique" / f"{nom}.wav", son, crete=0.8)
     print("Ambiances :")
     ecrire(RACINE / "ambiance" / "jungle_insectes.wav", ambiance_insectes(), crete=0.6, fondu_fin=False)
+    print("Jetpack :")
+    sons = sons_jetpack()
+    ecrire(RACINE / "effets" / "jetpack.wav", sons["jetpack"], crete=0.7, fondu_fin=False)
+    ecrire(RACINE / "effets" / "jetpack_vide.wav", sons["jetpack_vide"])

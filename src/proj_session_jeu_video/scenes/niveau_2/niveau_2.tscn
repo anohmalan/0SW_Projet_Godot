@@ -57,7 +57,8 @@ taille = 32
 visible = false
 
 [node name="Drapeau" parent="." unique_id=1680302530 instance=ExtResource("12_drapeau")]
-position = Vector2(4692, 2208)
+z_index = 0
+position = Vector2(4600, 2311)
 scale = Vector2(0.8, 0.8)
 
 [node name="EcranVictoire" parent="." unique_id=169591323 instance=ExtResource("13_victoire")]
