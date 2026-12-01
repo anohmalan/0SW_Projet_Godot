@@ -2,7 +2,7 @@
 joueur puisse monter d'un étage à l'autre, en en posant le moins possible.
 
 Les murs sont lus dans la scène (world_niveau_2.tscn) : les rectangles de collision tels qu'ils
-sont dans l'éditeur. Les positions sont en pixels de assets/tunnel_king.png (le monde est
+sont dans l'éditeur. Les positions sont en pixels de assets/niveaux/niveau_2/tunnel_king.png (le monde est
 agrandi ×ECHELLE dans niveau_2.tscn).
 
 Usage : python outils/corniches_niveau_2.py <depart_x> <depart_y> <drapeau_x> <drapeau_y> [apercu.png]
@@ -23,8 +23,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from png_simple import lire_png  # noqa: E402
 
 RACINE = Path(__file__).resolve().parent.parent / "src" / "proj_session_jeu_video"
-IMAGE = RACINE / "assets" / "tunnel_king.png"
-SCENE = RACINE / "scenes" / "niveau_2" / "world_niveau_2.tscn"
+IMAGE = RACINE / "assets" / "niveaux" / "niveau_2" / "tunnel_king.png"
+SCENE = RACINE / "scenes" / "niveaux" / "niveau_2" / "world_niveau_2.tscn"
 ECHELLE = 1.5
 G = 8                      # grille d'analyse (px de l'image)
 SAUT = 112 / ECHELLE       # hauteur de saut du joueur (~75 px de l'image)

@@ -18,11 +18,11 @@ config/icon="res://assets/icon.svg"
 [autoload]
 
 ApparencePlayer="*uid://c1vvgox4rr12l"
-Parametres="*res://scripts/parametres.gd"
-Progression="*res://scripts/progression.gd"
-Audio="*res://scripts/audio.gd"
-Chargement="*res://scripts/chargement.gd"
-Debogage="*res://scripts/debogage.gd"
+Parametres="*res://scripts/autoloads/parametres.gd"
+Progression="*res://scripts/autoloads/progression.gd"
+Audio="*res://scripts/autoloads/audio.gd"
+Chargement="*res://scripts/autoloads/chargement.gd"
+Debogage="*res://scripts/autoloads/debogage.gd"
 
 [display]
 

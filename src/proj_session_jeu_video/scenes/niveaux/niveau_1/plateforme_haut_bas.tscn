@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://5lcqhpcr5eak"]
+
+[ext_resource type="Texture2D" uid="uid://u6qwlicr3br8" path="res://assets/niveaux/niveau_1/plateforme.png" id="1_x7ywa"]
+[ext_resource type="Script" uid="uid://clh8qks88cvak" path="res://scripts/niveaux/plateforme_mobile.gd" id="2_mouvement"]
+[ext_resource type="PackedScene" uid="uid://bb7pr80866ddv" path="res://scenes/niveaux/niveau_1/kill_zone.tscn" id="3_3xdp2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fpr03"]
+size = Vector2(88, 36)
+
+[node name="PlateformeHautBas" type="AnimatableBody2D" unique_id=850719914]
+sync_to_physics = false
+script = ExtResource("2_mouvement")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=59051362]
+position = Vector2(0, 1)
+scale = Vector2(0.7, 0.67307687)
+texture = ExtResource("1_x7ywa")
+region_enabled = true
+region_rect = Rect2(120, 0, 140, 60)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1855414816]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_fpr03")
+
+[node name="KillZone" parent="." unique_id=1033346080 instance=ExtResource("3_3xdp2")]
+position = Vector2(0, 22)
+scale = Vector2(0.8, 0.8)

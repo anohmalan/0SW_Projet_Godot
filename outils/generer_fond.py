@@ -2,7 +2,7 @@
 
 Usage : python outils/generer_fond.py
 Écrit 4 calques PNG (480 × 270, transparents sauf le ciel) dans
-src/proj_session_jeu_video/assets/fonds/niveau_1/ :
+src/proj_session_jeu_video/assets/niveaux/niveau_1/fond/ :
   1_ciel.png, 2_lointain.png, 3_industriel.png, 4_jungle.png
 Chaque calque se répète sans couture à l'horizontale (tout est calculé modulo la largeur).
 Perspective atmosphérique : plus un calque est lointain, plus il est clair, bleuté et désaturé,
@@ -16,7 +16,7 @@ import zlib
 from pathlib import Path
 
 L, H = 480, 270
-DOSSIER = Path(__file__).resolve().parent.parent / "src" / "proj_session_jeu_video" / "assets" / "fonds" / "niveau_1"
+DOSSIER = Path(__file__).resolve().parent.parent / "src" / "proj_session_jeu_video" / "assets" / "niveaux" / "niveau_1" / "fond"
 
 CYAN = (63, 224, 208)
 VERT_NEON = (90, 230, 130)

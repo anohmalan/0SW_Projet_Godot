@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://c2jy5blfu6y6k"]
+
+[ext_resource type="PackedScene" path="res://scenes/niveaux/niveau_2/world_niveau_2.tscn" id="1_monde"]
+[ext_resource type="PackedScene" uid="uid://b8bfrc2yg18uv" path="res://scenes/joueur/player.tscn" id="2_joueur"]
+[ext_resource type="Script" uid="uid://cmmo2ppgt5b04" path="res://scripts/objets/pool_balles.gd" id="3_pool"]
+[ext_resource type="PackedScene" uid="uid://dhl8ra2bf3oj6" path="res://scenes/objets/balle.tscn" id="4_balle"]
+[ext_resource type="Script" uid="uid://b7u2lsnyrbjy8" path="res://scripts/niveaux/controle_niveau.gd" id="5_controle"]
+[ext_resource type="PackedScene" uid="uid://lrii55565dve" path="res://scenes/ennemis/enemy.tscn" id="6_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/ennemis/orbe_ennemi.tscn" id="7_orbe"]
+[ext_resource type="PackedScene" path="res://scenes/ennemis/enemy_kamikaze.tscn" id="8_kamikaze"]
+[ext_resource type="PackedScene" path="res://scenes/ennemis/enemy_sentinelle.tscn" id="9_sentinelle"]
+[ext_resource type="PackedScene" path="res://scenes/interface/hud.tscn" id="10_hud"]
+[ext_resource type="PackedScene" path="res://scenes/menus/menu_pause.tscn" id="11_pause"]
+[ext_resource type="PackedScene" uid="uid://cofnvo6r10m4r" path="res://scenes/objets/drapeau.tscn" id="12_drapeau"]
+[ext_resource type="PackedScene" path="res://scenes/menus/ecran_victoire.tscn" id="13_victoire"]
+[ext_resource type="PackedScene" path="res://scenes/interface/grande_carte.tscn" id="14_grande_carte"]
+[ext_resource type="PackedScene" uid="uid://8rpwifn6chsx" path="res://scenes/niveaux/niveau_1/parallaxe_niveau_1.tscn" id="15_parallaxe"]
+
+[node name="Niveau2" type="Node2D" unique_id=732600460]
+script = ExtResource("5_controle")
+identifiant = "niveau_2"
+chemin_carte = NodePath("WorldNiveau2/TileMapLayer")
+
+[node name="Parallaxe" parent="." unique_id=414519988 instance=ExtResource("15_parallaxe")]
+visible = false
+
+[node name="WorldNiveau2" parent="." unique_id=1033349592 instance=ExtResource("1_monde")]
+scale = Vector2(1.5, 1.5)
+
+[node name="Player" parent="." unique_id=526481707 instance=ExtResource("2_joueur")]
+position = Vector2(300, 2196)
+scale = Vector2(0.9, 0.9)
+
+[node name="Ennemis" type="Node2D" parent="." unique_id=433136540]
+
+[node name="Tireur" parent="Ennemis" unique_id=1099763087 instance=ExtResource("6_enemy")]
+position = Vector2(1308, 2136)
+
+[node name="Kamikaze" parent="Ennemis" unique_id=1786499424 instance=ExtResource("8_kamikaze")]
+position = Vector2(3684, 1296)
+
+[node name="Sentinelle" parent="Ennemis" unique_id=732076316 instance=ExtResource("9_sentinelle")]
+position = Vector2(2508, 816)
+
+[node name="PoolBalles" type="Node" parent="." unique_id=1714712922]
+script = ExtResource("3_pool")
+scene_balle = ExtResource("4_balle")
+
+[node name="PoolOrbes" type="Node" parent="." unique_id=2115665976]
+script = ExtResource("3_pool")
+scene_balle = ExtResource("7_orbe")
+taille = 32
+
+[node name="HUD" parent="." unique_id=1323460478 instance=ExtResource("10_hud")]
+
+[node name="MenuPause" parent="." unique_id=670417950 instance=ExtResource("11_pause")]
+visible = false
+
+[node name="Drapeau" parent="." unique_id=1680302530 instance=ExtResource("12_drapeau")]
+z_index = 0
+position = Vector2(4600, 2311)
+scale = Vector2(0.8, 0.8)
+
+[node name="EcranVictoire" parent="." unique_id=169591323 instance=ExtResource("13_victoire")]
+visible = false
+
+[node name="GrandeCarte" parent="." unique_id=1057974187 instance=ExtResource("14_grande_carte")]
