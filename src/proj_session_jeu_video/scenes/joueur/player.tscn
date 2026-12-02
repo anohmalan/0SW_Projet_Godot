@@ -12,18 +12,41 @@
 [ext_resource type="Script" uid="uid://ckhtrmccg5wo1" path="res://scripts/joueur/etats/player_dead.gd" id="10_dead"]
 [ext_resource type="Script" uid="uid://btr55misobym1" path="res://scripts/joueur/arsenal_player.gd" id="11_arsenal"]
 [ext_resource type="Script" uid="uid://cthltb3whxbyk" path="res://scripts/joueur/vie_player.gd" id="12_vie"]
-[ext_resource type="Script" path="res://scripts/joueur/camera_player.gd" id="13_camera"]
-[ext_resource type="Script" path="res://scripts/joueur/etats/player_crouch.gd" id="14_crouch"]
-[ext_resource type="Script" path="res://scripts/joueur/etats/player_melee.gd" id="15_melee"]
-[ext_resource type="Script" path="res://scripts/joueur/jetpack_player.gd" id="16_jetpack"]
-[ext_resource type="Script" path="res://scripts/joueur/etats/player_fly.gd" id="17_fly"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_melee"]
-size = Vector2(64, 90)
+[ext_resource type="Script" uid="uid://bn2xyr7nwj2vc" path="res://scripts/joueur/camera_player.gd" id="13_camera"]
+[ext_resource type="Script" uid="uid://bnntxvkrdpsy7" path="res://scripts/joueur/etats/player_crouch.gd" id="14_crouch"]
+[ext_resource type="Script" uid="uid://85oe24gbnapx" path="res://scripts/joueur/etats/player_melee.gd" id="15_melee"]
+[ext_resource type="Script" uid="uid://r0m2pmgbdymx" path="res://scripts/joueur/jetpack_player.gd" id="16_jetpack"]
+[ext_resource type="Script" uid="uid://b0n1ni1ou4ubo" path="res://scripts/joueur/etats/player_fly.gd" id="17_fly"]
+[ext_resource type="AudioStream" uid="uid://cvq25ctt1tavk" path="res://assets/audio/effets/jetpack.wav" id="18_son_jetpack"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xjhyt"]
 radius = 14.0
 height = 116.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_melee"]
+size = Vector2(64, 90)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_flamme"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_douceur"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_boule"]
+gradient = SubResource("Gradient_douceur")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Curve" id="Curve_taille"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_couleur_flamme"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 0.97, 0.7, 1, 1, 0.6, 0.15, 0.9, 0.9, 0.15, 0.05, 0)
 
 [node name="Player" type="CharacterBody2D" unique_id=92563011 groups=["joueur"]]
 collision_layer = 2
@@ -76,20 +99,20 @@ player = NodePath("../..")
 script = ExtResource("10_dead")
 player = NodePath("../..")
 
-[node name="PlayerCrouch" type="Node" parent="StateMachine" node_paths=PackedStringArray("player")]
+[node name="PlayerCrouch" type="Node" parent="StateMachine" unique_id=1943564668 node_paths=PackedStringArray("player")]
 script = ExtResource("14_crouch")
 player = NodePath("../..")
 
-[node name="PlayerMelee" type="Node" parent="StateMachine" node_paths=PackedStringArray("player")]
+[node name="PlayerMelee" type="Node" parent="StateMachine" unique_id=1592372642 node_paths=PackedStringArray("player")]
 script = ExtResource("15_melee")
 player = NodePath("../..")
 
-[node name="ZoneMelee" type="Area2D" parent="."]
+[node name="ZoneMelee" type="Area2D" parent="." unique_id=1025264358]
 collision_layer = 0
 collision_mask = 5
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ZoneMelee"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZoneMelee" unique_id=1700913062]
 position = Vector2(34, -50)
 shape = SubResource("RectangleShape2D_melee")
 
@@ -102,3 +125,27 @@ script = ExtResource("12_vie")
 [node name="Jetpack" type="Node2D" parent="." unique_id=1460221873]
 position = Vector2(-14, -62)
 script = ExtResource("16_jetpack")
+
+[node name="Flamme" type="CPUParticles2D" parent="Jetpack" unique_id=1764762329]
+material = SubResource("CanvasItemMaterial_flamme")
+emitting = false
+amount = 70
+texture = SubResource("GradientTexture2D_boule")
+lifetime = 0.22
+emission_shape = 1
+emission_sphere_radius = 4.0
+direction = Vector2(0, 1)
+spread = 8.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 320.0
+initial_velocity_max = 440.0
+scale_amount_min = 0.7
+scale_amount_max = 1.1
+scale_amount_curve = SubResource("Curve_taille")
+color_ramp = SubResource("Gradient_couleur_flamme")
+
+[node name="Son" type="AudioStreamPlayer2D" parent="Jetpack" unique_id=479364722]
+stream = ExtResource("18_son_jetpack")
+volume_db = -8.0
+max_distance = 1400.0
+bus = &"Effets"
