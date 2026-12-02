@@ -118,7 +118,10 @@ func _ajouter_raccourcis(parent: Control) -> void:
 	grille.add_theme_constant_override("v_separation", 4)
 	parent.add_child(grille)
 	var pause := [Parametres.description(&"pause", Parametres.Peripherique.CLAVIER), "Mettre en pause"]
-	for raccourci in [pause] + RACCOURCIS:
+	var retour := ["%s  /  %s" % [
+		Parametres.description(&"retour", Parametres.Peripherique.CLAVIER),
+		Parametres.description(&"retour", Parametres.Peripherique.MANETTE)], "Revenir en arrière dans les menus"]
+	for raccourci in [pause, retour] + RACCOURCIS:
 		grille.add_child(_label(raccourci[0], 16, COULEUR_TOUCHE))
 		var texte := _label(raccourci[1], 16, StyleMenu.COULEUR_TEXTE)
 		texte.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
