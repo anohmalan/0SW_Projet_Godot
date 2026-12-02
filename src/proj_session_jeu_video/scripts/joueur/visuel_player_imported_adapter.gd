@@ -17,6 +17,7 @@ var _infos_par_chemin := {}
 var _textures_cache := {}
 
 var _textures_posees := {}
+var _offsets_poses := {}
 
 func initialiser(
 		prefixe_lib_anim: String,
@@ -81,6 +82,7 @@ func _actualiser_point_bouche() -> bool:
 
 func oublier_customisation() -> void:
 	_textures_posees.clear()
+	_offsets_poses.clear()
 
 
 func appliquer_customisation_importee(resoudre: Callable) -> void:
@@ -91,6 +93,8 @@ func appliquer_customisation_importee(resoudre: Callable) -> void:
 		if sprite == null or sprite.texture == null:
 			continue
 		if _textures_posees.get(sprite) == sprite.texture:
+			if _offsets_poses.has(sprite) and sprite.offset != _offsets_poses[sprite]:
+				sprite.offset = _offsets_poses[sprite]
 			continue
 		modifie = true
 		var source: Dictionary = _source_sprite(sprite)
@@ -114,6 +118,7 @@ func appliquer_customisation_importee(resoudre: Callable) -> void:
 				-pivot.x * texture_cible.get_width(),
 				-pivot.y * texture_cible.get_height()
 			)
+			_offsets_poses[sprite] = sprite.offset
 	if modifie:
 		_actualiser_point_bouche()
 
