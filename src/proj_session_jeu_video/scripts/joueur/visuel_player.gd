@@ -103,8 +103,8 @@ func _process(_delta: float) -> void:
 
 func position_bouche(bouche_y: float = 0.3) -> Vector2:
 	_appliquer_customisation_importee()
-	var position: Vector2 = _imported_adapter.position_bouche(bouche_y)
-	return position
+	var bouche: Vector2 = _imported_adapter.position_bouche(bouche_y)
+	return bouche
 
 
 func definir_carte(categorie: String, nom_carte: String = "") -> void:

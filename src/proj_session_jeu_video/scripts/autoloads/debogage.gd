@@ -109,14 +109,14 @@ func _texte_donnees() -> String:
 		Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0,
 		_memoire_min / 1048576.0, _memoire_max / 1048576.0])
 	var scene := get_tree().current_scene
-	l.append("Scène : %s%s" % [scene.name if scene else "?", "   [PAUSE]" if get_tree().paused else ""])
+	l.append("Scène : %s%s" % [String(scene.name) if scene else "?", "   [PAUSE]" if get_tree().paused else ""])
 
 	var player := get_tree().get_first_node_in_group(&"joueur") as Player
 	if player != null:
 		var etat: Node = player.state_machine.current_state
 		l.append("")
 		l.append("JOUEUR  état %s   %s%s" % [
-			etat.name if etat else "?", "au sol" if player.is_on_floor() else "en l'air",
+			String(etat.name) if etat else "?", "au sol" if player.is_on_floor() else "en l'air",
 			"   accroupi" if player.accroupi else ""])
 		l.append("  position (%d, %d)   vitesse (%d, %d)" % [
 			player.global_position.x, player.global_position.y, player.velocity.x, player.velocity.y])
@@ -157,7 +157,7 @@ func _texte_donnees() -> String:
 			distance = "%d" % ennemi.global_position.distance_to(player.global_position)
 			vue = "voit" if ennemi.voit_joueur(player) else "ne voit pas"
 		l.append("  %-12s %-13s vie %3d/%-3d dist %5s  %s" % [
-			ennemi.name, etat_e.name if etat_e else "?", ennemi.vie, ennemi.vie_max, distance, vue])
+			ennemi.name, String(etat_e.name) if etat_e else "?", ennemi.vie, ennemi.vie_max, distance, vue])
 	if vivants.size() > MAX_ENNEMIS_LISTES:
 		l.append("  … et %d autres" % (vivants.size() - MAX_ENNEMIS_LISTES))
 	return "\n".join(l)
@@ -178,7 +178,7 @@ func _dessiner_monde() -> void:
 			var cible := ennemi.point_vise(player)
 			_dessin.draw_line(oeil, cible, COULEUR_VOIT if ennemi.voit_joueur(player) else COULEUR_BLOQUE, 2.0)
 		var etat: Node = ennemi.state_machine.current_state
-		_texte_monde(p + Vector2(-30, -70), etat.name if etat else "?", Color(1, 0.9, 0.4))
+		_texte_monde(p + Vector2(-30, -70), String(etat.name) if etat else "?", Color(1, 0.9, 0.4))
 	if player != null:
 		var centre := player.global_position + Vector2(0, -50)
 		_dessin.draw_line(centre, centre + player.velocity * 0.2, COULEUR_JOUEUR, 2.5)
@@ -186,7 +186,7 @@ func _dessiner_monde() -> void:
 		_dessin.draw_line(sure + Vector2(-8, -8), sure + Vector2(8, 8), COULEUR_VOIT, 2.0)
 		_dessin.draw_line(sure + Vector2(-8, 8), sure + Vector2(8, -8), COULEUR_VOIT, 2.0)
 		var etat_j: Node = player.state_machine.current_state
-		_texte_monde(player.global_position + Vector2(-30, -140), etat_j.name if etat_j else "?", COULEUR_JOUEUR)
+		_texte_monde(player.global_position + Vector2(-30, -140), String(etat_j.name) if etat_j else "?", COULEUR_JOUEUR)
 
 
 func _texte_monde(position: Vector2, texte: String, couleur: Color) -> void:

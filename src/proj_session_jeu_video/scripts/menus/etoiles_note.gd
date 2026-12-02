@@ -22,7 +22,7 @@ func _ready() -> void:
 	custom_minimum_size = Vector2(largeur, taille_etoile * bonus_milieu + 6.0)
 
 
-func animer(fractions: Array) -> void:
+func animer(valeurs: Array) -> void:
 	if _tween:
 		_tween.kill()
 	_remplissage = [0.0, 0.0, 0.0]
@@ -30,7 +30,7 @@ func animer(fractions: Array) -> void:
 	_tween = create_tween()
 	_tween.tween_interval(0.35)
 	for i in 3:
-		var cible := clampf(float(fractions[i]) if i < fractions.size() else 0.0, 0.0, 1.0)
+		var cible := clampf(float(valeurs[i]) if i < valeurs.size() else 0.0, 0.0, 1.0)
 		if cible <= 0.0:
 			break
 		_tween.tween_method(_regler.bind(i), 0.0, cible, duree_par_etoile * cible)

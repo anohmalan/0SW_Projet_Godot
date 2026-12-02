@@ -3,10 +3,15 @@ extends CharacterBody2D
 
 signal vie_changee(vie: int, vie_max: int)
 signal coeurs_changes(coeurs: int, coeurs_max: int)
+@warning_ignore("unused_signal")
 signal tir_demande(position: Vector2, direction: Vector2, arme: Arme)
+@warning_ignore("unused_signal")
 signal arme_changee(arme: Arme, munitions: int)
+@warning_ignore("unused_signal")
 signal munitions_changees(munitions: int)
+@warning_ignore("unused_signal")
 signal est_mort
+@warning_ignore("unused_signal")
 signal carburant_change(carburant: float, carburant_max: float)
 
 @export_group("Déplacement")

@@ -137,7 +137,7 @@ func _choisir(categorie: String, carte: String) -> void:
 	_actualiser_bouton_enregistrer()
 
 func _on_enregistrer_custom_pressed() -> void:
-	var erreur := ApparencePlayer.enregistrer(_selection)
+	ApparencePlayer.enregistrer(_selection)
 	_actualiser_bouton_enregistrer()
 
 
@@ -209,7 +209,7 @@ func _ajouter_choix(carte: String, texte: String, groupe: ButtonGroup) -> void:
 	colonne.add_child(etiquette)
 
 func _sauvegarder_et_quitter() -> void:
-	var erreur := ApparencePlayer.enregistrer(_selection)
+	ApparencePlayer.enregistrer(_selection)
 
 	_retour_menu()
 

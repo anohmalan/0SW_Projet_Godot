@@ -49,6 +49,7 @@ func enregistrer_victoire(identifiant: String, temps: float, morts: int, ennemis
 
 func formater_temps(secondes: float) -> String:
 	var total := int(secondes)
+	@warning_ignore("integer_division")
 	return "%d:%02d" % [total / 60, total % 60]
 
 
