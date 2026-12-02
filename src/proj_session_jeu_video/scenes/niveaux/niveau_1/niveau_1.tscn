@@ -10,11 +10,12 @@
 [ext_resource type="PackedScene" path="res://scenes/ennemis/enemy_kamikaze.tscn" id="8_kamikaze"]
 [ext_resource type="PackedScene" path="res://scenes/ennemis/enemy_sentinelle.tscn" id="9_sentinelle"]
 [ext_resource type="PackedScene" path="res://scenes/interface/hud.tscn" id="10_hud"]
-[ext_resource type="PackedScene" path="res://scenes/menus/menu_pause.tscn" id="11_pause"]
+[ext_resource type="PackedScene" uid="uid://f2237vcac10i" path="res://scenes/menus/menu_pause.tscn" id="11_pause"]
 [ext_resource type="PackedScene" uid="uid://cofnvo6r10m4r" path="res://scenes/objets/drapeau.tscn" id="12_drapeau"]
-[ext_resource type="PackedScene" path="res://scenes/menus/ecran_victoire.tscn" id="13_victoire"]
+[ext_resource type="PackedScene" uid="uid://d2x548d3pdpc4" path="res://scenes/menus/ecran_victoire.tscn" id="13_victoire"]
 [ext_resource type="PackedScene" path="res://scenes/interface/grande_carte.tscn" id="14_grande_carte"]
 [ext_resource type="PackedScene" uid="uid://8rpwifn6chsx" path="res://scenes/niveaux/niveau_1/parallaxe_niveau_1.tscn" id="15_parallaxe"]
+[ext_resource type="PackedScene" uid="uid://bb7pr80866ddv" path="res://scenes/niveaux/niveau_1/kill_zone.tscn" id="16_amo5q"]
 
 [node name="Niveau1" type="Node2D" unique_id=689121013]
 script = ExtResource("5_controle")
@@ -39,6 +40,12 @@ position = Vector2(128, 242)
 
 [node name="Kamikaze" parent="Ennemis" unique_id=1461450654 instance=ExtResource("8_kamikaze")]
 position = Vector2(1340, 450)
+
+[node name="Kamikaze9" parent="Ennemis" unique_id=1779483596 instance=ExtResource("8_kamikaze")]
+position = Vector2(233, 357)
+
+[node name="Kamikaze8" parent="Ennemis" unique_id=2092360399 instance=ExtResource("8_kamikaze")]
+position = Vector2(161, 452)
 
 [node name="Kamikaze6" parent="Ennemis" unique_id=663145996 instance=ExtResource("8_kamikaze")]
 position = Vector2(1831, -1004)
@@ -70,6 +77,9 @@ position = Vector2(1431, 719)
 [node name="Sentinelle2" parent="Ennemis" unique_id=1203458814 instance=ExtResource("9_sentinelle")]
 position = Vector2(1719, 647)
 
+[node name="Sentinelle7" parent="Ennemis" unique_id=674317038 instance=ExtResource("9_sentinelle")]
+position = Vector2(-95, 295)
+
 [node name="Kamikaze2" parent="Ennemis" unique_id=1203458815 instance=ExtResource("8_kamikaze")]
 position = Vector2(1887, 151)
 
@@ -86,6 +96,9 @@ position = Vector2(2343, -232)
 position = Vector2(2136, -512)
 
 [node name="Kamikaze4" parent="Ennemis" unique_id=1203458818 instance=ExtResource("8_kamikaze")]
+position = Vector2(1143, -57)
+
+[node name="Kamikaze7" parent="Ennemis" unique_id=1636421379 instance=ExtResource("8_kamikaze")]
 position = Vector2(1143, -57)
 
 [node name="Sentinelle3" parent="Ennemis" unique_id=1203458819 instance=ExtResource("9_sentinelle")]
@@ -118,3 +131,7 @@ taille = 32
 
 [node name="GrandeCarte" parent="." unique_id=480165573 instance=ExtResource("14_grande_carte")]
 visible = false
+
+[node name="KillZone" parent="." unique_id=1033346080 instance=ExtResource("16_amo5q")]
+position = Vector2(682, 1300)
+scale = Vector2(120, 3)
