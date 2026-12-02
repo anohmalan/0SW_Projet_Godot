@@ -59,14 +59,14 @@ Récompense secondaire : si le joueur récupère le drapeau en dessous d'un **te
 
 ### 3.7 Organisation du code du joueur
 
-- [player.gd](src/proj_session_jeu_video/scripts/joueur/player.gd) coordonne la physique, les composants et la machine à états.
-- [arsenal_player.gd](src/proj_session_jeu_video/scripts/joueur/arsenal_player.gd), sur le nœud `Arsenal`, gère les armes, la cadence et les munitions.
-- [vie_player.gd](src/proj_session_jeu_video/scripts/joueur/vie_player.gd), sur le nœud `Vie`, gère les dégâts et l'invincibilité. La vie maximale se règle sur ce nœud dans l'inspecteur.
-- [visuel_player.gd](src/proj_session_jeu_video/scripts/joueur/visuel_player.gd) gère les animations Spriter et leurs variantes de visée.
-- Sur le nœud `Visuel` de [player.tscn](src/proj_session_jeu_video/scenes/joueur/player.tscn), les références typées `entite_joueur`, `animation_player`, `sprite_arme` et `point_bouche` se configurent dans l'inspecteur. L'adaptateur les reçoit directement, sans recherche de secours. Si la structure importée change, il faut réassigner ces références ; les entités d'effets restent masquées dans la scène Spriter.
+- [player.gd](../src/proj_session_jeu_video/scripts/joueur/player.gd) coordonne la physique, les composants et la machine à états.
+- [arsenal_player.gd](../src/proj_session_jeu_video/scripts/joueur/arsenal_player.gd), sur le nœud `Arsenal`, gère les armes, la cadence et les munitions.
+- [vie_player.gd](../src/proj_session_jeu_video/scripts/joueur/vie_player.gd), sur le nœud `Vie`, gère les dégâts et l'invincibilité. La vie maximale se règle sur ce nœud dans l'inspecteur.
+- [visuel_player.gd](../src/proj_session_jeu_video/scripts/joueur/visuel_player.gd) gère les animations Spriter et leurs variantes de visée.
+- Sur le nœud `Visuel` de [player.tscn](../src/proj_session_jeu_video/scenes/joueur/player.tscn), les références typées `entite_joueur`, `animation_player`, `sprite_arme` et `point_bouche` se configurent dans l'inspecteur. L'adaptateur les reçoit directement, sans recherche de secours. Si la structure importée change, il faut réassigner ces références ; les entités d'effets restent masquées dans la scène Spriter.
 - Le marqueur `Muzzle` est enfant du sprite de l'arme directement dans la scène Spriter ; l'adaptateur vérifie ce parent sans déplacer le nœud. Sa position utilise le rectangle du sprite et la hauteur `bouche_y` de l'arme équipée : il suit les animations, le retournement du joueur et les changements de fusil. Les tirs partent dans l'axe de l'arme (horizontal au sol, incliné pendant le vol libre) avec leur dispersion.
 - Les commandes de tir activent d'abord la visée ; les projectiles sont émis après le déplacement et la mise à jour de la pose, pour utiliser le canon affiché dans ce tick.
-- Les [états](src/proj_session_jeu_video/scripts/joueur/etats) héritent directement de `BaseState` et conservent leurs déplacements et transitions.
+- Les [états](../src/proj_session_jeu_video/scripts/joueur/etats) héritent directement de `BaseState` et conservent leurs déplacements et transitions.
 
 Les signaux du joueur et ses méthodes `recevoir_degats`, `ajouter_munitions` et `rafraichir` restent disponibles. Les données se lisent désormais via `player.arsenal` (armes, munitions, index) et `player.sante` (vie, invincibilité).
 
