@@ -1,6 +1,6 @@
 extends Control
 
-@export var title_text := "OPÉRATION DRAPEAUX"
+@export var title_text := "THE RED FLAG"
 @export_range(32, 96, 1) var font_size := 66
 @export_range(0, 40, 1) var curve_height := 20
 @export var fill_color := Color("#F9FFF3")

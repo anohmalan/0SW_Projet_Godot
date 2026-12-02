@@ -1,4 +1,4 @@
-# Opération Drapeaux : Simulation Navale
+# The Red Flag
 
 Projet `0SW_Projet_Godot` : développement de mon jeu pour le cours de jeux vidéos.
 
@@ -8,7 +8,7 @@ Projet `0SW_Projet_Godot` : développement de mon jeu pour le cours de jeux vid�
 
 ## 1. Présentation
 
-**Opération Drapeaux** est un jeu d'action dans lequel le joueur incarne un **soldat de la marine**. Sa mission : traverser chaque **niveau** et **récupérer le drapeau** qui s'y trouve, véritable **prix** de l'épreuve.
+**The Red Flag** est un jeu d'action dans lequel le joueur incarne un **soldat de la marine**. Sa mission : traverser chaque **niveau** et **récupérer le drapeau** qui s'y trouve, véritable **prix** de l'épreuve.
 
 Les niveaux sont infestés d'**insectes**. Ils sont dangereux en apparence, mais ils sont en réalité **des entités simulées** : tout l'environnement fait partie d'un programme d'entraînement virtuel conçu par la marine. Le joueur affronte donc une simulation dont les « bêtes » obéissent à des règles précises qu'il peut apprendre, anticiper et exploiter.
 
@@ -117,8 +117,8 @@ Chaque niveau donne un **score** (ennemis, temps, cœurs restants, bonus sans mo
 
 1. Dans Godot : **Éditeur → Gérer les modèles d'exportation**, télécharger les modèles de la version utilisée.
 2. **Projet → Exporter**, choisir un préréglage, puis **Exporter le projet** :
-   - **Linux (borne arcade)** : crée `builds/linux/OperationDrapeaux.x86_64` ;
-   - **Windows Desktop** : crée `builds/windows/OperationDrapeaux.exe`.
+   - **Linux (borne arcade)** : crée `builds/linux/TheRedFlag.x86_64` ;
+   - **Windows Desktop** : crée `builds/windows/TheRedFlag.exe`.
 3. Le dossier `builds/` est ignoré par Git.
 
-Sur la borne, rendre le fichier exécutable si besoin : `chmod +x OperationDrapeaux.x86_64`.
+Sur la borne, rendre le fichier exécutable si besoin : `chmod +x TheRedFlag.x86_64`.

@@ -3,7 +3,7 @@ extends Area2D
 
 signal atteint
 
-const COULEUR := Color("#3FE0FF")
+const COULEUR := Color("#FF2B2B")
 const COULEUR_ATTEINT := Color("#FFD23F")
 
 @export var poser_au_sol := false

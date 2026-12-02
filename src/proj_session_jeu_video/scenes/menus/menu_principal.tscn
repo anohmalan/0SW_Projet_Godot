@@ -11,16 +11,16 @@
 [ext_resource type="Texture2D" uid="uid://dehickb5tjkdx" path="res://assets/menu/icon_settings.svg" id="9_icon_settings"]
 [ext_resource type="Texture2D" uid="uid://nv2c3y1828sm" path="res://assets/menu/icon_exit.svg" id="10_icon_exit"]
 [ext_resource type="Texture2D" uid="uid://b1r5kdbw03lxg" path="res://assets/menu/icon_help.svg" id="11_icon_help"]
-[ext_resource type="Theme" path="res://assets/menu/theme_menus.tres" id="th_menus"]
+[ext_resource type="Theme" uid="uid://du6s54g7grvy0" path="res://assets/menu/theme_menus.tres" id="th_menus"]
 
 [node name="MenuPrincipal" type="Control" unique_id=1121587512]
-theme = ExtResource("th_menus")
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("th_menus")
 script = ExtResource("1_i85hu")
 
 [node name="Fond" type="ColorRect" parent="." unique_id=1698143732]
@@ -62,7 +62,7 @@ theme_override_constants/separation = 6
 custom_minimum_size = Vector2(130, 70)
 layout_mode = 2
 offset_transform_enabled = true
-offset_transform_position = Vector2(50, 30)
+offset_transform_position = Vector2(170, 30)
 offset_transform_rotation = -0.12217305
 offset_transform_pivot_ratio = Vector2(0.4, 0.4)
 texture = ExtResource("5_wing_left")
@@ -79,7 +79,7 @@ font_size = 60
 custom_minimum_size = Vector2(130, 70)
 layout_mode = 2
 offset_transform_enabled = true
-offset_transform_position = Vector2(-50, 30)
+offset_transform_position = Vector2(-170, 30)
 offset_transform_rotation = 0.12217305
 offset_transform_pivot_ratio = Vector2(0.4, 0.4)
 texture = ExtResource("6_wing_right")

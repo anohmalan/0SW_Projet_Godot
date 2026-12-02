@@ -1,8 +1,8 @@
-# Opération Drapeaux : Simulation Navale
+# The Red Flag
 
 **Créateur :** Rodrigue Brim
 
-Opération Drapeaux est un jeu de plateforme et de tir en 2D réalisé avec Godot 4. Le joueur incarne un soldat de la marine plongé dans une simulation d'entraînement : il doit traverser chaque niveau et toucher le drapeau pour le terminer, en affrontant des ennemis simulés (tireurs, kamikazes et sentinelles). Le score dépend du temps, des ennemis vaincus et des cœurs restants, et donne une note sur trois étoiles.
+The Red Flag est un jeu de plateforme et de tir en 2D réalisé avec Godot 4. Le joueur incarne un soldat de la marine plongé dans une simulation d'entraînement : il doit traverser chaque niveau et toucher le drapeau pour le terminer, en affrontant des ennemis simulés (tireurs, kamikazes et sentinelles). Le score dépend du temps, des ennemis vaincus et des cœurs restants, et donne une note sur trois étoiles.
 
 L'aide du jeu est accessible depuis le menu principal (**Instructions**). Le document de conception complet se trouve dans [docs/document_de_conception.md](docs/document_de_conception.md).
 
@@ -79,3 +79,5 @@ Le jeu s'inspire de **Mini Militia**, un jeu mobile de tir en 2D avec jetpack : 
 |---|---|---|
 | Sprites et animations Spriter du soldat (achetés) | Zuhria Alfitra (pzUH) | [pzuh.sellfy.store](https://pzuh.sellfy.store/p/w8szf9/) |
 | Sprites des ennemis (*Flying Eye*) | Mattz Art | [xzany.itch.io](https://xzany.itch.io/flying-eye-2d-pixel-art) |
+| Effets sonore | Myinstants | [myinstants.com](https://www.myinstants.com/fr/index/ca/) |
+| Aide dans le code | Claude AI | |
