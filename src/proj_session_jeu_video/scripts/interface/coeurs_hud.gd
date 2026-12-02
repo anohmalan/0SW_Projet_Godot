@@ -1,8 +1,6 @@
 class_name CoeursHUD
 extends Control
 
-## Rangée de cœurs du HUD : pleins pour les chances restantes, en contour pour les perdues.
-
 const COULEUR_PLEIN := Color("#FF3355")
 const COULEUR_VIDE := Color(1.0, 0.2, 0.33, 0.35)
 const COULEUR_CONTOUR := Color("#073A32")
@@ -13,7 +11,7 @@ const COULEUR_CONTOUR := Color("#073A32")
 var _coeurs := 3
 var _coeurs_max := 3
 var _forme := PackedVector2Array()
-var _pulsation := 0.0 # 1 juste après la perte d'un cœur, puis s'estompe
+var _pulsation := 0.0 
 
 
 func _ready() -> void:
@@ -43,7 +41,6 @@ func _draw() -> void:
 		var centre := Vector2(taille_coeur * 0.5 + i * (taille_coeur + espacement), size.y * 0.5)
 		var plein := i < _coeurs
 		var echelle := taille_coeur
-		# Le cœur qui vient d'être perdu grossit un instant avant de s'éteindre.
 		if i == _coeurs and _pulsation > 0.0:
 			echelle *= 1.0 + 0.4 * _pulsation
 		var points := _forme_a(centre, echelle)
@@ -60,8 +57,6 @@ func _forme_a(centre: Vector2, echelle: float) -> PackedVector2Array:
 		points.append(centre + p * echelle)
 	return points
 
-
-## Courbe de cœur classique, normalisée sur environ 1 × 1.
 static func _construire_forme() -> PackedVector2Array:
 	var points := PackedVector2Array()
 	var segments := 32

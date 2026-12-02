@@ -3,7 +3,6 @@ extends Node
 
 @export var vie_max := 100
 @export var duree_invincible := 1.2
-## Nombre de chances : chaque mort coûte un cœur, la partie s'arrête à zéro.
 @export var coeurs_max := 3
 
 var vie := 100
@@ -15,7 +14,6 @@ func _ready() -> void:
 	coeurs = coeurs_max
 
 
-## Retire un cœur et renvoie le nombre de cœurs restants.
 func perdre_coeur() -> int:
 	coeurs = maxi(coeurs - 1, 0)
 	_player.coeurs_changes.emit(coeurs, coeurs_max)
@@ -26,7 +24,6 @@ func initialiser(player: Player) -> void:
 	vie = vie_max
 
 
-## recul = false pour les dégâts sans projection (chute) : le joueur reste où il a atterri.
 func recevoir_degats(quantite: int, origine_x: float = INF, recul: bool = true) -> void:
 	if vie == 0 or invincible > 0.0:
 		return
@@ -34,7 +31,6 @@ func recevoir_degats(quantite: int, origine_x: float = INF, recul: bool = true) 
 	_player.vie_changee.emit(vie, vie_max)
 	_player.visuel.flasher()
 	if vie == 0:
-		# Le son de mort est joué par l'état PlayerDead.
 		_player.state_machine.change_state(&"PlayerDead")
 		return
 	Audio.jouer("joueur_touche" if recul else "chute")
@@ -45,7 +41,6 @@ func recevoir_degats(quantite: int, origine_x: float = INF, recul: bool = true) 
 		_player.velocity = Vector2(sens * 200.0, -220.0)
 	_player.state_machine.change_state(&"PlayerHurt")
 
-## Renvoie false si le soin est inutile (mort ou vie déjà pleine).
 func soigner(quantite: int) -> bool:
 	if vie == 0 or vie >= vie_max:
 		return false

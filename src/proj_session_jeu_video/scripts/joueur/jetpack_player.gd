@@ -1,31 +1,17 @@
 class_name JetpackPlayer
 extends Node2D
 
-## Jetpack du joueur (réservoir, flamme, son). Le vol lui-même est l'état PlayerFly :
-## en l'air, maintenir Saut l'allume quand la montée du saut ralentit (ou dès qu'on rappuie
-## sur Saut en l'air). Le réservoir ne se recharge qu'après un long moment passé au sol.
-## Placé dans le dos du joueur : c'est de là que sort la flamme.
-
 const SON_BOUCLE := "res://assets/audio/effets/jetpack.wav"
 const VOLUME_SON_DB := -8.0
 
 @export var actif := true
-## Durée de vol (secondes de poussée) avec un réservoir plein.
 @export var carburant_max := 4.0
-## Accélération vers le haut ; la gravité (1400) est compensée et dépassée.
 @export var poussee := 2600.0
-## Vitesse de montée maximale en vol.
 @export var vitesse_montee_max := 300.0
-## Le jetpack prend le relais quand la montée du saut ralentit sous cette vitesse.
 @export var relais_saut := 120.0
-## Vol libre (stick droit pendant le vol) : vitesse visée dans la direction du stick, et
-## accélération pour l'atteindre. La gravité est compensée : on vole dans tous les sens.
 @export var vitesse_vol_libre := 380.0
 @export var acceleration_vol_libre := 2200.0
-## Temps sans voler avant que le réservoir commence à se recharger (la recharge elle-même ne
-## se fait qu'au sol ; un saut ou un coup reçu ne remet pas ce délai à zéro, un vol oui).
 @export var delai_recharge := 7.0
-## Carburant regagné par seconde une fois la recharge commencée.
 @export var recharge := 2.0
 
 var carburant := 0.0
@@ -47,8 +33,6 @@ func initialiser(player: Player) -> void:
 	signaler()
 
 
-## À chaque tick physique, quel que soit l'état : suivi de l'appui sur Saut, recharge au sol,
-## toussotement si on essaie de voler réservoir vide.
 func mettre_a_jour(delta: float) -> void:
 	var au_sol := _player.is_on_floor()
 	var appui := Input.is_action_pressed("saut")
@@ -70,25 +54,15 @@ func mettre_a_jour(delta: float) -> void:
 		carburant = minf(carburant + recharge * delta, carburant_max)
 		signaler()
 
-
-## Vrai quand le joueur, en l'air, demande à voler et qu'il reste du carburant.
-## Les états Jump et Fall passent alors dans l'état PlayerFly.
 func peut_decoller() -> bool:
 	return actif and carburant > 0.0 and not _player.is_on_floor() and _veut_voler()
 
-
-## Vrai tant que le vol peut continuer (Saut maintenu, carburant, en l'air).
 func peut_continuer() -> bool:
 	return actif and carburant > 0.0 and not _player.is_on_floor() and Input.is_action_pressed("saut")
 
-
-## Direction demandée au stick droit pendant le vol (Vector2.ZERO si le stick est au repos).
 func direction_vol() -> Vector2:
 	return Input.get_vector("vol_gauche", "vol_droite", "vol_haut", "vol_bas")
 
-
-## Poussée d'un tick : appelée par l'état PlayerFly. Stick droit incliné : vol libre dans sa
-## direction (gravité compensée) ; sinon, poussée verticale.
 func pousser(delta: float) -> void:
 	var cap := direction_vol()
 	if cap != Vector2.ZERO:
@@ -110,7 +84,6 @@ func allumer() -> void:
 	_basculer(true)
 
 
-## Coupe la flamme et le son (fin du vol, coup reçu, mort, réapparition).
 func eteindre() -> void:
 	_basculer(false)
 
@@ -121,12 +94,6 @@ func remplir() -> void:
 	signaler()
 
 
-## Temps restant (secondes) avant que la recharge ne commence ; 0 si elle a commencé.
-func attente_avant_recharge() -> float:
-	return maxf(delai_recharge - _attente_recharge, 0.0)
-
-
-## Envoie le niveau de carburant au HUD.
 func signaler() -> void:
 	if _player != null:
 		_player.carburant_change.emit(carburant, carburant_max)
@@ -161,7 +128,6 @@ func _creer_flamme() -> void:
 	_flamme.gravity = Vector2.ZERO
 	_flamme.initial_velocity_min = 320.0
 	_flamme.initial_velocity_max = 440.0
-	# Petite boule lumineuse floue, dessinée en mode additif : la flamme « brille ».
 	var boule := GradientTexture2D.new()
 	boule.width = 32
 	boule.height = 32
@@ -196,7 +162,6 @@ func _creer_son() -> void:
 	_son.max_distance = 1400.0
 	var flux := load(SON_BOUCLE) as AudioStreamWAV
 	if flux != null:
-		# Copie propre au joueur, jouée en boucle sur toute sa durée.
 		flux = flux.duplicate()
 		flux.loop_mode = AudioStreamWAV.LOOP_FORWARD
 		flux.loop_begin = 0

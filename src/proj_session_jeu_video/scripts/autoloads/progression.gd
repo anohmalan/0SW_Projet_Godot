@@ -1,13 +1,9 @@
 extends Node
 
-## Progression du joueur, sauvegardée dans user://progression.cfg. Autoload « Progression ».
-## Pour chaque niveau (identifiant libre, ex. "niveau_1") : terminé ou non, et ses records
-## (meilleur temps, moins de morts, plus d'ennemis vaincus, meilleur score).
-
 const CHEMIN := "user://progression.cfg"
 const SECTION_NIVEAUX := "niveaux"
 
-var _niveaux := {} # identifiant -> { termine, meilleur_temps, moins_de_morts, plus_d_ennemis }
+var _niveaux := {}
 
 
 func _ready() -> void:
@@ -17,22 +13,15 @@ func _ready() -> void:
 func est_termine(identifiant: String) -> bool:
 	return bool(_niveaux.get(identifiant, {}).get("termine", false))
 
-
-## Records d'un niveau ; vide s'il n'a jamais été terminé.
 func records(identifiant: String) -> Dictionary:
 	return (_niveaux.get(identifiant, {}) as Dictionary).duplicate()
 
-
-## Le premier niveau est toujours ouvert ; les suivants s'ouvrent quand le précédent est terminé.
 func est_debloque(index: int, identifiants: Array) -> bool:
 	if index <= 0:
 		return true
 	return est_termine(String(identifiants[index - 1]))
 
 
-## Enregistre une victoire et renvoie, pour l'écran de fin, les anciens records et ceux battus :
-## { ancien_temps, ancien_score, nouveau_temps, nouveau_morts, nouveau_ennemis, nouveau_score (bool),
-##   premiere_fois (bool) }
 func enregistrer_victoire(identifiant: String, temps: float, morts: int, ennemis: int,
 		score: int = 0, etoiles: int = 0) -> Dictionary:
 	var ancien: Dictionary = _niveaux.get(identifiant, {})

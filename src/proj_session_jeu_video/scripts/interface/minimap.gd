@@ -1,16 +1,11 @@
 class_name Minimap
 extends Control
 
-## Mini-carte ronde centrée sur le joueur. L'image du niveau (CarteNiveau) défile sous le
-## joueur avec les marqueurs (ennemis, butins, vue, drapeau). Le disque est découpé par le
-## shader masque_rond.
-
 const SHADER_MASQUE := preload("res://shaders/masque_rond.gdshader")
 
 const COULEUR_FOND := Color(0.02, 0.12, 0.11, 0.85)
 const COULEUR_ANNEAU := Color(0.282, 0.663, 0.569, 1)
 
-## Zoom : taille d'une tuile du niveau sur la mini-carte, en pixels.
 @export var pixels_par_tuile := 1.6
 @export var epaisseur_anneau := 3.0
 
@@ -54,7 +49,6 @@ func _mettre_a_jour_masque() -> void:
 	queue_redraw()
 
 
-## Position monde → position sur la mini-carte, le joueur étant au centre.
 func _vers_minimap(position_monde: Vector2, origine_cases: Vector2) -> Vector2:
 	return _centre() + (_carte.en_cases(position_monde) - origine_cases) * pixels_par_tuile
 
@@ -62,8 +56,6 @@ func _vers_minimap(position_monde: Vector2, origine_cases: Vector2) -> Vector2:
 func _pret() -> bool:
 	return _carte != null and _carte.est_valide() and is_instance_valid(_player)
 
-
-# --- Dessin ------------------------------------------------------------------
 
 func _draw() -> void:
 	draw_circle(_centre(), _rayon(), COULEUR_FOND)
@@ -76,10 +68,8 @@ func _draw() -> void:
 		_dessiner_vue(origine)
 		_dessiner_marqueurs(origine)
 		CarteNiveau.dessiner_joueur(self, _centre(), _player.direction)
-	# L'anneau est tracé juste à l'intérieur du disque pour ne pas être coupé par le masque.
 	draw_arc(_centre(), _rayon() - epaisseur_anneau * 0.5, 0.0, TAU, 64, COULEUR_ANNEAU, epaisseur_anneau, true)
 	if _pret():
-		# Par-dessus l'anneau : la flèche du drapeau hors champ s'y pose.
 		_dessiner_drapeau(_carte.en_cases(_point_joueur()))
 
 
@@ -88,7 +78,6 @@ func _point_joueur() -> Vector2:
 
 
 func _dessiner_marqueurs(origine: Vector2) -> void:
-	# Brouillard : seuls les ennemis et butins des zones déjà explorées sont montrés.
 	for butin in get_tree().get_nodes_in_group("butins"):
 		if _carte.est_explore(butin.global_position):
 			draw_circle(_vers_minimap(butin.global_position, origine), 2.0, CarteNiveau.COULEUR_BUTIN)
@@ -99,8 +88,6 @@ func _dessiner_marqueurs(origine: Vector2) -> void:
 		draw_circle(_vers_minimap(ennemi.global_position, origine), 3.0, CarteNiveau.couleur_ennemi(ennemi))
 
 
-## Objectif du niveau : icône si le drapeau est dans le disque, sinon flèche pulsante
-## sur l'anneau, pointée dans sa direction.
 func _dessiner_drapeau(origine: Vector2) -> void:
 	var drapeau := get_tree().get_first_node_in_group(&"drapeau") as Node2D
 	if drapeau == null:
@@ -122,7 +109,6 @@ func _dessiner_drapeau(origine: Vector2) -> void:
 	draw_polyline(fleche + PackedVector2Array([fleche[0]]), Color(1, 1, 1, pulsation), 1.0)
 
 
-## Cadre de ce que la caméra montre actuellement.
 func _dessiner_vue(origine: Vector2) -> void:
 	var camera := get_viewport().get_camera_2d()
 	if camera == null:

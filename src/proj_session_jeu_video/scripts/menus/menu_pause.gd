@@ -1,8 +1,6 @@
 class_name MenuPause
 extends CanvasLayer
 
-## Menu pause du niveau. Tourne pendant la pause (process_mode = Always) ; le reste du jeu est figé.
-
 const SCENE_MENU_PRINCIPAL := "res://scenes/menus/menu_principal.tscn"
 
 @onready var _panneau_pause: Control = $Centre/Panneau
@@ -31,7 +29,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_echo():
 		return
-	# Jeu déjà mis en pause par un autre écran (ex. victoire) : la pause ne s'en mêle pas.
+
 	if get_tree().paused and not visible:
 		return
 	var touche := event as InputEventKey
@@ -42,7 +40,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()
 	if _panneau_reglages.visible:
-		# Depuis les réglages, Pause/Échap/Retour ramènent d'abord au menu pause.
 		_fermer_reglages()
 	elif visible:
 		fermer()
@@ -78,7 +75,6 @@ func _fermer_reglages() -> void:
 	_reglages.grab_focus()
 
 
-## Le jeu reste en pause pendant le fondu ; Chargement le relance une fois l'écran noir.
 func _recommencer_niveau() -> void:
 	Audio.attenuer_musique(false)
 	Chargement.recharger()

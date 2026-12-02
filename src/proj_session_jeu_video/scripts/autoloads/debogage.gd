@@ -68,14 +68,11 @@ func _appliquer_mode() -> void:
 	_dessin.visible = mode == Mode.PANNEAU_ET_MONDE
 	_attente = 0.0
 	_dessin.queue_redraw()
-	# Boîtes de collision de Godot : l'option est lue au moment de dessiner chaque forme.
+
 	var tree := get_tree()
 	tree.debug_collisions_hint = mode == Mode.PANNEAU_ET_MONDE
-	for forme in tree.root.find_children("*", "CollisionShape2D", true, false) 			+ tree.root.find_children("*", "CollisionPolygon2D", true, false):
+	for forme in tree.root.find_children("*", "CollisionShape2D", true, false)	+ tree.root.find_children("*", "CollisionPolygon2D", true, false):
 		(forme as CanvasItem).queue_redraw()
-
-
-# --- Panneau ------
 
 func _construire_panneau() -> void:
 	_calque = CanvasLayer.new()
@@ -164,9 +161,6 @@ func _texte_donnees() -> String:
 	if vivants.size() > MAX_ENNEMIS_LISTES:
 		l.append("  … et %d autres" % (vivants.size() - MAX_ENNEMIS_LISTES))
 	return "\n".join(l)
-
-
-# --- Dessins dans le monde ----------
 
 func _dessiner_monde() -> void:
 	if mode != Mode.PANNEAU_ET_MONDE:

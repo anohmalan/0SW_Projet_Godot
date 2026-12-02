@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c2jy5blfu6y6k"]
 
-[ext_resource type="PackedScene" path="res://scenes/niveaux/niveau_2/world_niveau_2.tscn" id="1_monde"]
+[ext_resource type="PackedScene" uid="uid://cm45dxul6381p" path="res://scenes/niveaux/niveau_2/world_niveau_2.tscn" id="1_monde"]
 [ext_resource type="PackedScene" uid="uid://b8bfrc2yg18uv" path="res://scenes/joueur/player.tscn" id="2_joueur"]
 [ext_resource type="Script" uid="uid://cmmo2ppgt5b04" path="res://scripts/objets/pool_balles.gd" id="3_pool"]
 [ext_resource type="PackedScene" uid="uid://dhl8ra2bf3oj6" path="res://scenes/objets/balle.tscn" id="4_balle"]
@@ -42,6 +42,36 @@ position = Vector2(3684, 1296)
 [node name="Sentinelle" parent="Ennemis" unique_id=732076316 instance=ExtResource("9_sentinelle")]
 position = Vector2(2508, 816)
 
+[node name="Tireur2" parent="Ennemis" unique_id=1304569921 instance=ExtResource("6_enemy")]
+position = Vector2(900, 2212)
+
+[node name="Kamikaze2" parent="Ennemis" unique_id=1304569922 instance=ExtResource("8_kamikaze")]
+position = Vector2(1700, 2212)
+
+[node name="Tireur3" parent="Ennemis" unique_id=1304569923 instance=ExtResource("6_enemy")]
+position = Vector2(2180, 2316)
+
+[node name="Sentinelle2" parent="Ennemis" unique_id=1304569924 instance=ExtResource("9_sentinelle")]
+position = Vector2(2496, 2020)
+
+[node name="Kamikaze3" parent="Ennemis" unique_id=1304569925 instance=ExtResource("8_kamikaze")]
+position = Vector2(3300, 2212)
+
+[node name="Tireur4" parent="Ennemis" unique_id=1304569926 instance=ExtResource("6_enemy")]
+position = Vector2(4000, 2212)
+
+[node name="Sentinelle3" parent="Ennemis" unique_id=1304569927 instance=ExtResource("9_sentinelle")]
+position = Vector2(1584, 1636)
+
+[node name="Tireur5" parent="Ennemis" unique_id=1304569928 instance=ExtResource("6_enemy")]
+position = Vector2(3408, 1260)
+
+[node name="Kamikaze4" parent="Ennemis" unique_id=1304569929 instance=ExtResource("8_kamikaze")]
+position = Vector2(4320, 1540)
+
+[node name="Tireur6" parent="Ennemis" unique_id=1304569930 instance=ExtResource("6_enemy")]
+position = Vector2(1440, 580)
+
 [node name="PoolBalles" type="Node" parent="." unique_id=1714712922]
 script = ExtResource("3_pool")
 scene_balle = ExtResource("4_balle")
@@ -58,7 +88,7 @@ visible = false
 
 [node name="Drapeau" parent="." unique_id=1680302530 instance=ExtResource("12_drapeau")]
 z_index = 0
-position = Vector2(4600, 2311)
+position = Vector2(4245, 1233)
 scale = Vector2(0.8, 0.8)
 
 [node name="EcranVictoire" parent="." unique_id=169591323 instance=ExtResource("13_victoire")]

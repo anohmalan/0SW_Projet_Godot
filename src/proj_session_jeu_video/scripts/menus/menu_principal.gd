@@ -14,7 +14,6 @@ extends Control
 var _transfert_confirmation := false
 var _position_fond_initiale := Vector2.ZERO
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Audio.musique("menu")
 	_position_fond_initiale = _fond.position
@@ -167,3 +166,4 @@ func _style_bouton(
 		style.shadow_color = Color(0.0, 1.0, 0.62, 0.72)
 		style.shadow_size = 20
 	return style
+

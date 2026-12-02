@@ -1,12 +1,8 @@
 class_name EnemyExplode
 extends BaseState
 
-## Kamikaze arrivé au contact : il s'amorce en tremblant et en bipant de plus en plus vite,
-## puis explose.
-
 @export var enemy: Enemy
 @export var tremblement := 2.5
-## Intervalle entre deux bips au début puis à la fin de l'amorce (secondes).
 @export var intervalle_bip_debut := 0.2
 @export var intervalle_bip_fin := 0.05
 

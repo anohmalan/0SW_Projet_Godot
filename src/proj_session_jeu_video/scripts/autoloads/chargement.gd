@@ -1,14 +1,7 @@
 extends Node
 
-## Changements de scène fluides (autoload « Chargement ») : fondu au noir, chargement de la
-## scène en arrière-plan avec une barre de progression, puis fondu vers la nouvelle scène.
-## Le jeu ne se fige plus pendant qu'un niveau se charge.
-##   Chargement.aller_a("res://scenes/niveaux/niveau_1/niveau_1.tscn")
-##   Chargement.recharger()  # recommence la scène actuelle
-
 const DUREE_FONDU_SORTIE := 0.2
 const DUREE_FONDU_ENTREE := 0.3
-## La barre n'apparaît que si le chargement dure (évite un clignotement pour les menus).
 const DELAI_BARRE := 0.25
 
 var _calque: CanvasLayer
@@ -25,13 +18,6 @@ func _ready() -> void:
 	_construire()
 	set_process(false)
 
-
-func est_en_cours() -> bool:
-	return _en_cours
-
-
-## Lance le changement vers la scène « chemin ». « avant » est appelé une fois l'écran noir,
-## juste avant de charger (ex. terminer des chargements d'aperçus).
 func aller_a(chemin: String, avant: Callable = Callable()) -> Error:
 	if _en_cours:
 		return ERR_BUSY
@@ -89,7 +75,7 @@ func _process(delta: float) -> void:
 
 func _entrer(scene: PackedScene) -> void:
 	get_tree().change_scene_to_packed(scene)
-	# La nouvelle scène est en place après deux images ; on dévoile ensuite.
+
 	await get_tree().process_frame
 	await get_tree().process_frame
 	_boite.visible = false

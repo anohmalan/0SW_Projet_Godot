@@ -1,8 +1,5 @@
 extends Node2D
 
-## Fond des menus : l'image couvre toujours tout l'écran (recadrée au besoin), quelle que soit
-## la taille de la fenêtre. Une petite marge laisse la place au léger effet de parallaxe du menu.
-
 const MARGE := 16.0
 
 @onready var _image: Sprite2D = $Sprite2D

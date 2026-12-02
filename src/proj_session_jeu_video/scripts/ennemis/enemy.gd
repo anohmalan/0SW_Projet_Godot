@@ -4,8 +4,6 @@ extends CharacterBody2D
 signal tir_demande(position: Vector2, direction: Vector2, arme: Arme)
 signal est_mort
 
-## TIREUR : garde ses distances et tire. KAMIKAZE : fonce et explose.
-## SENTINELLE : reste à son poste et tire de loin.
 enum Comportement { TIREUR, KAMIKAZE, SENTINELLE }
 
 @export var comportement := Comportement.TIREUR
@@ -17,18 +15,17 @@ enum Comportement { TIREUR, KAMIKAZE, SENTINELLE }
 @export_group("Déplacement")
 @export var vitesse_patrouille := 70.0
 @export var vitesse_poursuite := 130.0
-@export var distance_patrouille := 140.0 # de part et d'autre du point de départ
+@export var distance_patrouille := 140.0 
 @export var amplitude_flottement := 5.0
 
 @export_group("Combat")
 @export var vie_max := 40
 @export var portee_detection := 380.0
 @export var portee_attaque := 300.0
-@export var distance_ideale := 220.0 # distance horizontale gardée avec le joueur
-@export var hauteur_vol := 90.0      # altitude visée au-dessus du joueur
+@export var distance_ideale := 220.0 
+@export var hauteur_vol := 90.0    
 @export var delai_attaque := 1.6
 @export var degats_contact := 10
-## Points rapportés au joueur s'il tue cet ennemi.
 @export var points := 100
 
 @export_group("Butin")
@@ -43,10 +40,10 @@ enum Comportement { TIREUR, KAMIKAZE, SENTINELLE }
 
 const SHADER_FLASH := preload("res://shaders/flash_touche.gdshader")
 const ACCELERATION := 400.0
-const MASQUE_DECOR := 1 # couche "monde" : ce qui bloque la vue
+const MASQUE_DECOR := 1 
 const HAUTEUR_CENTRE_JOUEUR := 58.0
-const DECALAGE_OEIL := Vector2(14.0, -17.0) # sortie du rayon, sprite tourné vers la droite
-const IMAGE_TIR := 2                         # image de l'animation "attack" où l'œil tire
+const DECALAGE_OEIL := Vector2(14.0, -17.0) 
+const IMAGE_TIR := 2                  
 
 var vie := 40
 var direction := 1
@@ -54,7 +51,6 @@ var position_depart := Vector2.ZERO
 var temps_depuis_attaque := 99.0
 var arme: Arme
 var _temps := 0.0
-## Faux si l'ennemi est mort sans l'aide du joueur (kamikaze qui explose).
 var tue_par_joueur := true
 var _materiau_flash := ShaderMaterial.new()
 var _tween_flash: Tween
@@ -66,7 +62,6 @@ var _tween_flash: Tween
 
 
 func _ready() -> void:
-	# Comme le joueur : la machine est pilotée une fois par tick, autour de move_and_slide.
 	state_machine.set_physics_process(false)
 	state_machine.set_process(false)
 	vie = vie_max
@@ -97,7 +92,6 @@ func recevoir_degats(quantite: int, origine_x: float = INF) -> void:
 	if vie == 0:
 		state_machine.change_state(&"EnemyDead")
 		return
-	# Un kamikaze amorcé ne se laisse pas interrompre : il faut l'achever.
 	if state_machine.current_state is EnemyExplode:
 		return
 	var sens := float(-direction)
@@ -116,12 +110,10 @@ func est_immobile() -> bool:
 	return comportement == Comportement.SENTINELLE
 
 
-## État vers lequel la poursuite bascule quand le joueur est à portée.
 func etat_attaque() -> StringName:
 	return &"EnemyExplode" if comportement == Comportement.KAMIKAZE else &"EnemyAttack"
 
 
-## Fin du kamikaze : explosion visuelle, dégâts de zone, puis disparition.
 func exploser() -> void:
 	if scene_explosion != null:
 		var explosion: Node2D = scene_explosion.instantiate()
@@ -133,7 +125,7 @@ func exploser() -> void:
 	if player != null and distance_joueur(player) <= rayon_explosion:
 		player.recevoir_degats(degats_explosion, global_position.x)
 	vie = 0
-	# Autodestruction : ne compte ni comme ennemi vaincu ni pour le score.
+
 	tue_par_joueur = false
 	desactiver_collisions()
 	barre_vie.cacher()
@@ -165,15 +157,11 @@ func point_vise(player: Player) -> Vector2:
 func distance_joueur(player: Player) -> float:
 	return global_position.distance_to(point_vise(player))
 
-
-## Vrai si aucun élément du décor ne se trouve entre l'œil et le joueur.
 func voit_joueur(player: Player) -> bool:
 	var requete := PhysicsRayQueryParameters2D.create(
 		global_position + sprite.position, point_vise(player), MASQUE_DECOR, [get_rid()])
 	return get_world_2d().direct_space_state.intersect_ray(requete).is_empty()
 
-
-## Le joueur est-il assez proche ET visible ?
 func detecte_joueur(player: Player, portee: float) -> bool:
 	return player != null and distance_joueur(player) <= portee and voit_joueur(player)
 
@@ -187,8 +175,6 @@ func flasher(couleur: Color = Color.WHITE, duree: float = 0.15) -> void:
 	_tween_flash.tween_property(_materiau_flash, "shader_parameter/intensite", 0.0, duree) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
-
-## Vol amorti vers un point : ralentit en approchant pour ne pas osciller.
 func voler_vers(cible: Vector2, vitesse_max: float, delta: float) -> void:
 	var ecart := cible - global_position
 	var voulue := ecart.normalized() * minf(vitesse_max, ecart.length() * 3.0)
@@ -210,7 +196,6 @@ func tirer() -> void:
 	Audio.jouer("tir_ennemi", origine, -4.0)
 
 
-## Laisse peut-être un butin à sa place, dans le même parent que l'ennemi.
 func lacher_butin() -> void:
 	if scene_butin == null or randf() > chance_butin:
 		return
@@ -220,7 +205,6 @@ func lacher_butin() -> void:
 	get_parent().add_child(butin)
 
 
-## Le corps ne gêne plus les balles ni le joueur, mais tombe encore sur le décor.
 func desactiver_collisions() -> void:
 	collision_layer = 0
 	zone_contact.set_deferred("monitoring", false)
@@ -231,7 +215,6 @@ func _infliger_degats_contact() -> void:
 		return
 	for corps in zone_contact.get_overlapping_bodies():
 		if corps is Player:
-			# L'invincibilité du joueur évite les dégâts à chaque image.
 			corps.recevoir_degats(degats_contact, global_position.x)
 
 

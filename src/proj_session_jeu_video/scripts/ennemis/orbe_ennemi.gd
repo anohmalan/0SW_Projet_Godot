@@ -1,8 +1,6 @@
 class_name OrbeEnnemi
 extends Balle
 
-## Projectile de l'ennemi : une orbe pulsante avec une traînée, plus lente et lisible qu'une balle.
-
 const RAYON := 6.0
 const LONGUEUR_TRAINEE := 22.0
 
@@ -17,7 +15,6 @@ func _physics_process(delta: float) -> void:
 
 func _draw() -> void:
 	var halo := 1.0 + sin(_pulsation) * 0.15
-	# Traînée : cercles de plus en plus petits et transparents derrière l'orbe.
 	for i in 4:
 		var t := float(i + 1) / 4.0
 		var couleur := _couleur

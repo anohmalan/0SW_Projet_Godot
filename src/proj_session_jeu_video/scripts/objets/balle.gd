@@ -27,8 +27,6 @@ func activer(pos: Vector2, dir: Vector2, arme: Arme, du_joueur: bool) -> void:
 	_degats = arme.degats
 	_couleur = arme.couleur
 	_attend_premier_deplacement = true
-	# Couches : 4 = tirs du joueur, 5 = tirs des ennemis.
-	# Masque : le monde (1) et la cible (3 = ennemis, ou 2 = joueur).
 	collision_layer = 0
 	collision_mask = 0
 	set_collision_layer_value(4 if du_joueur else 5, true)

@@ -1,12 +1,11 @@
 class_name SpriterAnimations
 extends RefCounted
 
-const IGNOREES := ["Climb"]   # squelette différent, inutile pour ce jeu
+const IGNOREES := ["Climb"]  
 
-var cartes: Dictionary = {}          # nom -> Array de règles
+var cartes: Dictionary = {}          
 var _carte_courante: Array = []
 
-# animations[nom] = { nom, longueur, boucle, mainline: [...], timelines: {...} }
 var animations: Dictionary = {}
 
 func charger(chemin: String, nom_entite: String = "Char") -> bool:

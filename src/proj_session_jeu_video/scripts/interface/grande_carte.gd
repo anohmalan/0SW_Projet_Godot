@@ -1,9 +1,6 @@
 class_name GrandeCarte
 extends CanvasLayer
 
-## Carte du niveau en plein écran (action « carte ») : le jeu est en pause pendant
-## qu'elle est ouverte. Montre tout le niveau avec le joueur, le drapeau, les ennemis,
-## les butins et la zone visible à l'écran.
 
 const COULEUR_CADRE := Color(0.282, 0.663, 0.569, 1)
 const COULEUR_FOND_CARTE := Color(0.02, 0.12, 0.11, 0.92)
@@ -34,7 +31,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_echo():
 		return
 	if not visible:
-		# Ne s'ouvre pas par-dessus un autre écran qui a déjà mis le jeu en pause.
 		if event.is_action_pressed("carte") and not get_tree().paused and _carte != null:
 			get_viewport().set_input_as_handled()
 			ouvrir()
@@ -71,9 +67,6 @@ func _process(delta: float) -> void:
 	_zone.queue_redraw()
 
 
-# --- Dessin ------------------------------------------------------------------
-
-## Rectangle où l'image du niveau est dessinée : centré, proportions conservées.
 func _rect_carte() -> Rect2:
 	var disponible := _zone.size
 	var echelle := minf(disponible.x / _carte.cases.size.x, disponible.y / _carte.cases.size.y)
@@ -104,8 +97,7 @@ func _dessiner() -> void:
 		var b := _vers_carte(centre + demi, rect)
 		_zone.draw_rect(Rect2(a, b - a).abs(), CarteNiveau.COULEUR_VUE, false, 1.5)
 
-	# Brouillard : seuls les ennemis et butins des zones déjà explorées sont montrés.
-	# Le drapeau reste toujours visible : on connaît l'objectif, pas le chemin.
+
 	for butin in get_tree().get_nodes_in_group(&"butins"):
 		if _carte.est_explore(butin.global_position):
 			_zone.draw_circle(_vers_carte(butin.global_position, rect), 3.0, CarteNiveau.COULEUR_BUTIN)
@@ -114,7 +106,7 @@ func _dessiner() -> void:
 		if ennemi != null and ennemi.vie > 0 and _carte.est_explore(ennemi.global_position):
 			_zone.draw_circle(_vers_carte(ennemi.global_position, rect), 4.5, CarteNiveau.couleur_ennemi(ennemi))
 
-	# Drapeau : l'objectif, avec un halo pulsant pour qu'il saute aux yeux.
+	# Drapeau : l'objectif, avec un halo
 	var drapeau := get_tree().get_first_node_in_group(&"drapeau") as Node2D
 	if drapeau != null:
 		var pied := _vers_carte(drapeau.global_position, rect)
@@ -123,7 +115,6 @@ func _dessiner() -> void:
 		_zone.draw_circle(pied + Vector2(0, -10), 16.0 + 4.0 * pulsation, halo)
 		CarteNiveau.dessiner_drapeau(_zone, pied, 1.8)
 
-	# Joueur, entouré d'un anneau pulsant.
 	if is_instance_valid(_player):
 		var p := _vers_carte(_player.global_position + Vector2(0, -40), rect)
 		var anneau: Color = CarteNiveau.COULEUR_JOUEUR

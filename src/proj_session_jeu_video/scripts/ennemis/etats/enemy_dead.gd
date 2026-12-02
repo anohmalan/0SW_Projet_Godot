@@ -16,7 +16,6 @@ func handle_inputs(_input_event: InputEvent) -> void:
 	pass
 
 func physics_update(delta: float) -> void:
-	# Plus d'ailes : le corps chute jusqu'au décor.
 	enemy.velocity.x = move_toward(enemy.velocity.x, 0.0, 300.0 * delta)
 	enemy.velocity.y += gravite * delta
 

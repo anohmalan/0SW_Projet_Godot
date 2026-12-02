@@ -2,9 +2,7 @@ class_name EnemyChase
 extends BaseState
 
 @export var enemy: Enemy
-## Au-delà de portee_detection × ce facteur, l'ennemi abandonne la poursuite.
 @export var facteur_abandon := 1.4
-## Temps pendant lequel il continue de chercher un joueur caché derrière le décor.
 @export var memoire := 2.5
 var _temps_sans_vue := 0.0
 
@@ -24,12 +22,10 @@ func physics_update(delta: float) -> void:
 	enemy.orienter(sens)
 	match enemy.comportement:
 		Enemy.Comportement.SENTINELLE:
-			# Reste à son poste ; ne fait que suivre le joueur du regard.
 			enemy.voler_vers(enemy.position_depart, enemy.vitesse_poursuite, delta)
 		Enemy.Comportement.KAMIKAZE:
 			enemy.voler_vers(enemy.point_vise(player), enemy.vitesse_poursuite, delta)
 		_:
-			# Se place en hauteur, à distance de tir, du côté où il se trouve déjà.
 			var cible := enemy.point_vise(player) + Vector2(-sens * enemy.distance_ideale, -enemy.hauteur_vol)
 			enemy.voler_vers(cible, enemy.vitesse_poursuite, delta)
 

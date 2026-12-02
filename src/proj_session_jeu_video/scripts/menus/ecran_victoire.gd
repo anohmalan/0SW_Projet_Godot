@@ -1,10 +1,6 @@
 class_name EcranVictoire
 extends CanvasLayer
 
-## Écran de fin de niveau : « Niveau terminé » (victoire) ou « Mission échouée » (plus de cœurs).
-## Deux blocs côte à côte (Partie / Score), puis les boutons sur une ligne : l'écran reste
-## compact et tient sur l'écran du jeu.
-
 const SCENE_MENU_PRINCIPAL := "res://scenes/menus/menu_principal.tscn"
 const SCENE_CHOIX_NIVEAU := "res://scenes/menus/choisir_niveau.tscn"
 const COULEUR_VICTOIRE := Color(0.247, 0.878, 1.0)
@@ -41,10 +37,6 @@ func _ready() -> void:
 	_menu_principal.pressed.connect(_changer_scene.bind(SCENE_MENU_PRINCIPAL))
 	_quitter.pressed.connect(func() -> void: get_tree().quit())
 
-
-## records : résultat de Progression.enregistrer_victoire() (vide pour un Game Over).
-## score : détail du score (points, bonus_temps, bonus_coeurs, bonus_sans_mort, total).
-## niveau_suivant : scène du niveau suivant ; si renseigné (et victoire), bouton « Niveau suivant ».
 func afficher(temps: float, ennemis_vaincus: int, morts: int, victoire: bool = true,
 		records: Dictionary = {}, score: Dictionary = {}, niveau_suivant: String = "") -> void:
 	_titre.text = "NIVEAU TERMINÉ" if victoire else "MISSION ÉCHOUÉE"
@@ -61,7 +53,6 @@ func afficher(temps: float, ennemis_vaincus: int, morts: int, victoire: bool = t
 	_sous_titre.text = "Premier passage réussi !" if premiere_fois else ""
 	_sous_titre.visible = premiere_fois
 
-	# Note sur trois étoiles, sous le titre, uniquement en cas de victoire.
 	_etoiles.visible = victoire and score.has("seuils")
 	if _etoiles.visible:
 		_etoiles.animer(EtoilesNote.fractions(int(score.get("total", 0)), score["seuils"]))
@@ -114,7 +105,6 @@ func _remplir_score(score: Dictionary, records: Dictionary) -> void:
 	_record.visible = not _record.text.is_empty()
 
 
-## Une ligne « libellé … valeur » ; la valeur passe en doré si c'est un record battu.
 func _ligne(grille: GridContainer, libelle: String, valeur: String, record: bool = false) -> void:
 	var gauche := Label.new()
 	gauche.text = libelle
@@ -134,16 +124,12 @@ func _vider(conteneur: Node) -> void:
 		conteneur.remove_child(enfant)
 		enfant.queue_free()
 
-
-## Chemin vide : recharge le niveau en cours.
 func _changer_scene(chemin: String) -> void:
 	if chemin.is_empty():
 		Chargement.recharger()
 	else:
 		Chargement.aller_a(chemin)
 
-
-## 12450 → « 12 450 » (espace comme séparateur de milliers).
 static func formater_points(valeur: int) -> String:
 	var texte := str(absi(valeur))
 	var resultat := ""

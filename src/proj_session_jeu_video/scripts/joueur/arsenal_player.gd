@@ -25,7 +25,6 @@ func gerer_commandes() -> bool:
 	elif Input.is_action_just_pressed("arme_précédente"):
 		_changer_arme(-1)
 	if Input.is_action_pressed("tir") and temps_depuis_tir >= armes[index_arme].cadence:
-		# La pose de visée doit être choisie avant de calculer l'origine du tir.
 		temps_depuis_tir = 0.0
 		return true
 	return false

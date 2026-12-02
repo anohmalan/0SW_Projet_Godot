@@ -1,11 +1,8 @@
 class_name Butin
 extends CharacterBody2D
 
-## Objet lâché par un ennemi : soin ou munitions. Tombe au sol, puis disparaît s'il n'est pas ramassé.
-
 enum Type { SOIN, MUNITIONS_POMPE, MUNITIONS_SNIPER }
 
-## Points rapportés par un butin ramassé (transmis au niveau via le groupe « niveau »).
 const POINTS := 25
 const QUANTITES := { Type.SOIN: 20, Type.MUNITIONS_POMPE: 6, Type.MUNITIONS_SNIPER: 3 }
 const INDEX_ARME := { Type.MUNITIONS_POMPE: 1, Type.MUNITIONS_SNIPER: 2 } # voir Arme.catalogue()
@@ -39,8 +36,7 @@ static func type_au_hasard() -> Type:
 
 
 func _ready() -> void:
-	add_to_group(&"butins") # repéré par la mini-carte
-	# Petit saut à l'apparition pour attirer l'œil.
+	add_to_group(&"butins") 
 	velocity = Vector2(randf_range(-60.0, 60.0), -220.0)
 
 
@@ -94,7 +90,6 @@ func _draw() -> void:
 		draw_rect(Rect2(centre - Vector2(2, 5), Vector2(4, 10)), couleur)
 		draw_rect(Rect2(centre - Vector2(5, 2), Vector2(10, 4)), couleur)
 	else:
-		# Boîte de munitions : caisse sombre et trois cartouches.
 		draw_rect(Rect2(centre - Vector2(8, 5), Vector2(16, 10)), Color(0.12, 0.12, 0.1))
 		for k in 3:
 			draw_rect(Rect2(centre + Vector2(-6 + k * 5, -4), Vector2(3, 8)), couleur)

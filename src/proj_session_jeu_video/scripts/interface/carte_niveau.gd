@@ -1,10 +1,6 @@
 class_name CarteNiveau
 extends RefCounted
 
-## Image d'un niveau (1 pixel par tuile) construite une seule fois à partir de sa TileMapLayer,
-## partagée par la mini-carte et la grande carte. Fournit aussi la conversion monde → cases,
-## les couleurs, le dessin des icônes communes et le brouillard de guerre (zones explorées).
-
 const COULEUR_SOLIDE := Color(0.33, 0.78, 0.66, 0.95)
 const COULEUR_DECOR := Color(0.1, 0.32, 0.28, 0.55)
 const COULEUR_JOUEUR := Color("#00FFA8")
@@ -23,7 +19,6 @@ var calque: TileMapLayer
 var texture: ImageTexture
 var cases := Rect2i()
 
-## Brouillard : opaque sur les cases jamais vues, transparent sur les cases explorées.
 var texture_brouillard: ImageTexture
 var _brouillard: Image
 var _explore := PackedByteArray()
@@ -38,8 +33,6 @@ func _init(p_calque: TileMapLayer) -> void:
 func est_valide() -> bool:
 	return texture != null and is_instance_valid(calque)
 
-
-## Position monde → position en cases, relative au coin de l'image.
 func en_cases(position_monde: Vector2) -> Vector2:
 	return calque.to_local(position_monde) / Vector2(calque.tile_set.tile_size) - Vector2(cases.position)
 
@@ -54,7 +47,6 @@ func _construire() -> void:
 	var a_physique := tuiles.get_physics_layers_count() > 0
 	for cellule in calque.get_used_cells():
 		var solide := false
-		# Une case peut viser une source retirée du TileSet : on la traite alors comme décor.
 		if a_physique and tuiles.has_source(calque.get_cell_source_id(cellule)):
 			var donnees := calque.get_cell_tile_data(cellule)
 			solide = donnees != null and donnees.get_collision_polygons_count(0) > 0
@@ -69,8 +61,6 @@ func _construire() -> void:
 	texture_brouillard = ImageTexture.create_from_image(_brouillard)
 
 
-## Murs faits de StaticBody2D + CollisionShape2D rectangulaires (ex. niveau 2) : leurs cases
-## sont colorées comme des murs, au même titre que les tuiles qui ont une collision.
 func _marquer_corps_statiques(image: Image) -> void:
 	var monde := calque.get_parent()
 	if monde == null:
@@ -81,7 +71,6 @@ func _marquer_corps_statiques(image: Image) -> void:
 			var rectangle := forme.shape as RectangleShape2D
 			if rectangle == null or forme.disabled:
 				continue
-			# Les 4 coins en coordonnées du monde, puis en cases (gère rotation et échelle).
 			var demi := rectangle.size * 0.5
 			var mini_c := Vector2(INF, INF)
 			var maxi_c := Vector2(-INF, -INF)
@@ -96,10 +85,6 @@ func _marquer_corps_statiques(image: Image) -> void:
 					image.set_pixel(x, y, COULEUR_SOLIDE)
 
 
-# --- Brouillard de guerre ----------------------------------------------------
-
-## Marque comme explorées toutes les cases couvertes par un rectangle du monde
-## (typiquement la zone affichée par la caméra).
 func reveler(zone_monde: Rect2) -> void:
 	if _brouillard == null:
 		return
@@ -123,13 +108,10 @@ func reveler_tout() -> void:
 	_brouillard.fill(Color.TRANSPARENT)
 	_brouillard_modifie = true
 
-
-## Envoie les cases nouvellement explorées à la texture (une fois par mise à jour, pas par case).
 func appliquer_brouillard() -> void:
 	if _brouillard_modifie:
 		texture_brouillard.update(_brouillard)
 		_brouillard_modifie = false
-
 
 func est_explore(position_monde: Vector2) -> bool:
 	if _brouillard == null:
@@ -140,13 +122,9 @@ func est_explore(position_monde: Vector2) -> bool:
 	return _explore[c.y * cases.size.x + c.x] == 1
 
 
-# --- Icônes communes ---------------------------------------------------------
-
 static func couleur_ennemi(ennemi: Enemy) -> Color:
 	return COULEURS_ENNEMIS.get(ennemi.comportement, Color.RED)
 
-
-## Flèche du joueur, pointée dans le sens où il regarde.
 static func dessiner_joueur(toile: CanvasItem, centre: Vector2, direction: int, taille: float = 1.0) -> void:
 	var d := float(direction)
 	var fleche := PackedVector2Array([

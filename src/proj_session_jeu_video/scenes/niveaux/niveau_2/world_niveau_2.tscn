@@ -753,101 +753,38 @@ shape = SubResource("Mur_211")
 
 [node name="Corniches" type="Node2D" parent="." unique_id=786637522]
 
-[node name="Corniche1" parent="Corniches" unique_id=611025150 instance=ExtResource("2_corniche")]
-position = Vector2(208, 1016)
-
-[node name="Corniche2" parent="Corniches" unique_id=1372686665 instance=ExtResource("2_corniche")]
-position = Vector2(240, 968)
-
-[node name="Corniche3" parent="Corniches" unique_id=1268723365 instance=ExtResource("2_corniche")]
-position = Vector2(240, 1064)
-
-[node name="Corniche4" parent="Corniches" unique_id=380080820 instance=ExtResource("2_corniche")]
-position = Vector2(312, 920)
-
-[node name="Corniche5" parent="Corniches" unique_id=894472658 instance=ExtResource("2_corniche")]
-position = Vector2(400, 872)
-
 [node name="Corniche6" parent="Corniches" unique_id=2066976506 instance=ExtResource("2_corniche")]
 position = Vector2(536, 1428)
 
-[node name="Corniche7" parent="Corniches" unique_id=1396908414 instance=ExtResource("2_corniche")]
-position = Vector2(486, 1510)
-
 [node name="Corniche8" parent="Corniches" unique_id=1118022223 instance=ExtResource("2_corniche")]
-position = Vector2(424, 1287)
-
-[node name="Corniche9" parent="Corniches" unique_id=1443724115 instance=ExtResource("2_corniche")]
-position = Vector2(504, 1352)
-
-[node name="Corniche10" parent="Corniches" unique_id=1347370366 instance=ExtResource("2_corniche")]
-position = Vector2(528, 728)
-
-[node name="Corniche11" parent="Corniches" unique_id=240722156 instance=ExtResource("2_corniche")]
-position = Vector2(592, 680)
+position = Vector2(341, 1242)
 
 [node name="Corniche12" parent="Corniches" unique_id=1400515102 instance=ExtResource("2_corniche")]
-position = Vector2(592, 872)
-
-[node name="Corniche13" parent="Corniches" unique_id=128278034 instance=ExtResource("2_corniche")]
-position = Vector2(600, 776)
-
-[node name="Corniche14" parent="Corniches" unique_id=2051672655 instance=ExtResource("2_corniche")]
-position = Vector2(600, 1256)
-
-[node name="Corniche15" parent="Corniches" unique_id=1898451156 instance=ExtResource("2_corniche")]
-position = Vector2(624, 1112)
-
-[node name="Corniche16" parent="Corniches" unique_id=1107668780 instance=ExtResource("2_corniche")]
-position = Vector2(648, 1160)
+position = Vector2(325, 978)
 
 [node name="Corniche17" parent="Corniches" unique_id=656958498 instance=ExtResource("2_corniche")]
-position = Vector2(672, 584)
-
-[node name="Corniche18" parent="Corniches" unique_id=1282801014 instance=ExtResource("2_corniche")]
-position = Vector2(672, 824)
+position = Vector2(532, 529)
 
 [node name="Corniche19" parent="Corniches" unique_id=603221913 instance=ExtResource("2_corniche")]
 position = Vector2(688, 1208)
 
-[node name="Corniche20" parent="Corniches" unique_id=511767315 instance=ExtResource("2_corniche")]
-position = Vector2(688, 1304)
-
 [node name="Corniche21" parent="Corniches" unique_id=1640063683 instance=ExtResource("2_corniche")]
-position = Vector2(720, 488)
+position = Vector2(659, 445)
 
 [node name="Corniche22" parent="Corniches" unique_id=1109883194 instance=ExtResource("2_corniche")]
 position = Vector2(752, 536)
 
-[node name="Corniche23" parent="Corniches" unique_id=1261732570 instance=ExtResource("2_corniche")]
-position = Vector2(752, 632)
-
 [node name="Corniche24" parent="Corniches" unique_id=1896287290 instance=ExtResource("2_corniche")]
 position = Vector2(784, 824)
-
-[node name="Corniche25" parent="Corniches" unique_id=1280323947 instance=ExtResource("2_corniche")]
-position = Vector2(840, 872)
 
 [node name="Corniche26" parent="Corniches" unique_id=1122960728 instance=ExtResource("2_corniche")]
 position = Vector2(1040, 488)
 
-[node name="Corniche27" parent="Corniches" unique_id=952840001 instance=ExtResource("2_corniche")]
-position = Vector2(1104, 440)
-
-[node name="Corniche28" parent="Corniches" unique_id=1472388373 instance=ExtResource("2_corniche")]
-position = Vector2(1256, 1208)
-
-[node name="Corniche29" parent="Corniches" unique_id=1949030896 instance=ExtResource("2_corniche")]
-position = Vector2(1264, 1112)
-
 [node name="Corniche30" parent="Corniches" unique_id=423446306 instance=ExtResource("2_corniche")]
 position = Vector2(1360, 440)
 
-[node name="Corniche31" parent="Corniches" unique_id=598048707 instance=ExtResource("2_corniche")]
-position = Vector2(1368, 1208)
-
 [node name="Corniche32" parent="Corniches" unique_id=1463352895 instance=ExtResource("2_corniche")]
-position = Vector2(1440, 392)
+position = Vector2(1451, 355)
 
 [node name="Corniche33" parent="Corniches" unique_id=425606562 instance=ExtResource("2_corniche")]
 position = Vector2(1448, 1208)
@@ -858,29 +795,14 @@ position = Vector2(1456, 1448)
 [node name="Corniche35" parent="Corniches" unique_id=2088216538 instance=ExtResource("2_corniche")]
 position = Vector2(1552, 392)
 
-[node name="Corniche36" parent="Corniches" unique_id=1223523096 instance=ExtResource("2_corniche")]
-position = Vector2(1632, 344)
-
-[node name="Corniche37" parent="Corniches" unique_id=937382728 instance=ExtResource("2_corniche")]
-position = Vector2(1704, 296)
-
 [node name="Corniche38" parent="Corniches" unique_id=1691826252 instance=ExtResource("2_corniche")]
 position = Vector2(1776, 392)
 
 [node name="Corniche39" parent="Corniches" unique_id=132527369 instance=ExtResource("2_corniche")]
 position = Vector2(1872, 392)
 
-[node name="Corniche40" parent="Corniches" unique_id=1541845164 instance=ExtResource("2_corniche")]
-position = Vector2(1944, 392)
-
 [node name="Corniche41" parent="Corniches" unique_id=1769098783 instance=ExtResource("2_corniche")]
 position = Vector2(1968, 776)
 
 [node name="Corniche42" parent="Corniches" unique_id=237506472 instance=ExtResource("2_corniche")]
 position = Vector2(2192, 488)
-
-[node name="Corniche43" parent="Corniches" unique_id=442308754 instance=ExtResource("2_corniche")]
-position = Vector2(2256, 440)
-
-[node name="Corniche44" parent="Corniches" unique_id=1728287049 instance=ExtResource("2_corniche")]
-position = Vector2(2688, 1208)

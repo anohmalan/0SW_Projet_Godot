@@ -1,10 +1,7 @@
 extends Node
 
-## Réglages du joueur (son, affichage, touches) : appliqués au démarrage et sauvegardés
-## dans user://parametres.cfg. Autoload « Parametres ».
-
 signal touches_changees
-## Émis quand la sourdine change (case des réglages ou raccourci Ctrl+M / R3).
+## Émis quand la sourdine change 
 signal sourdine_changee(actif: bool)
 
 const CHEMIN := "user://parametres.cfg"
@@ -28,7 +25,7 @@ const NOMS_ACTIONS := {
 	&"carte": "Carte du niveau",
 	&"pause": "Pause",
 }
-## Noms des boutons de manette PlayStation (indices SDL de Godot).
+## Noms des boutons de manette PlayStation
 const NOMS_BOUTONS_MANETTE := {
 	0: "Croix", 1: "Rond", 2: "Carré", 3: "Triangle", 4: "Créer", 5: "PS",
 	6: "Options", 7: "L3", 8: "R3", 9: "L1", 10: "R1",
@@ -39,33 +36,36 @@ const NOMS_AXES_MANETTE := {
 	2: ["Stick D ←", "Stick D →"], 3: ["Stick D ↑", "Stick D ↓"],
 	4: ["L2", "L2"], 5: ["R2", "R2"],
 }
+const NOMS_BOUTONS_ARCADE := {
+	0: "X", 1: "B", 2: "Y", 3: "A", 4: "Select", 6: "Start", 9: "L1", 10: "R1",
+}
+const NOMS_AXES_ARCADE := {
+	0: ["Joystick ←", "Joystick →"], 1: ["Joystick ↑", "Joystick ↓"],
+	4: ["R2", "R2"], 5: ["L2", "L2"],
+}
+static var sur_arcade := OS.get_executable_path().to_lower().contains("/home/prof/")
 
 var volume_general := 100.0
 var volume_musique := 100.0
 var volume_effets := 100.0
 var sourdine := false
 var plein_ecran := false
-## Sortie audio choisie (AudioServer.get_output_device_list) ; « Default » suit Windows.
 var sortie_audio := "Default"
 
 var _touches_defaut := {}
 
 
 func _ready() -> void:
-	# Les touches du projet servent de valeurs par défaut pour « Réinitialiser ».
 	for action in ACTIONS_MODIFIABLES:
 		_touches_defaut[action] = _copier(InputMap.action_get_events(action))
 	_charger()
 	appliquer_audio()
 	appliquer_affichage()
 	_ajouter_validation_manette()
-	# Brancher une manette (ex. DualSense en USB) ajoute une carte son que Windows peut choisir
-	# par défaut : on réimpose alors la sortie choisie par le joueur.
+
 	Input.joy_connection_changed.connect(func(_appareil: int, _connecte: bool) -> void:
 		appliquer_sortie_audio.call_deferred())
 
-
-# --- Son et affichage --------------------------------------------------------
 
 func definir_volume_general(valeur: float) -> void:
 	volume_general = clampf(valeur, 0.0, 100.0)
@@ -97,8 +97,6 @@ func definir_sortie_audio(nom: String) -> void:
 	appliquer_sortie_audio()
 	enregistrer()
 
-
-## Applique la sortie choisie si elle existe encore ; sinon, revient à celle de Windows.
 func appliquer_sortie_audio() -> void:
 	var cible := sortie_audio if sortie_audio in AudioServer.get_output_device_list() else "Default"
 	if AudioServer.output_device != cible:
@@ -130,10 +128,6 @@ func appliquer_affichage() -> void:
 	elif not plein_ecran and est_plein_ecran:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 
-
-## Dans Godot 4.7, « ui_accept » (valider un bouton d'interface) ne contient que des touches
-## du clavier : on y ajoute le bouton du bas de la manette (Croix), pour valider dans tous
-## les menus (choix du niveau, pause, écran de fin, réglages…).
 func _ajouter_validation_manette() -> void:
 	var croix := InputEventJoypadButton.new()
 	croix.device = -1
@@ -147,8 +141,6 @@ func _regler_bus(nom: StringName, valeur: float) -> void:
 	if index >= 0:
 		AudioServer.set_bus_volume_db(index, linear_to_db(valeur / 100.0))
 
-
-# --- Touches -----------------------------------------------------------------
 
 func peripherique_de(evenement: InputEvent) -> int:
 	if evenement is InputEventKey or evenement is InputEventMouseButton:
@@ -166,7 +158,6 @@ func evenements(action: StringName, peripherique: int) -> Array[InputEvent]:
 	return resultat
 
 
-## Texte affiché pour les touches d'une action sur un périphérique (ex. « D / Croix dir. → »).
 func description(action: StringName, peripherique: int) -> String:
 	var noms: PackedStringArray = []
 	for evenement in evenements(action, peripherique):
@@ -174,8 +165,6 @@ func description(action: StringName, peripherique: int) -> String:
 	return " / ".join(noms) if not noms.is_empty() else "—"
 
 
-## Remplace, dans l'action, les événements du même type que le nouveau (touche ou souris,
-## bouton de manette, axe de manette), et retire ce même événement des autres actions.
 func assigner(action: StringName, evenement: InputEvent) -> void:
 	var nouvel := normaliser(evenement)
 	if nouvel == null:
@@ -197,8 +186,6 @@ func reinitialiser_touches() -> void:
 	enregistrer()
 	touches_changees.emit()
 
-
-## Copie épurée d'un événement capturé : seule l'identité de la touche est gardée.
 static func normaliser(evenement: InputEvent) -> InputEvent:
 	if evenement is InputEventKey:
 		var touche := InputEventKey.new()
@@ -223,7 +210,7 @@ static func normaliser(evenement: InputEvent) -> InputEvent:
 	return null
 
 
-## Noms français des touches spéciales (Godot les nomme en anglais : « Space », « Right »…).
+## touches spéciales 
 const NOMS_TOUCHES := {
 	KEY_SPACE: "Espace", KEY_ENTER: "Entrée", KEY_KP_ENTER: "Entrée (pavé)", KEY_ESCAPE: "Échap",
 	KEY_TAB: "Tab", KEY_BACKSPACE: "Retour arr.", KEY_SHIFT: "Maj", KEY_CTRL: "Ctrl", KEY_ALT: "Alt",
@@ -239,7 +226,6 @@ const NOMS_TOUCHES := {
 
 static func nom_evenement(evenement: InputEvent) -> String:
 	if evenement is InputEventKey:
-		# Touches spéciales : nom français, d'après la position physique (indépendant du verr. num.).
 		var physique: Key = evenement.physical_keycode if evenement.physical_keycode != KEY_NONE else evenement.keycode
 		if NOMS_TOUCHES.has(physique):
 			return NOMS_TOUCHES[physique]
@@ -256,9 +242,11 @@ static func nom_evenement(evenement: InputEvent) -> String:
 			MOUSE_BUTTON_MIDDLE: return "Clic molette"
 		return "Souris %d" % evenement.button_index
 	if evenement is InputEventJoypadButton:
-		return NOMS_BOUTONS_MANETTE.get(evenement.button_index, "Bouton %d" % evenement.button_index)
+		var noms_boutons: Dictionary = NOMS_BOUTONS_ARCADE if sur_arcade else NOMS_BOUTONS_MANETTE
+		return noms_boutons.get(evenement.button_index, "Bouton %d" % evenement.button_index)
 	if evenement is InputEventJoypadMotion:
-		var noms: Array = NOMS_AXES_MANETTE.get(evenement.axis, ["Axe %d -" % evenement.axis, "Axe %d +" % evenement.axis])
+		var noms_axes: Dictionary = NOMS_AXES_ARCADE if sur_arcade else NOMS_AXES_MANETTE
+		var noms: Array = noms_axes.get(evenement.axis, ["Axe %d -" % evenement.axis, "Axe %d +" % evenement.axis])
 		return noms[1] if evenement.axis_value > 0.0 else noms[0]
 	return "?"
 
@@ -290,7 +278,7 @@ static func _copier(liste: Array) -> Array[InputEvent]:
 	return copie
 
 
-# --- Sauvegarde --------------------------------------------------------------
+# --- Sauvegarde ----
 
 func enregistrer() -> void:
 	var fichier := ConfigFile.new()

@@ -1,16 +1,13 @@
 class_name EtoilesNote
 extends Control
 
-## Note sur trois étoiles. Chaque étoile se remplit de gauche à droite selon une fraction
-## (0 à 1) ; animer() les remplit l'une après l'autre, avec un son quand une étoile est pleine.
-
 const COULEUR_PLEINE := Color("#FFD23F")
 const COULEUR_REFLET := Color("#FFF1A8")
 const COULEUR_VIDE := Color(0.04, 0.16, 0.15, 0.9)
 const COULEUR_CONTOUR := Color(1.0, 0.82, 0.25, 0.55)
 
 @export var taille_etoile := 46.0
-## L'étoile du milieu est un peu plus grande, comme sur un podium.
+
 @export var bonus_milieu := 1.2
 @export var espacement := 16.0
 @export var duree_par_etoile := 0.45
@@ -25,7 +22,6 @@ func _ready() -> void:
 	custom_minimum_size = Vector2(largeur, taille_etoile * bonus_milieu + 6.0)
 
 
-## Remplit les étoiles jusqu'aux fractions données, l'une après l'autre.
 func animer(fractions: Array) -> void:
 	if _tween:
 		_tween.kill()
@@ -42,7 +38,6 @@ func animer(fractions: Array) -> void:
 			_tween.tween_callback(Audio.jouer.bind("menu_validation", Vector2.INF, 0.0, 0.0))
 
 
-## Nombre d'étoiles entièrement pleines pour un total et des seuils (ex. [1000, 2000, 3000]).
 static func nombre_etoiles(total: int, seuils: Array) -> int:
 	var n := 0
 	for seuil in seuils:
@@ -51,7 +46,6 @@ static func nombre_etoiles(total: int, seuils: Array) -> int:
 	return n
 
 
-## Fraction de remplissage de chaque étoile : l'étoile k se remplit entre le seuil k-1 et le seuil k.
 static func fractions(total: int, seuils: Array) -> Array:
 	var resultat := []
 	var precedent := 0.0
@@ -80,7 +74,7 @@ func _dessiner_etoile(centre: Vector2, rayon: float, fraction: float) -> void:
 	var etoile := _forme_etoile(centre, rayon)
 	draw_colored_polygon(etoile, COULEUR_VIDE)
 	if fraction > 0.0:
-		# Partie pleine : l'étoile coupée par un rectangle qui avance de gauche à droite.
+
 		var gauche := centre.x - rayon
 		var droite := gauche + rayon * 2.0 * fraction
 		var bande := PackedVector2Array([

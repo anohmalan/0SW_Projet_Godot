@@ -2,18 +2,18 @@ class_name Arme
 extends Resource
 
 @export var nom := ""
-@export var carte := ""            # carte du soldat (vide = fusil d'assaut d'origine)
-@export var cadence := 0.15        # secondes entre deux tirs
+@export var carte := ""            
+@export var cadence := 0.15   
 @export var degats := 10
-@export var portee := 500.0        # pixels
+@export var portee := 500.0    
 @export var vitesse_balle := 900.0
-@export var projectiles := 1       # plusieurs pour le fusil à pompe
-@export var dispersion := 0.0      # demi-angle de dispersion, en degrés
-@export var munitions_max := -1    # -1 = illimitées
-@export var bouche_y := 0.3        # hauteur du bout du canon dans l'image (0 = haut, 1 = bas)
-@export var decalage_bouche := Vector2.ZERO # correction en pixels du point calculé
+@export var projectiles := 1   
+@export var dispersion := 0.0   
+@export var munitions_max := -1   
+@export var bouche_y := 0.3     
+@export var decalage_bouche := Vector2.ZERO 
 @export var couleur := Color(1.0, 0.85, 0.2)
-@export var son := "tir_fusil"           # effet joué à chaque tir (Audio)
+@export var son := "tir_fusil"       
 
 static func catalogue() -> Array[Arme]:
 	var liste: Array[Arme] = []

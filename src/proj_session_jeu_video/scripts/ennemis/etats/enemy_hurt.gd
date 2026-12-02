@@ -20,5 +20,4 @@ func exit() -> void:
 	enemy.sprite.animation_finished.disconnect(_sur_fin_animation)
 
 func _sur_fin_animation() -> void:
-	# Touché, il repère le joueur et riposte.
 	Transitioned.emit(self, &"EnemyChase")

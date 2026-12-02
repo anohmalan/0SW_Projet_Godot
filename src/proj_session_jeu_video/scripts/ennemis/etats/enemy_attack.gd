@@ -13,7 +13,6 @@ func enter() -> void:
 	enemy.sprite.frame_changed.connect(_sur_image)
 	enemy.sprite.animation_finished.connect(_sur_fin_animation)
 	enemy.sprite.play(&"attack")
-	# Signal pour le joueur : l'ennemi rougit juste avant que le rayon parte.
 	enemy.flasher(Color(1.0, 0.2, 0.3, 0.6), 0.35)
 	Audio.jouer("charge_ennemi", enemy.global_position, -4.0)
 
@@ -31,7 +30,6 @@ func exit() -> void:
 	enemy.sprite.animation_finished.disconnect(_sur_fin_animation)
 
 func _sur_image() -> void:
-	# Le rayon part sur l'image où l'œil s'illumine.
 	if not _a_tire and enemy.sprite.frame == Enemy.IMAGE_TIR:
 		_a_tire = true
 		enemy.tirer()

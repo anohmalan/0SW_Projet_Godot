@@ -1,11 +1,5 @@
 extends Control
 
-## Écran « Choisir un niveau » : une carte par niveau, avec un aperçu de sa carte. Les mondes
-## des aperçus se chargent en arrière-plan (l'écran s'affiche tout de suite) et chaque aperçu
-## n'est dessiné qu'une fois.
-## Pour ajouter un niveau, il suffit d'ajouter une entrée dans NIVEAUX. Les niveaux s'ouvrent
-## dans l'ordre (Progression) ; « id » doit correspondre à l'identifiant du contrôleur du niveau.
-
 const SCENE_MENU_PRINCIPAL := "res://scenes/menus/menu_principal.tscn"
 
 const NIVEAUX := [
@@ -26,7 +20,6 @@ const NIVEAUX := [
 ]
 
 const TAILLE_APERCU := Vector2(320, 180)
-## Images rendues avant de figer un aperçu.
 const IMAGES_AVANT_FIGER := 4
 const COULEUR_TEXTE := Color("#F1F5DF")
 const COULEUR_ACCENT := Color("#00D995")
@@ -38,7 +31,6 @@ const COULEUR_BORDURE := Color("#48A991")
 @onready var _statut: Label = %Statut
 
 var _en_transition := false
-## Aperçus dont le monde se charge encore : chemin de la scène → SubViewport.
 var _apercus_en_attente := {}
 
 
@@ -81,22 +73,17 @@ func _retour_menu() -> void:
 		return
 	Chargement.aller_a(SCENE_MENU_PRINCIPAL, terminer_chargements)
 
-
-## Avant de changer de scène, on récupère les mondes encore en cours de chargement : un
-## chargement en arrière-plan laissé en suspens bloquerait le chargement du niveau suivant.
 func terminer_chargements() -> void:
 	for chemin: String in _apercus_en_attente.keys():
 		ResourceLoader.load_threaded_get(chemin)
 	_apercus_en_attente.clear()
 
 
-# --- Cartes ------------------------------------------------------------------
-
 func _creer_carte(niveau: Dictionary, debloque: bool) -> Button:
 	var existe: bool = not String(niveau["scene"]).is_empty()
 	var disponible := existe and debloque
 	var carte := Button.new()
-	# Hauteur prévue pour 2 lignes de progression (record, puis meilleur score).
+
 	carte.custom_minimum_size = TAILLE_APERCU + Vector2(28, 172)
 	carte.focus_mode = Control.FOCUS_ALL if disponible else Control.FOCUS_NONE
 	carte.disabled = not disponible
@@ -125,7 +112,6 @@ func _creer_carte(niveau: Dictionary, debloque: bool) -> Button:
 	return carte
 
 
-## Progression sous le nom : « TERMINÉ · Record 1:23 · 0 mort » et le meilleur score, ou vide.
 func _texte_progression(identifiant: String) -> String:
 	if not Progression.est_termine(identifiant):
 		return " "
@@ -140,9 +126,6 @@ Meilleur score : %s" % EcranVictoire.formater_points(int(records["meilleur_score
 		texte += " · %d/3 étoiles" % int(records["etoiles"])
 	return texte
 
-
-## Aperçu : la scène du monde rendue dans un SubViewport, cadrée sur ses tuiles. Le monde est
-## chargé en arrière-plan ; il est ajouté dans _process quand il est prêt.
 func _creer_apercu(chemin: String) -> Control:
 	if chemin.is_empty() or not ResourceLoader.exists(chemin):
 		var verrou := _etiquette("VERROUILLÉ", 22, Color(0.45, 0.6, 0.56))
@@ -160,7 +143,7 @@ func _creer_apercu(chemin: String) -> Control:
 	vue.transparent_bg = false
 	vue.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	conteneur.add_child(vue)
-	# Si la mise en page change la taille de l'aperçu, il faut le redessiner une fois.
+
 	conteneur.resized.connect(func() -> void:
 		if vue.get_child_count() > 0:
 			_figer_apres_rendu(vue))
@@ -183,12 +166,12 @@ func _process(_delta: float) -> void:
 
 func _afficher_monde(vue: SubViewport, scene: PackedScene) -> void:
 	var monde: Node2D = scene.instantiate()
-	# Image fixe : rien ne bouge ni ne tourne dans le monde de l'aperçu.
+
 	monde.process_mode = Node.PROCESS_MODE_DISABLED
 	vue.add_child(monde)
 	var camera := Camera2D.new()
 	vue.add_child(camera)
-	# Les positions globales des tuiles ne sont connues qu'une fois la carte dans l'arbre.
+
 	_cadrer.call_deferred(monde, camera, vue)
 
 
@@ -202,8 +185,6 @@ func _cadrer(monde: Node2D, camera: Camera2D, vue: SubViewport) -> void:
 	_figer_apres_rendu(vue)
 
 
-## Rend l'aperçu quelques images (le temps que les tuiles soient construites et dessinées),
-## puis le fige : il ne coûte plus rien ensuite.
 func _figer_apres_rendu(vue: SubViewport) -> void:
 	vue.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	for i in IMAGES_AVANT_FIGER:
@@ -226,8 +207,6 @@ func _zone_tuiles(monde: Node) -> Rect2:
 		zone = rect if not zone.has_area() else zone.merge(rect)
 	return zone
 
-
-# --- Style -------------------------------------------------------------------
 
 func _etiquette(texte: String, taille: int, couleur: Color) -> Label:
 	var etiquette := Label.new()

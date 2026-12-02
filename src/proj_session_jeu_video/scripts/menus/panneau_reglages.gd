@@ -1,11 +1,6 @@
 class_name PanneauReglages
 extends PanelContainer
 
-## Panneau de réglages réutilisable (menu principal et menu pause) :
-## plein écran, volumes, sourdine et configuration des touches.
-## Deux colonnes côte à côte (son et affichage | touches) ; la taille du panneau suit celle
-## de l'écran et la liste des touches défile, pour que tout tienne à l'écran.
-
 signal fermer_demande
 
 const COULEUR_TEXTE := Color("#F1F5DF")
@@ -19,15 +14,13 @@ var _sortie_audio: OptionButton
 var _volume_general: HSlider
 var _volume_musique: HSlider
 var _volume_effets: HSlider
-var _boutons_touches := {} # action -> { Peripherique: Button }
+var _boutons_touches := {} 
 var _bouton_retour: Button
 
-## Touche en cours de capture : { action, peripherique, bouton } ou vide.
 var _capture := {}
-## Heure (ms) du dernier son d'aperçu, pour ne pas en jouer un à chaque cran du curseur.
 var _dernier_apercu := 0
 const INTERVALLE_APERCU_MS := 120
-## Taille maximale du panneau et marge gardée autour, sur les petits écrans.
+
 const TAILLE_MAX := Vector2(1080, 540)
 const MARGE_ECRAN := 32.0
 
@@ -82,7 +75,6 @@ func _ready() -> void:
 	rafraichir()
 
 
-## Le panneau occupe au plus TAILLE_MAX, et jamais plus que l'écran moins une marge.
 func _ajuster_taille() -> void:
 	var ecran := get_viewport().get_visible_rect().size - Vector2.ONE * MARGE_ECRAN * 2.0
 	custom_minimum_size = TAILLE_MAX.min(ecran)
@@ -95,7 +87,6 @@ func _exit_tree() -> void:
 		Parametres.sourdine_changee.disconnect(_sourdine.set_pressed_no_signal)
 
 
-## Remet les contrôles à jour depuis Parametres et place le focus en haut.
 func rafraichir() -> void:
 	_annuler_capture()
 	_plein_ecran.set_pressed_no_signal(Parametres.plein_ecran)
@@ -111,8 +102,6 @@ func rafraichir() -> void:
 func donner_focus() -> void:
 	_plein_ecran.grab_focus()
 
-
-# --- Construction ------------------------------------------------------------
 
 func _section_son_affichage() -> Control:
 	var grille := GridContainer.new()
@@ -166,7 +155,6 @@ func _section_son_affichage() -> Control:
 	return grille
 
 
-## Liste les sorties audio disponibles (relue à chaque ouverture : une manette a pu être branchée).
 func _remplir_sorties_audio() -> void:
 	_sortie_audio.clear()
 	var choisie := 0
@@ -221,7 +209,6 @@ func _ajouter_ligne(grille: GridContainer, texte: String, controle: Control, val
 	grille.add_child(etiquette)
 	controle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	controle.focus_mode = Control.FOCUS_ALL
-	# Focus discret et arrondi, aux couleurs du menu (au lieu du cadre blanc par défaut).
 	var focus := StyleBoxFlat.new()
 	focus.draw_center = false
 	focus.border_color = COULEUR_ACCENT
@@ -239,12 +226,9 @@ func _ajouter_ligne(grille: GridContainer, texte: String, controle: Control, val
 	grille.add_child(valeur if valeur != null else Control.new())
 
 
-# --- Capture d'une touche ----------------------------------------------------
-
 func _demarrer_capture(action: StringName, peripherique: int, bouton: Button) -> void:
 	_annuler_capture()
 	bouton.text = "Appuyez…" if peripherique == Parametres.Peripherique.CLAVIER else "Bouton manette…"
-	# Différé : l'appui qui a activé le bouton ne doit pas être capturé lui-même.
 	set_deferred("_capture", {"action": action, "peripherique": peripherique, "bouton": bouton})
 
 
@@ -256,7 +240,6 @@ func _annuler_capture() -> void:
 func _input(event: InputEvent) -> void:
 	if _capture.is_empty() or not is_visible_in_tree():
 		return
-	# Pendant la capture, aucun événement ne doit naviguer dans les menus ni fermer la pause.
 	get_viewport().set_input_as_handled()
 	if event.is_echo() or not event.is_pressed():
 		return
@@ -276,8 +259,6 @@ func _input(event: InputEvent) -> void:
 	bouton.grab_focus()
 
 
-## Joue un son d'exemple au volume choisi pendant qu'on bouge un curseur (limité en fréquence).
-## La musique, elle, s'entend déjà en continu.
 func _apercu_sonore() -> void:
 	var maintenant := Time.get_ticks_msec()
 	if maintenant - _dernier_apercu < INTERVALLE_APERCU_MS:
@@ -299,8 +280,6 @@ func _mettre_a_jour_etiquettes() -> void:
 		var etiquette: Label = curseur.get_meta("etiquette")
 		etiquette.text = "%d %%" % curseur.value
 
-
-# --- Style -------------------------------------------------------------------
 
 func _titre(texte: String, taille: int) -> Label:
 	var titre := _etiquette(texte, COULEUR_ACCENT)

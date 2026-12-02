@@ -9,7 +9,7 @@ var _suivant := 0
 
 
 func _ready() -> void:
-	add_to_group(&"pools") # compté par le panneau de débogage (F12)
+	add_to_group(&"pools") 
 	for i in taille:
 		var b: Balle = scene_balle.instantiate()
 		add_child(b)
@@ -23,7 +23,6 @@ func tirer(pos: Vector2, dir: Vector2, arme: Arme, du_joueur: bool) -> void:
 			_suivant = (idx + 1) % _balles.size()
 			_balles[idx].activer(pos, dir, arme, du_joueur)
 			return
-	# Aucune balle libre : le tir est ignoré (peu probable avec 64 balles).
 
 
 func tout_desactiver() -> void:
@@ -32,7 +31,6 @@ func tout_desactiver() -> void:
 			b.desactiver()
 
 
-# Utilisé par le panneau de débogage (F12).
 func nombre_actives() -> int:
 	var n := 0
 	for b in _balles:

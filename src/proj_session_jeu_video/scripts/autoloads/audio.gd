@@ -1,16 +1,5 @@
 extends Node
 
-## Gestionnaire audio du jeu (autoload « Audio »).
-## - Effets : Audio.jouer("saut") ou, placé dans le monde, Audio.jouer("explosion", position).
-##   Les fichiers sont lus dans assets/audio/effets/<nom>.wav.
-## - Musique : Audio.musique("niveau_1") lit assets/audio/musique/<nom>.wav en boucle, avec
-##   un fondu enchaîné ; relancer la même piste ne la redémarre pas.
-## - Ambiance : Audio.ambiance("jungle_insectes") lit assets/audio/ambiance/<nom>.wav en boucle,
-##   sous la musique et sur le bus Effets.
-## - Ctrl+M (clavier) ou R3 (clic du stick droit, manette) coupe ou rétablit le son partout
-##   (même en pause), avec une courte notification.
-## Tourne pendant la pause (process_mode = Always) pour les sons des menus.
-
 const DOSSIER_EFFETS := "res://assets/audio/effets/"
 const DOSSIER_MUSIQUE := "res://assets/audio/musique/"
 const DOSSIER_AMBIANCE := "res://assets/audio/ambiance/"
@@ -20,10 +9,8 @@ const TAILLE_POOL := 12
 const TAILLE_POOL_2D := 12
 const DUREE_FONDU := 0.8
 const ATTENUATION_PAUSE_DB := -10.0
-## Niveau de l'ambiance par rapport aux effets : un fond discret.
 const VOLUME_AMBIANCE_DB := -14.0
 
-## Variation aléatoire de hauteur par défaut, pour que les sons répétés ne soient pas identiques.
 @export var variation_hauteur := 0.06
 
 var _effets := {}
@@ -69,11 +56,6 @@ func _ready() -> void:
 	add_child(_lecteur_ambiance)
 
 
-# --- Effets ------------------------------------------------------------------
-
-## Joue un effet. Avec une position, il est placé dans le monde (atténué selon la distance).
-## Raccourci sourdine : Ctrl+M au clavier, R3 à la manette. Traité dans _input, donc avant
-## la grande carte (M seul l'ouvre, dans _unhandled_input).
 func _input(event: InputEvent) -> void:
 	if not _est_raccourci_sourdine(event):
 		return
@@ -85,7 +67,7 @@ func _input(event: InputEvent) -> void:
 func _est_raccourci_sourdine(event: InputEvent) -> bool:
 	var touche := event as InputEventKey
 	if touche != null:
-		return touche.pressed and not touche.echo and touche.physical_keycode == KEY_M 			and touche.is_command_or_control_pressed()
+		return touche.pressed and not touche.echo and touche.physical_keycode == KEY_M	and touche.is_command_or_control_pressed()
 	var bouton := event as InputEventJoypadButton
 	return bouton != null and bouton.pressed and bouton.button_index == JOY_BUTTON_RIGHT_STICK
 
@@ -140,12 +122,10 @@ func jouer(nom: String, position: Vector2 = Vector2.INF, volume_db: float = 0.0,
 		lecteur_2d.play()
 
 
-## Joue au hasard une des variantes « nom_1 » … « nom_N » (ex. bruits de pas).
 func jouer_variante(nom: String, nombre: int, position: Vector2 = Vector2.INF, volume_db: float = 0.0) -> void:
 	jouer("%s_%d" % [nom, randi_range(1, nombre)], position, volume_db)
 
 
-## Branche les sons de menu sur un bouton : survol/focus et validation.
 func brancher_bouton(bouton: BaseButton) -> void:
 	bouton.focus_entered.connect(jouer.bind("menu_navigation", Vector2.INF, -6.0, 0.0))
 	bouton.pressed.connect(jouer.bind("menu_validation", Vector2.INF, -3.0, 0.0))
@@ -157,7 +137,7 @@ func _charger_effets() -> void:
 		push_warning("Dossier des effets introuvable : " + DOSSIER_EFFETS)
 		return
 	for fichier in dossier.get_files():
-		# Dans un jeu exporté, les fichiers apparaissent avec le suffixe .import ou .remap.
+
 		var nom_fichier := fichier.trim_suffix(".import").trim_suffix(".remap")
 		if nom_fichier.get_extension() != "wav" or _effets.has(nom_fichier.get_basename()):
 			continue
@@ -166,9 +146,6 @@ func _charger_effets() -> void:
 			_effets[nom_fichier.get_basename()] = flux
 
 
-# --- Musique -----------------------------------------------------------------
-
-## Lance une piste en boucle (fondu enchaîné). Chaîne vide : arrête la musique.
 func musique(nom: String) -> void:
 	if nom == _piste and _lecteur_musique.playing:
 		return
@@ -184,8 +161,6 @@ func musique(nom: String) -> void:
 func arreter_musique() -> void:
 	musique("")
 
-
-## Baisse la musique pendant la pause (ou un menu), puis la remet à son niveau.
 func attenuer_musique(actif: bool) -> void:
 	_attenue = actif
 	if _lecteur_ambiance.playing:
@@ -215,15 +190,11 @@ func _boucler_musique() -> void:
 	if not _piste.is_empty():
 		_lecteur_musique.play()
 
-
-# --- Ambiance ----------------------------------------------------------------
-
-## Lance une ambiance en boucle (fondu d'entrée). Chaîne vide : l'arrête en fondu.
 func ambiance(nom: String) -> void:
 	if nom == _ambiance and _lecteur_ambiance.playing:
 		return
 	_ambiance = nom
-	# Un fondu en cours (ex. arrêt par le niveau qu'on recharge) ne doit pas couper la nouvelle piste.
+
 	if _tween_ambiance:
 		_tween_ambiance.kill()
 	_tween_ambiance = create_tween()
@@ -250,8 +221,6 @@ func arreter_ambiance() -> void:
 func _volume_ambiance() -> float:
 	return VOLUME_AMBIANCE_DB + (ATTENUATION_PAUSE_DB if _attenue else 0.0)
 
-
-## Boucle sans blanc : réglée dans l'import (loop_mode) ; forcée ici si un .wav ne l'a pas.
 static func _forcer_boucle(flux: AudioStream) -> void:
 	var wav := flux as AudioStreamWAV
 	if wav != null and wav.loop_mode == AudioStreamWAV.LOOP_DISABLED:

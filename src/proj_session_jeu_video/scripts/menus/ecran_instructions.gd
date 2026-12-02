@@ -1,9 +1,5 @@
 extends Control
 
-## Écran Instructions ouvert depuis le menu principal : but du jeu, commandes (lues dans les
-## réglages, donc à jour si le joueur les a modifiées), mécaniques et raccourcis.
-## Haut / bas (ou la molette) font défiler le texte ; Retour revient au menu.
-
 const SCENE_MENU_PRINCIPAL := "res://scenes/menus/menu_principal.tscn"
 const COULEUR_TITRE := Color("#71FFC0")
 const COULEUR_SECTION := Color("#FFD84F")
@@ -110,7 +106,6 @@ func _ready() -> void:
 	_retour.grab_focus.call_deferred()
 
 
-## Traité avant l'interface : le bouton Retour, seul à avoir le focus, ne garde pas haut / bas.
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("retour") and not event.is_echo():
 		get_viewport().set_input_as_handled()

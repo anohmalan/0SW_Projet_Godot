@@ -1,9 +1,6 @@
 class_name HUD
 extends CanvasLayer
 
-## Affiche la vie, le carburant du jetpack, l'arme, les munitions et les cœurs du joueur,
-## le score et des messages.
-
 const COULEUR_PLEINE := Color("#00D995")
 const COULEUR_CRITIQUE := Color("#FF3355")
 const SEUIL_CRITIQUE := 0.3
@@ -36,7 +33,6 @@ var _position_gain := Vector2.ZERO
 
 
 func _ready() -> void:
-	# Copie propre à cette instance : sa couleur change avec la vie.
 	_style_vie = _barre_vie.get_theme_stylebox("fill").duplicate()
 	_barre_vie.add_theme_stylebox_override("fill", _style_vie)
 	_style_jetpack = _style_vie.duplicate()
@@ -47,19 +43,16 @@ func _ready() -> void:
 	_position_gain = _gain.position
 
 
-## Met à jour le score ; un gain positif s'affiche en « +N » qui monte et s'efface.
 func afficher_score(score: int, gain: int) -> void:
 	_score.text = "SCORE  %s" % EcranVictoire.formater_points(score)
 	if gain <= 0:
 		return
-	# Petit « coup » sur le score.
 	_score.pivot_offset = _score.size * 0.5
 	if _tween_score:
 		_tween_score.kill()
 	_score.scale = Vector2.ONE * 1.2
 	_tween_score = create_tween()
 	_tween_score.tween_property(_score, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	# « +N » qui monte en s'effaçant.
 	_gain.text = "+%s" % EcranVictoire.formater_points(gain)
 	if _tween_gain:
 		_tween_gain.kill()
@@ -70,7 +63,6 @@ func afficher_score(score: int, gain: int) -> void:
 	_tween_gain.tween_property(_gain, "modulate:a", 0.0, 0.8).set_delay(0.3)
 
 
-## Message bref au centre-haut de l'écran (ex. « Point de passage activé »).
 func afficher_message(texte: String, duree: float = 2.0) -> void:
 	_message.text = texte
 	if _tween_message:
@@ -88,7 +80,6 @@ func brancher(player: Player) -> void:
 	player.coeurs_changes.connect(_coeurs.definir)
 	player.carburant_change.connect(_sur_carburant_change)
 	_ligne_jetpack.visible = player.jetpack.actif
-	# Le joueur a déjà émis ses valeurs de départ : on les redemande.
 	player.rafraichir()
 
 
@@ -113,7 +104,6 @@ func _sur_vie_changee(vie: int, vie_max: int) -> void:
 func _sur_carburant_change(carburant: float, carburant_max: float) -> void:
 	_barre_jetpack.max_value = carburant_max
 	_barre_jetpack.value = carburant
-	# Plus sombre tant que le réservoir n'est pas assez rempli pour un vrai vol.
 	_style_jetpack.bg_color = COULEUR_JETPACK if carburant >= carburant_max * 0.25 else COULEUR_JETPACK_VIDE
 
 

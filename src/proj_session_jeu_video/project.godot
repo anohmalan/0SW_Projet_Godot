@@ -18,6 +18,7 @@ config/icon="res://assets/icon.svg"
 [autoload]
 
 ApparencePlayer="*uid://c1vvgox4rr12l"
+Arcade="*res://scripts/autoloads/arcade.gd"
 Parametres="*res://scripts/autoloads/parametres.gd"
 Progression="*res://scripts/autoloads/progression.gd"
 Audio="*res://scripts/autoloads/audio.gd"
@@ -137,6 +138,16 @@ vol_haut={
 vol_bas={
 "deadzone": 0.25,
 "events": [Object(InputEventJoypadMotion,"resource_local_to_scene":false,"resource_name":"","device":-1,"axis":3,"axis_value":1.0,"script":null)
+]
+}
+hotkey={
+"deadzone": 0.2,
+"events": [Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"button_index":6,"pressure":0.0,"pressed":false,"script":null)
+]
+}
+quit={
+"deadzone": 0.2,
+"events": [Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"button_index":4,"pressure":0.0,"pressed":false,"script":null)
 ]
 }
 

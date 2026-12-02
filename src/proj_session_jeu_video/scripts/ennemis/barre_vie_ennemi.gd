@@ -1,13 +1,11 @@
 class_name BarreVieEnnemi
 extends Node2D
 
-## Petite jauge au-dessus de l'ennemi, visible seulement après un coup.
 
 @export var largeur := 40.0
 @export var hauteur := 5.0
 @export var duree_affichage := 2.5
 @export var duree_fondu := 0.4
-## Vitesse (fraction de jauge par seconde) à laquelle la bande blanche rattrape la vie.
 @export var vitesse_rattrapage := 0.8
 
 const COULEUR_PLEINE := Color(0.2, 1.0, 0.6)
