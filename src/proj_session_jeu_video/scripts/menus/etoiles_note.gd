@@ -81,6 +81,9 @@ func _dessiner_etoile(centre: Vector2, rayon: float, fraction: float) -> void:
 			Vector2(gauche, centre.y - rayon), Vector2(droite, centre.y - rayon),
 			Vector2(droite, centre.y + rayon), Vector2(gauche, centre.y + rayon)])
 		for morceau in Geometry2D.intersect_polygons(etoile, bande):
+			# Une bande très fine peut produire un morceau sans surface, impossible à trianguler.
+			if Geometry2D.triangulate_polygon(morceau).is_empty():
+				continue
 			draw_colored_polygon(morceau, COULEUR_PLEINE)
 		if fraction >= 1.0:
 			draw_colored_polygon(_forme_etoile(centre + Vector2(-rayon * 0.08, -rayon * 0.08), rayon * 0.45), COULEUR_REFLET)
