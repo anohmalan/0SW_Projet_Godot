@@ -10,3 +10,69 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_instructions")
+
+[node name="Fond" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0902, 0.2471, 0.2275, 1)
+
+[node name="Marge" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 28
+
+[node name="Colonne" type="VBoxContainer" parent="Marge"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Titre" type="Label" parent="Marge/Colonne"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.443, 1, 0.753, 1)
+theme_override_colors/font_outline_color = Color(0.0275, 0.2275, 0.196, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 34
+text = "INSTRUCTIONS"
+horizontal_alignment = 1
+
+[node name="Defilement" type="ScrollContainer" parent="Marge/Colonne"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Contenu" type="HBoxContainer" parent="Marge/Colonne/Defilement"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 40
+
+[node name="Gauche" type="VBoxContainer" parent="Marge/Colonne/Defilement/Contenu"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Droite" type="VBoxContainer" parent="Marge/Colonne/Defilement/Contenu"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Retour" type="Button" parent="Marge/Colonne"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Retour"
+
+[connection signal="pressed" from="Marge/Colonne/Retour" to="." method="_retour_menu"]

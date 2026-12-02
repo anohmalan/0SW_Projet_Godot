@@ -1,7 +1,6 @@
 extends Control
 
 const SCENE_MENU_PRINCIPAL := "res://scenes/menus/menu_principal.tscn"
-const COULEUR_TITRE := Color("#71FFC0")
 const COULEUR_SECTION := Color("#FFD84F")
 const COULEUR_TOUCHE := Color("#9FE8FF")
 const PAS_DEFILEMENT := 70.0
@@ -54,55 +53,20 @@ const RACCOURCIS := [
 	["Échap", "Fermer la grande carte"],
 ]
 
-var _defilement: ScrollContainer
-var _retour: Button
+@onready var _defilement: ScrollContainer = %Defilement
+@onready var _gauche: VBoxContainer = %Gauche
+@onready var _droite: VBoxContainer = %Droite
+@onready var _retour: Button = %Retour
 
 
 func _ready() -> void:
-	var fond := ColorRect.new()
-	fond.color = Color(0.0902, 0.2471, 0.2275)
-	fond.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(fond)
-	fond.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-
-	var marge := MarginContainer.new()
-	for cote in ["left", "right", "top", "bottom"]:
-		marge.add_theme_constant_override("margin_" + cote, 40 if cote in ["left", "right"] else 28)
-	add_child(marge)
-	marge.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-
-	var colonne := VBoxContainer.new()
-	colonne.add_theme_constant_override("separation", 14)
-	marge.add_child(colonne)
-
-	var titre := _label("INSTRUCTIONS", 34, COULEUR_TITRE)
-	titre.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	colonne.add_child(titre)
-
-	_defilement = ScrollContainer.new()
-	_defilement.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_defilement.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	colonne.add_child(_defilement)
-
-	var contenu := HBoxContainer.new()
-	contenu.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	contenu.add_theme_constant_override("separation", 40)
-	_defilement.add_child(contenu)
-
-	var gauche := _colonne_texte(contenu)
-	var droite := _colonne_texte(contenu)
 	for i in SECTIONS.size():
-		_ajouter_section(gauche if i < 4 else droite, SECTIONS[i][0], SECTIONS[i][1])
-	_ajouter_commandes(gauche)
-	_ajouter_raccourcis(droite)
+		_ajouter_section(_gauche if i < 4 else _droite, SECTIONS[i][0], SECTIONS[i][1])
+	_ajouter_commandes(_gauche)
+	_ajouter_raccourcis(_droite)
 
-	_retour = Button.new()
-	_retour.text = "Retour"
-	_retour.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	StyleMenu.styliser_bouton(_retour, 20, 220.0)
 	Audio.brancher_bouton(_retour)
-	_retour.pressed.connect(_retour_menu)
-	colonne.add_child(_retour)
 	_retour.grab_focus.call_deferred()
 
 
@@ -120,14 +84,6 @@ func _input(event: InputEvent) -> void:
 
 func _retour_menu() -> void:
 	Chargement.aller_a(SCENE_MENU_PRINCIPAL)
-
-
-func _colonne_texte(parent: Control) -> VBoxContainer:
-	var boite := VBoxContainer.new()
-	boite.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	boite.add_theme_constant_override("separation", 6)
-	parent.add_child(boite)
-	return boite
 
 
 func _ajouter_section(parent: Control, titre: String, lignes: Array) -> void:
