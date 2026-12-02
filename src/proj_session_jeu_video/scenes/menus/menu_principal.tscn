@@ -11,10 +11,10 @@
 [ext_resource type="Texture2D" uid="uid://dehickb5tjkdx" path="res://assets/menu/icon_settings.svg" id="9_icon_settings"]
 [ext_resource type="Texture2D" uid="uid://nv2c3y1828sm" path="res://assets/menu/icon_exit.svg" id="10_icon_exit"]
 [ext_resource type="Texture2D" uid="uid://b1r5kdbw03lxg" path="res://assets/menu/icon_help.svg" id="11_icon_help"]
-
-[sub_resource type="Theme" id="Theme_iep14"]
+[ext_resource type="Theme" path="res://assets/menu/theme_menus.tres" id="th_menus"]
 
 [node name="MenuPrincipal" type="Control" unique_id=1121587512]
+theme = ExtResource("th_menus")
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -112,7 +112,6 @@ alignment = 1
 unique_name_in_owner = true
 custom_minimum_size = Vector2(190, 70)
 layout_mode = 2
-theme = SubResource("Theme_iep14")
 text = "Jouer"
 icon = ExtResource("7_icon_play")
 

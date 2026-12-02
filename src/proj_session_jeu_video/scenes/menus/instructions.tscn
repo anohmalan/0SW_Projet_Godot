@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/menus/ecran_instructions.gd" id="1_instructions"]
+[ext_resource type="Theme" path="res://assets/menu/theme_menus.tres" id="th_menus"]
 
 [node name="Instructions" type="Control"]
 layout_mode = 3
@@ -9,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("th_menus")
 script = ExtResource("1_instructions")
 
 [node name="Fond" type="ColorRect" parent="."]
@@ -71,8 +73,10 @@ theme_override_constants/separation = 6
 
 [node name="Retour" type="Button" parent="Marge/Colonne"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
 text = "Retour"
 
 [connection signal="pressed" from="Marge/Colonne/Retour" to="." method="_retour_menu"]

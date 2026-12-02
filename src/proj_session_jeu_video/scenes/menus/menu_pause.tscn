@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cktium8iqfd3m" path="res://scripts/menus/menu_pause.gd" id="1_pause"]
 [ext_resource type="PackedScene" path="res://scenes/menus/panneau_reglages.tscn" id="2_panneau"]
+[ext_resource type="Theme" path="res://assets/menu/theme_menus.tres" id="th_menus"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_panneau"]
 content_margin_left = 36.0
@@ -40,6 +41,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Panneau" type="PanelContainer" parent="Centre" unique_id=1184936070]
+theme = ExtResource("th_menus")
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBox_panneau")
 
@@ -58,21 +60,25 @@ horizontal_alignment = 1
 
 [node name="Reprendre" type="Button" parent="Centre/Panneau/Colonne" unique_id=1506914346]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 text = "Reprendre"
 
 [node name="Recommencer" type="Button" parent="Centre/Panneau/Colonne" unique_id=1275371084]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 text = "Recommencer"
 
 [node name="Reglages" type="Button" parent="Centre/Panneau/Colonne" unique_id=426023268]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 text = "Réglages"
 
 [node name="MenuPrincipal" type="Button" parent="Centre/Panneau/Colonne" unique_id=34824998]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 text = "Menu principal"
 

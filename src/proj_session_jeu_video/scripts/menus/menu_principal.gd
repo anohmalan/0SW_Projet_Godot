@@ -26,7 +26,6 @@ func _ready() -> void:
 
 	for index in range(boutons.size()):
 		var bouton := boutons[index]
-		_styliser_bouton(bouton, false)
 		Audio.brancher_bouton(bouton)
 
 		var precedent := boutons[posmod(index - 1, boutons.size())]
@@ -101,55 +100,4 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("retour") and not event.is_echo():
 		get_viewport().set_input_as_handled()
 		_jouer.grab_focus()
-
-func _styliser_bouton(bouton: Button, principal: bool) -> void:
-	bouton.focus_mode = Control.FOCUS_ALL
-	bouton.add_theme_font_size_override("font_size", 22)
-	bouton.add_theme_color_override("font_color", Color("#F1F5DF"))
-	bouton.add_theme_color_override("font_hover_color", Color.WHITE)
-	bouton.add_theme_color_override("font_pressed_color", Color.WHITE)
-	bouton.add_theme_color_override("font_outline_color", Color("#073A32"))
-	bouton.add_theme_constant_override("outline_size", 2)
-
-	var fond := Color("#00D995") if principal else Color("#073A35")
-	var survol := Color("#38FFC0") if principal else Color("#10574B")
-	var bordure := Color("#71FFC0") if principal else Color("#48A991")
-
-	bouton.add_theme_stylebox_override(
-		"normal", _style_bouton(fond, bordure, false)
-	)
-	bouton.add_theme_stylebox_override(
-		"hover", _style_bouton(survol, bordure, true)
-	)
-	bouton.add_theme_stylebox_override(
-		"pressed", _style_bouton(Color("#0B4037"), bordure, false)
-	)
-	bouton.add_theme_stylebox_override(
-		"focus",
-		_style_bouton(
-			Color("#00D995"),
-			Color.WHITE,
-			true
-		)
-	)
-
-func _style_bouton(
-	fond: Color, bordure: Color, illumine: bool
-) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = fond
-	style.border_color = bordure
-	style.set_border_width_all(2)
-	style.corner_radius_top_left = 16
-	style.corner_radius_top_right = 8
-	style.corner_radius_bottom_right = 16
-	style.corner_radius_bottom_left = 8
-	style.content_margin_left = 22
-	style.content_margin_right = 22
-	style.content_margin_top = 14
-	style.content_margin_bottom = 14
-	if illumine:
-		style.shadow_color = Color(0.0, 1.0, 0.62, 0.72)
-		style.shadow_size = 20
-	return style
 

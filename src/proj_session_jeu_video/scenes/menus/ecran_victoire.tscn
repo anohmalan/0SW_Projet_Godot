@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b6vjhk88qtef8" path="res://scripts/menus/ecran_victoire.gd" id="1_victoire"]
 [ext_resource type="Script" uid="uid://c7f0xbjsrj84f" path="res://scripts/menus/etoiles_note.gd" id="2_etoiles"]
+[ext_resource type="Theme" path="res://assets/menu/theme_menus.tres" id="th_menus"]
 
 [sub_resource type="Theme" id="Theme_fin"]
 Label/colors/font_color = Color(0.945, 0.961, 0.875, 1)
@@ -61,6 +62,7 @@ theme = SubResource("Theme_fin")
 
 [node name="Panneau" type="PanelContainer" parent="Centre" unique_id=766512452]
 layout_mode = 2
+theme = ExtResource("th_menus")
 theme_override_styles/panel = SubResource("StyleBox_panneau")
 
 [node name="Colonne" type="VBoxContainer" parent="Centre/Panneau" unique_id=616870284]
@@ -162,26 +164,31 @@ alignment = 1
 [node name="Suivant" type="Button" parent="Centre/Panneau/Colonne/Boutons" unique_id=567275967]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_font_sizes/font_size = 18
 text = "Niveau suivant"
 
 [node name="Rejouer" type="Button" parent="Centre/Panneau/Colonne/Boutons" unique_id=548854175]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_font_sizes/font_size = 18
 text = "Rejouer"
 
 [node name="Niveaux" type="Button" parent="Centre/Panneau/Colonne/Boutons" unique_id=424392346]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_font_sizes/font_size = 18
 text = "Niveaux"
 
 [node name="MenuPrincipal" type="Button" parent="Centre/Panneau/Colonne/Boutons" unique_id=1052730539]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_font_sizes/font_size = 18
 text = "Menu principal"
 
 [node name="Quitter" type="Button" parent="Centre/Panneau/Colonne/Boutons" unique_id=2079024318]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_font_sizes/font_size = 18
 text = "Quitter"
 
 [connection signal="pressed" from="Centre/Panneau/Colonne/Boutons/Suivant" to="." method="_on_suivant_pressed"]

@@ -16,7 +16,6 @@ func _ready() -> void:
 
 	var boutons: Array[Button] = [_reprendre, _recommencer, _reglages, _menu_principal]
 	for bouton in boutons:
-		StyleMenu.styliser_bouton(bouton)
 		Audio.brancher_bouton(bouton)
 	StyleMenu.chainer_focus_vertical(boutons)
 

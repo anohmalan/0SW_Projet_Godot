@@ -65,7 +65,6 @@ func _ready() -> void:
 	_ajouter_commandes(_gauche)
 	_ajouter_raccourcis(_droite)
 
-	StyleMenu.styliser_bouton(_retour, 20, 220.0)
 	Audio.brancher_bouton(_retour)
 	_retour.grab_focus.call_deferred()
 

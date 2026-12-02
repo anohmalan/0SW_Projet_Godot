@@ -29,7 +29,6 @@ var _scene_suivante := ""
 func _ready() -> void:
 	visible = false
 	for bouton in [_suivant, _rejouer, _niveaux, _menu_principal, _quitter]:
-		StyleMenu.styliser_bouton(bouton, 18, 0.0)
 		Audio.brancher_bouton(bouton)
 
 
