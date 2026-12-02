@@ -10,3 +10,5 @@ script = ExtResource("1_orbe")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_orbe")
+
+[connection signal="body_entered" from="." to="." method="_sur_contact"]

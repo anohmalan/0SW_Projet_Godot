@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bu84tp008mrje" path="res://assets/menu/icon_back.svg" id="4_back"]
 [ext_resource type="Texture2D" uid="uid://5gq8d0nxt8ti" path="res://assets/menu/icon_save.svg" id="5_save"]
 [ext_resource type="Script" uid="uid://0fnev5ltb4m" path="res://scripts/menus/platforme_apercu.gd" id="6_platform"]
-[ext_resource type="Script" path="res://scripts/menus/cadre_titre_custom.gd" id="7_title_frame"]
+[ext_resource type="Script" uid="uid://b1nevhlxhea5v" path="res://scripts/menus/cadre_titre_custom.gd" id="7_title_frame"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4vyda"]
 bg_color = Color(0.00784314, 0.0470588, 0.0431373, 0.88)
@@ -114,13 +114,13 @@ theme_override_constants/margin_bottom = 16
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="CadreTitre" type="Control" parent="Marge/Colonne"]
+[node name="CadreTitre" type="Control" parent="Marge/Colonne" unique_id=2096578897]
 custom_minimum_size = Vector2(760, 78)
 layout_mode = 2
 size_flags_horizontal = 0
 script = ExtResource("7_title_frame")
 
-[node name="MargeTitre" type="MarginContainer" parent="Marge/Colonne/CadreTitre"]
+[node name="MargeTitre" type="MarginContainer" parent="Marge/Colonne/CadreTitre" unique_id=38588146]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -218,7 +218,7 @@ stretch = true
 transparent_bg = true
 handle_input_locally = false
 gui_disable_input = true
-size = Vector2i(324, 468)
+size = Vector2i(324, 462)
 size_2d_override = Vector2i(323, 400)
 render_target_update_mode = 4
 
@@ -307,3 +307,5 @@ text = "Ne pas enregistrer"
 
 [connection signal="pressed" from="Marge/Colonne/Actions/RetourCustom" to="." method="_on_retour_custom_pressed"]
 [connection signal="pressed" from="Marge/Colonne/Actions/EnregistrerCustom" to="." method="_on_enregistrer_custom_pressed"]
+[connection signal="pressed" from="ConfirmationRetour/Centre/Panneau/MargeDialogue/ColonneDialogue/EnregistrerEtQuitter" to="." method="_sauvegarder_et_quitter"]
+[connection signal="pressed" from="ConfirmationRetour/Centre/Panneau/MargeDialogue/ColonneDialogue/QuitterSansSauver" to="." method="_retour_menu"]

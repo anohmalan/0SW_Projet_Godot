@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://b30rfggr6tg3y" path="res://assets/menu/icon_helmet.svg" id="8_icon_helmet"]
 [ext_resource type="Texture2D" uid="uid://dehickb5tjkdx" path="res://assets/menu/icon_settings.svg" id="9_icon_settings"]
 [ext_resource type="Texture2D" uid="uid://nv2c3y1828sm" path="res://assets/menu/icon_exit.svg" id="10_icon_exit"]
-[ext_resource type="Texture2D" path="res://assets/menu/icon_help.svg" id="11_icon_help"]
+[ext_resource type="Texture2D" uid="uid://b1r5kdbw03lxg" path="res://assets/menu/icon_help.svg" id="11_icon_help"]
 
 [sub_resource type="Theme" id="Theme_iep14"]
 
@@ -147,3 +147,9 @@ icon = ExtResource("10_icon_exit")
 [node name="StatutMenu" type="Label" parent="Marge/Colonne" unique_id=923417055]
 unique_name_in_owner = true
 layout_mode = 2
+
+[connection signal="pressed" from="Marge/Colonne/Actions/Jouer" to="." method="_ouvrir_scene" binds= ["res://scenes/menus/choisir_niveau.tscn"]]
+[connection signal="pressed" from="Marge/Colonne/Actions/Instructions" to="." method="_ouvrir_scene" binds= ["res://scenes/menus/instructions.tscn"]]
+[connection signal="pressed" from="Marge/Colonne/Actions/Customisation" to="." method="_ouvrir_scene" binds= ["res://scenes/menus/custom_player.tscn"]]
+[connection signal="pressed" from="Marge/Colonne/Actions/Reglages" to="." method="_ouvrir_scene" binds= ["res://scenes/menus/reglages.tscn"]]
+[connection signal="pressed" from="Marge/Colonne/Actions/Quitter" to="." method="_quitter_jeu"]

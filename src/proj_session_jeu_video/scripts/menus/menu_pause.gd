@@ -13,11 +13,6 @@ const SCENE_MENU_PRINCIPAL := "res://scenes/menus/menu_principal.tscn"
 
 func _ready() -> void:
 	visible = false
-	_reprendre.pressed.connect(fermer)
-	_recommencer.pressed.connect(_recommencer_niveau)
-	_reglages.pressed.connect(_ouvrir_reglages)
-	_menu_principal.pressed.connect(_retour_menu_principal)
-	_panneau_reglages.fermer_demande.connect(_fermer_reglages)
 
 	var boutons: Array[Button] = [_reprendre, _recommencer, _reglages, _menu_principal]
 	for bouton in boutons:

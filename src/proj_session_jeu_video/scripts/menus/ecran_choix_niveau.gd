@@ -44,7 +44,6 @@ func _ready() -> void:
 		if premiere == null and not carte.disabled:
 			premiere = carte
 	_styliser_retour()
-	_retour.pressed.connect(_retour_menu)
 	Audio.brancher_bouton(_retour)
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.3)

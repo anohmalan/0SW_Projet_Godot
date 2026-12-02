@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ccw0g3dhmvxoy"]
 
-[ext_resource type="Script" path="res://scripts/objets/explosion.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://pojcr20syre2" path="res://scripts/objets/explosion.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://cfrokj7ykkpo2" path="res://assets/sprites/sprites_joueur/explosion/1.png" id="2_e1"]
 [ext_resource type="Texture2D" uid="uid://cjncuaq3v0e3e" path="res://assets/sprites/sprites_joueur/explosion/2.png" id="3_e2"]
-[ext_resource type="Texture2D" uid="uid://b7kv42dr2ecmf" path="res://assets/sprites/sprites_joueur/explosion/3.png" id="4_e3"]
+[ext_resource type="Texture2D" uid="uid://ct3cbq151a02a" path="res://assets/sprites/sprites_joueur/explosion/3.png" id="4_e3"]
 [ext_resource type="Texture2D" uid="uid://bs5x3orgf31d" path="res://assets/sprites/sprites_joueur/explosion/4.png" id="5_e4"]
 [ext_resource type="Texture2D" uid="uid://bfffc4dlt2kqn" path="res://assets/sprites/sprites_joueur/explosion/5.png" id="6_e5"]
 [ext_resource type="Texture2D" uid="uid://cw5sxu0wg6tp7" path="res://assets/sprites/sprites_joueur/explosion/6.png" id="7_e6"]
@@ -33,13 +33,15 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("8_e7")
 }],
-"loop": false,
+"loop": 0,
 "name": &"default",
 "speed": 14.0
 }]
 
-[node name="Explosion" type="AnimatedSprite2D"]
+[node name="Explosion" type="AnimatedSprite2D" unique_id=831759892]
 z_index = 2
 scale = Vector2(0.2, 0.2)
 sprite_frames = SubResource("SpriteFrames_explosion")
 script = ExtResource("1_script")
+
+[connection signal="animation_finished" from="." to="." method="queue_free"]

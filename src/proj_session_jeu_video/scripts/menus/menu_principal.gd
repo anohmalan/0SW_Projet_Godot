@@ -20,20 +20,6 @@ func _ready() -> void:
 	_visuel.appliquer_apparence(ApparencePlayer.selection)
 	_statut.text = ApparencePlayer.erreur_chargement
 
-	_jouer.pressed.connect(
-		_ouvrir_scene.bind("res://scenes/menus/choisir_niveau.tscn")
-	)
-	_customisation.pressed.connect(
-		_ouvrir_scene.bind("res://scenes/menus/custom_player.tscn")
-	)
-	_reglages.pressed.connect(
-		_ouvrir_scene.bind("res://scenes/menus/reglages.tscn")
-	)
-	_instructions.pressed.connect(
-		_ouvrir_scene.bind("res://scenes/menus/instructions.tscn")
-	)
-	_quitter.pressed.connect(_quitter_jeu)
-
 	var boutons: Array[Button] = [
 		_jouer, _instructions, _customisation, _reglages, _quitter
 	]

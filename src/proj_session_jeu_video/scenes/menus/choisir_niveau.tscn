@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://c8kew3q5oujtw"]
 
-[ext_resource type="Script" path="res://scripts/menus/ecran_choix_niveau.gd" id="1_ecran"]
+[ext_resource type="Script" uid="uid://bsn5vxn8fie7s" path="res://scripts/menus/ecran_choix_niveau.gd" id="1_ecran"]
 [ext_resource type="PackedScene" uid="uid://biopt84v10yqs" path="res://scenes/menus/arriere_plan_menu.tscn" id="2_fond"]
 [ext_resource type="Texture2D" uid="uid://b2p50i4i3f33b" path="res://assets/menu/title_wing_left.svg" id="3_aile_g"]
 [ext_resource type="Texture2D" uid="uid://b42yeilng0a0x" path="res://assets/menu/title_wing_right.svg" id="4_aile_d"]
-[ext_resource type="Texture2D" path="res://assets/menu/icon_back.svg" id="5_icone_retour"]
+[ext_resource type="Texture2D" uid="uid://bu84tp008mrje" path="res://assets/menu/icon_back.svg" id="5_icone_retour"]
 
-[node name="ChoisirNiveau" type="Control"]
+[node name="ChoisirNiveau" type="Control" unique_id=1309609750]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,9 +15,9 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ecran")
 
-[node name="arriere_plan_menu" parent="." instance=ExtResource("2_fond")]
+[node name="arriere_plan_menu" parent="." unique_id=1923148101 instance=ExtResource("2_fond")]
 
-[node name="Voile" type="ColorRect" parent="."]
+[node name="Voile" type="ColorRect" parent="." unique_id=899707934]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,7 +27,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.01, 0.06, 0.05, 0.45)
 
-[node name="Marge" type="MarginContainer" parent="."]
+[node name="Marge" type="MarginContainer" parent="." unique_id=140761430]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,23 +39,23 @@ theme_override_constants/margin_top = 28
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 28
 
-[node name="Colonne" type="VBoxContainer" parent="Marge"]
+[node name="Colonne" type="VBoxContainer" parent="Marge" unique_id=265817353]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="BandeauTitre" type="HBoxContainer" parent="Marge/Colonne"]
+[node name="BandeauTitre" type="HBoxContainer" parent="Marge/Colonne" unique_id=641723161]
 layout_mode = 2
-alignment = 1
 theme_override_constants/separation = 16
+alignment = 1
 
-[node name="AileGauche" type="TextureRect" parent="Marge/Colonne/BandeauTitre"]
+[node name="AileGauche" type="TextureRect" parent="Marge/Colonne/BandeauTitre" unique_id=2016675758]
 custom_minimum_size = Vector2(90, 40)
 layout_mode = 2
 texture = ExtResource("3_aile_g")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Titre" type="Label" parent="Marge/Colonne/BandeauTitre"]
+[node name="Titre" type="Label" parent="Marge/Colonne/BandeauTitre" unique_id=157016372]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.945, 0.961, 0.875, 1)
 theme_override_colors/font_outline_color = Color(0.027, 0.227, 0.196, 1)
@@ -63,35 +63,36 @@ theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 38
 text = "CHOISIR UN NIVEAU"
 
-[node name="AileDroite" type="TextureRect" parent="Marge/Colonne/BandeauTitre"]
+[node name="AileDroite" type="TextureRect" parent="Marge/Colonne/BandeauTitre" unique_id=792397897]
 custom_minimum_size = Vector2(90, 40)
 layout_mode = 2
 texture = ExtResource("4_aile_d")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Centre" type="CenterContainer" parent="Marge/Colonne"]
+[node name="Centre" type="CenterContainer" parent="Marge/Colonne" unique_id=238385482]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Cartes" type="HBoxContainer" parent="Marge/Colonne/Centre"]
+[node name="Cartes" type="HBoxContainer" parent="Marge/Colonne/Centre" unique_id=1469428825]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 32
 
-[node name="Statut" type="Label" parent="Marge/Colonne"]
+[node name="Statut" type="Label" parent="Marge/Colonne" unique_id=1046346316]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.45, 0.45, 1)
 horizontal_alignment = 1
 
-[node name="Actions" type="HBoxContainer" parent="Marge/Colonne"]
+[node name="Actions" type="HBoxContainer" parent="Marge/Colonne" unique_id=821417183]
 layout_mode = 2
 
-[node name="Retour" type="Button" parent="Marge/Colonne/Actions"]
+[node name="Retour" type="Button" parent="Marge/Colonne/Actions" unique_id=1401857383]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(180, 52)
 layout_mode = 2
 text = "Retour"
 icon = ExtResource("5_icone_retour")
-expand_icon = false
+
+[connection signal="pressed" from="Marge/Colonne/Actions/Retour" to="." method="_retour_menu"]

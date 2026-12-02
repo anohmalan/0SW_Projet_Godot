@@ -16,3 +16,5 @@ script = ExtResource("1_drapeau")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1067304824]
 position = Vector2(14, -70)
 shape = SubResource("RectangleShape2D_drapeau")
+
+[connection signal="body_entered" from="." to="." method="_sur_entree"]

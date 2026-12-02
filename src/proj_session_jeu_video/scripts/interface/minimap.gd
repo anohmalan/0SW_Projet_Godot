@@ -19,7 +19,6 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_materiau.shader = SHADER_MASQUE
 	material = _materiau
-	resized.connect(_mettre_a_jour_masque)
 	_mettre_a_jour_masque()
 	set_process(false)
 

@@ -31,11 +31,14 @@ func _ready() -> void:
 	for bouton in [_suivant, _rejouer, _niveaux, _menu_principal, _quitter]:
 		StyleMenu.styliser_bouton(bouton, 18, 0.0)
 		Audio.brancher_bouton(bouton)
-	_suivant.pressed.connect(func() -> void: _changer_scene(_scene_suivante))
-	_rejouer.pressed.connect(_changer_scene.bind(""))
-	_niveaux.pressed.connect(_changer_scene.bind(SCENE_CHOIX_NIVEAU))
-	_menu_principal.pressed.connect(_changer_scene.bind(SCENE_MENU_PRINCIPAL))
-	_quitter.pressed.connect(func() -> void: get_tree().quit())
+
+
+func _on_suivant_pressed() -> void:
+	_changer_scene(_scene_suivante)
+
+
+func _on_quitter_pressed() -> void:
+	get_tree().quit()
 
 func afficher(temps: float, ennemis_vaincus: int, morts: int, victoire: bool = true,
 		records: Dictionary = {}, score: Dictionary = {}, niveau_suivant: String = "") -> void:

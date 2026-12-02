@@ -13,7 +13,6 @@ var _attend_premier_deplacement := false
 
 
 func _ready() -> void:
-	body_entered.connect(_sur_contact)
 	desactiver()
 
 

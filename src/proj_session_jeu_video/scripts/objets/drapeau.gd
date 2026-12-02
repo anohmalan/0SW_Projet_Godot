@@ -17,7 +17,6 @@ var _atteint := false
 
 func _ready() -> void:
 	add_to_group(&"drapeau")
-	body_entered.connect(_sur_entree)
 	if poser_au_sol:
 		_descendre_au_sol.call_deferred()
 

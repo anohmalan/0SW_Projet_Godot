@@ -8,7 +8,6 @@ const SCENE_MENU_PRINCIPAL := "res://scenes/menus/menu_principal.tscn"
 
 
 func _ready() -> void:
-	_panneau.fermer_demande.connect(_retour_menu)
 	_panneau.donner_focus.call_deferred()
 
 

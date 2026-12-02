@@ -31,8 +31,6 @@ var _focus_avant_confirmation: Control
 func _ready() -> void:
 	_selection = ApparencePlayer.selection.duplicate(true)
 	_custom_apercu.appliquer_apparence(_selection)
-	_enregistrer_et_quitter.pressed.connect(_sauvegarder_et_quitter)
-	_quitter_sans_sauver.pressed.connect(_retour_menu)
 
 	for categorie: String in CATEGORIES:
 		_ajouter_categorie(categorie)

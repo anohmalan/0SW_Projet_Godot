@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://f2237vcac10i"]
 
-[ext_resource type="Script" path="res://scripts/menus/menu_pause.gd" id="1_pause"]
-[ext_resource type="Script" path="res://scripts/menus/panneau_reglages.gd" id="2_panneau"]
+[ext_resource type="Script" uid="uid://cktium8iqfd3m" path="res://scripts/menus/menu_pause.gd" id="1_pause"]
+[ext_resource type="Script" uid="uid://bduhs3edfmwwe" path="res://scripts/menus/panneau_reglages.gd" id="2_panneau"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_panneau"]
 content_margin_left = 36.0
@@ -19,12 +19,12 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 24
 corner_radius_bottom_left = 12
 
-[node name="MenuPause" type="CanvasLayer"]
+[node name="MenuPause" type="CanvasLayer" unique_id=587705022]
 process_mode = 3
 layer = 10
 script = ExtResource("1_pause")
 
-[node name="Fond" type="ColorRect" parent="."]
+[node name="Fond" type="ColorRect" parent="." unique_id=829524734]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -32,22 +32,22 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0.05, 0.04, 0.6)
 
-[node name="Centre" type="CenterContainer" parent="."]
+[node name="Centre" type="CenterContainer" parent="." unique_id=1077036925]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Panneau" type="PanelContainer" parent="Centre"]
+[node name="Panneau" type="PanelContainer" parent="Centre" unique_id=1184936070]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBox_panneau")
 
-[node name="Colonne" type="VBoxContainer" parent="Centre/Panneau"]
+[node name="Colonne" type="VBoxContainer" parent="Centre/Panneau" unique_id=1933224764]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="Titre" type="Label" parent="Centre/Panneau/Colonne"]
+[node name="Titre" type="Label" parent="Centre/Panneau/Colonne" unique_id=1181345458]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0.851, 0.584, 1)
 theme_override_colors/font_outline_color = Color(0.027, 0.227, 0.196, 1)
@@ -56,28 +56,34 @@ theme_override_font_sizes/font_size = 40
 text = "PAUSE"
 horizontal_alignment = 1
 
-[node name="Reprendre" type="Button" parent="Centre/Panneau/Colonne"]
+[node name="Reprendre" type="Button" parent="Centre/Panneau/Colonne" unique_id=1506914346]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Reprendre"
 
-[node name="Recommencer" type="Button" parent="Centre/Panneau/Colonne"]
+[node name="Recommencer" type="Button" parent="Centre/Panneau/Colonne" unique_id=1275371084]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Recommencer"
 
-[node name="Reglages" type="Button" parent="Centre/Panneau/Colonne"]
+[node name="Reglages" type="Button" parent="Centre/Panneau/Colonne" unique_id=426023268]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Réglages"
 
-[node name="MenuPrincipal" type="Button" parent="Centre/Panneau/Colonne"]
+[node name="MenuPrincipal" type="Button" parent="Centre/Panneau/Colonne" unique_id=34824998]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Menu principal"
 
-[node name="PanneauReglages" type="PanelContainer" parent="Centre"]
+[node name="PanneauReglages" type="PanelContainer" parent="Centre" unique_id=897405623]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 script = ExtResource("2_panneau")
+
+[connection signal="pressed" from="Centre/Panneau/Colonne/Reprendre" to="." method="fermer"]
+[connection signal="pressed" from="Centre/Panneau/Colonne/Recommencer" to="." method="_recommencer_niveau"]
+[connection signal="pressed" from="Centre/Panneau/Colonne/Reglages" to="." method="_ouvrir_reglages"]
+[connection signal="pressed" from="Centre/Panneau/Colonne/MenuPrincipal" to="." method="_retour_menu_principal"]
+[connection signal="fermer_demande" from="Centre/PanneauReglages" to="." method="_fermer_reglages"]

@@ -1,7 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://d2x548d3pdpc4"]
 
-[ext_resource type="Script" path="res://scripts/menus/ecran_victoire.gd" id="1_victoire"]
-[ext_resource type="Script" path="res://scripts/menus/etoiles_note.gd" id="2_etoiles"]
+[ext_resource type="Script" uid="uid://b6vjhk88qtef8" path="res://scripts/menus/ecran_victoire.gd" id="1_victoire"]
+[ext_resource type="Script" uid="uid://c7f0xbjsrj84f" path="res://scripts/menus/etoiles_note.gd" id="2_etoiles"]
+
+[sub_resource type="Theme" id="Theme_fin"]
+Label/colors/font_color = Color(0.945, 0.961, 0.875, 1)
+Label/colors/font_outline_color = Color(0.027, 0.227, 0.196, 1)
+Label/constants/outline_size = 3
+Label/font_sizes/font_size = 18
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_panneau"]
 content_margin_left = 36.0
@@ -32,18 +38,12 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="Theme" id="Theme_fin"]
-Label/colors/font_color = Color(0.945, 0.961, 0.875, 1)
-Label/colors/font_outline_color = Color(0.027, 0.227, 0.196, 1)
-Label/constants/outline_size = 3
-Label/font_sizes/font_size = 18
-
-[node name="EcranVictoire" type="CanvasLayer"]
+[node name="EcranVictoire" type="CanvasLayer" unique_id=1905752413]
 process_mode = 3
 layer = 20
 script = ExtResource("1_victoire")
 
-[node name="Fond" type="ColorRect" parent="."]
+[node name="Fond" type="ColorRect" parent="." unique_id=1733843522]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -51,7 +51,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0.05, 0.04, 0.72)
 
-[node name="Centre" type="CenterContainer" parent="."]
+[node name="Centre" type="CenterContainer" parent="." unique_id=68777660]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -59,15 +59,15 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_fin")
 
-[node name="Panneau" type="PanelContainer" parent="Centre"]
+[node name="Panneau" type="PanelContainer" parent="Centre" unique_id=766512452]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBox_panneau")
 
-[node name="Colonne" type="VBoxContainer" parent="Centre/Panneau"]
+[node name="Colonne" type="VBoxContainer" parent="Centre/Panneau" unique_id=616870284]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="Titre" type="Label" parent="Centre/Panneau/Colonne"]
+[node name="Titre" type="Label" parent="Centre/Panneau/Colonne" unique_id=1344084715]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.247, 0.878, 1, 1)
@@ -76,70 +76,70 @@ theme_override_font_sizes/font_size = 34
 text = "NIVEAU TERMINÉ"
 horizontal_alignment = 1
 
-[node name="Etoiles" type="Control" parent="Centre/Panneau/Colonne"]
+[node name="Etoiles" type="Control" parent="Centre/Panneau/Colonne" unique_id=616619800]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
 script = ExtResource("2_etoiles")
 
-[node name="SousTitre" type="Label" parent="Centre/Panneau/Colonne"]
+[node name="SousTitre" type="Label" parent="Centre/Panneau/Colonne" unique_id=836511015]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.86, 0.25, 1)
 theme_override_font_sizes/font_size = 16
 horizontal_alignment = 1
 
-[node name="Blocs" type="HBoxContainer" parent="Centre/Panneau/Colonne"]
+[node name="Blocs" type="HBoxContainer" parent="Centre/Panneau/Colonne" unique_id=911027530]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="BlocPartie" type="PanelContainer" parent="Centre/Panneau/Colonne/Blocs"]
+[node name="BlocPartie" type="PanelContainer" parent="Centre/Panneau/Colonne/Blocs" unique_id=2118525279]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBox_bloc")
 
-[node name="Partie" type="VBoxContainer" parent="Centre/Panneau/Colonne/Blocs/BlocPartie"]
+[node name="Partie" type="VBoxContainer" parent="Centre/Panneau/Colonne/Blocs/BlocPartie" unique_id=668972545]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="TitrePartie" type="Label" parent="Centre/Panneau/Colonne/Blocs/BlocPartie/Partie"]
+[node name="TitrePartie" type="Label" parent="Centre/Panneau/Colonne/Blocs/BlocPartie/Partie" unique_id=1382603305]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0.851, 0.584, 1)
 theme_override_font_sizes/font_size = 16
 text = "PARTIE"
 
-[node name="GrillePartie" type="GridContainer" parent="Centre/Panneau/Colonne/Blocs/BlocPartie/Partie"]
+[node name="GrillePartie" type="GridContainer" parent="Centre/Panneau/Colonne/Blocs/BlocPartie/Partie" unique_id=886126424]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/h_separation = 24
 theme_override_constants/v_separation = 4
 columns = 2
 
-[node name="BlocScore" type="PanelContainer" parent="Centre/Panneau/Colonne/Blocs"]
+[node name="BlocScore" type="PanelContainer" parent="Centre/Panneau/Colonne/Blocs" unique_id=129536077]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBox_bloc")
 
-[node name="Score" type="VBoxContainer" parent="Centre/Panneau/Colonne/Blocs/BlocScore"]
+[node name="Score" type="VBoxContainer" parent="Centre/Panneau/Colonne/Blocs/BlocScore" unique_id=1766949245]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="TitreScore" type="Label" parent="Centre/Panneau/Colonne/Blocs/BlocScore/Score"]
+[node name="TitreScore" type="Label" parent="Centre/Panneau/Colonne/Blocs/BlocScore/Score" unique_id=1137486663]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0.851, 0.584, 1)
 theme_override_font_sizes/font_size = 16
 text = "SCORE"
 
-[node name="GrilleScore" type="GridContainer" parent="Centre/Panneau/Colonne/Blocs/BlocScore/Score"]
+[node name="GrilleScore" type="GridContainer" parent="Centre/Panneau/Colonne/Blocs/BlocScore/Score" unique_id=1386304255]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/h_separation = 24
 theme_override_constants/v_separation = 4
 columns = 2
 
-[node name="Total" type="Label" parent="Centre/Panneau/Colonne/Blocs/BlocScore/Score"]
+[node name="Total" type="Label" parent="Centre/Panneau/Colonne/Blocs/BlocScore/Score" unique_id=1416758004]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.86, 0.25, 1)
@@ -147,39 +147,45 @@ theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 2
 
-[node name="Record" type="Label" parent="Centre/Panneau/Colonne/Blocs/BlocScore/Score"]
+[node name="Record" type="Label" parent="Centre/Panneau/Colonne/Blocs/BlocScore/Score" unique_id=81795110]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 0.75, 0.7, 1)
 theme_override_font_sizes/font_size = 14
 horizontal_alignment = 2
 
-[node name="Boutons" type="HBoxContainer" parent="Centre/Panneau/Colonne"]
+[node name="Boutons" type="HBoxContainer" parent="Centre/Panneau/Colonne" unique_id=108092669]
 layout_mode = 2
-alignment = 1
 theme_override_constants/separation = 12
+alignment = 1
 
-[node name="Suivant" type="Button" parent="Centre/Panneau/Colonne/Boutons"]
+[node name="Suivant" type="Button" parent="Centre/Panneau/Colonne/Boutons" unique_id=567275967]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Niveau suivant"
 
-[node name="Rejouer" type="Button" parent="Centre/Panneau/Colonne/Boutons"]
+[node name="Rejouer" type="Button" parent="Centre/Panneau/Colonne/Boutons" unique_id=548854175]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Rejouer"
 
-[node name="Niveaux" type="Button" parent="Centre/Panneau/Colonne/Boutons"]
+[node name="Niveaux" type="Button" parent="Centre/Panneau/Colonne/Boutons" unique_id=424392346]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Niveaux"
 
-[node name="MenuPrincipal" type="Button" parent="Centre/Panneau/Colonne/Boutons"]
+[node name="MenuPrincipal" type="Button" parent="Centre/Panneau/Colonne/Boutons" unique_id=1052730539]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Menu principal"
 
-[node name="Quitter" type="Button" parent="Centre/Panneau/Colonne/Boutons"]
+[node name="Quitter" type="Button" parent="Centre/Panneau/Colonne/Boutons" unique_id=2079024318]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Quitter"
+
+[connection signal="pressed" from="Centre/Panneau/Colonne/Boutons/Suivant" to="." method="_on_suivant_pressed"]
+[connection signal="pressed" from="Centre/Panneau/Colonne/Boutons/Rejouer" to="." method="_changer_scene" binds= [""]]
+[connection signal="pressed" from="Centre/Panneau/Colonne/Boutons/Niveaux" to="." method="_changer_scene" binds= ["res://scenes/menus/choisir_niveau.tscn"]]
+[connection signal="pressed" from="Centre/Panneau/Colonne/Boutons/MenuPrincipal" to="." method="_changer_scene" binds= ["res://scenes/menus/menu_principal.tscn"]]
+[connection signal="pressed" from="Centre/Panneau/Colonne/Boutons/Quitter" to="." method="_on_quitter_pressed"]
