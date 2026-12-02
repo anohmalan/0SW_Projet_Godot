@@ -121,7 +121,10 @@ func _ajouter_raccourcis(parent: Control) -> void:
 	var retour := ["%s  /  %s" % [
 		Parametres.description(&"retour", Parametres.Peripherique.CLAVIER),
 		Parametres.description(&"retour", Parametres.Peripherique.MANETTE)], "Revenir en arrière dans les menus"]
-	for raccourci in [pause, retour] + RACCOURCIS:
+	var quitter := ["%s + %s" % [
+		Parametres.description(&"hotkey", Parametres.Peripherique.MANETTE),
+		Parametres.description(&"quit", Parametres.Peripherique.MANETTE)], "Quitter le jeu (maintenir les deux boutons)"]
+	for raccourci in [pause, retour, quitter] + RACCOURCIS:
 		grille.add_child(_label(raccourci[0], 16, COULEUR_TOUCHE))
 		var texte := _label(raccourci[1], 16, StyleMenu.COULEUR_TEXTE)
 		texte.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
