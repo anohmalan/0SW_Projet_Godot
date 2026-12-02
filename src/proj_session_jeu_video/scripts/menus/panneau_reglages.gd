@@ -3,10 +3,6 @@ extends PanelContainer
 
 signal fermer_demande
 
-const COULEUR_TEXTE := Color("#F1F5DF")
-const COULEUR_ACCENT := Color("#00D995")
-const COULEUR_FOND := Color("#073A35")
-const COULEUR_BORDURE := Color("#48A991")
 const INTERVALLE_APERCU_MS := 120
 const TAILLE_MAX := Vector2(1080, 540)
 const MARGE_ECRAN := 32.0
@@ -34,12 +30,8 @@ var _dernier_apercu := 0
 
 
 func _ready() -> void:
-	for controle: Control in [_plein_ecran, _volume_general, _volume_musique, _volume_effets, _sourdine, _sortie_audio]:
-		_styliser_controle(controle)
-	for bouton: BaseButton in [_plein_ecran, _sourdine, _sortie_audio]:
+	for bouton: BaseButton in [_plein_ecran, _sourdine, _sortie_audio, _bouton_reinitialiser, _bouton_retour]:
 		Audio.brancher_bouton(bouton)
-	_styliser_bouton(_bouton_reinitialiser)
-	_styliser_bouton(_bouton_retour)
 	_creer_boutons_touches()
 
 	Parametres.touches_changees.connect(_rafraichir_touches)
@@ -143,9 +135,9 @@ func _creer_boutons_touches() -> void:
 		_boutons_touches[action] = {}
 		for peripherique in [Parametres.Peripherique.CLAVIER, Parametres.Peripherique.MANETTE]:
 			var bouton := Button.new()
-			_styliser_bouton(bouton)
+			Audio.brancher_bouton(bouton)
+			bouton.theme_type_variation = &"BoutonTouche"
 			bouton.custom_minimum_size = Vector2(170, 0)
-			bouton.add_theme_font_size_override("font_size", 15)
 			bouton.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			bouton.clip_text = true
 			bouton.pressed.connect(_demarrer_capture.bind(action, peripherique, bouton))
@@ -207,49 +199,3 @@ func _mettre_a_jour_etiquettes() -> void:
 	_valeur_musique.text = "%d %%" % _volume_musique.value
 	_valeur_effets.text = "%d %%" % _volume_effets.value
 
-
-# --- Styles des contrôles (à remplacer par un Theme) ---
-
-func _styliser_controle(controle: Control) -> void:
-	var focus := StyleBoxFlat.new()
-	focus.draw_center = false
-	focus.border_color = COULEUR_ACCENT
-	focus.set_border_width_all(2)
-	focus.set_corner_radius_all(8)
-	focus.set_expand_margin_all(4)
-	controle.add_theme_stylebox_override("focus", focus)
-	if controle is OptionButton:
-		for etat in ["normal", "hover", "pressed"]:
-			controle.add_theme_stylebox_override(etat, _style_bouton(
-				COULEUR_FOND if etat == "normal" else Color("#10574B"), COULEUR_BORDURE, false))
-		controle.add_theme_color_override("font_color", COULEUR_TEXTE)
-		controle.add_theme_font_size_override("font_size", 16)
-
-
-func _styliser_bouton(bouton: Button) -> void:
-	Audio.brancher_bouton(bouton)
-	bouton.focus_mode = Control.FOCUS_ALL
-	bouton.add_theme_font_size_override("font_size", 17)
-	bouton.add_theme_color_override("font_color", COULEUR_TEXTE)
-	bouton.add_theme_color_override("font_hover_color", Color.WHITE)
-	bouton.add_theme_color_override("font_focus_color", Color.WHITE)
-	bouton.add_theme_stylebox_override("normal", _style_bouton(COULEUR_FOND, COULEUR_BORDURE, false))
-	bouton.add_theme_stylebox_override("hover", _style_bouton(Color("#10574B"), COULEUR_BORDURE, false))
-	bouton.add_theme_stylebox_override("pressed", _style_bouton(Color("#0B4037"), COULEUR_BORDURE, false))
-	bouton.add_theme_stylebox_override("focus", _style_bouton(Color("#0E6B57"), Color.WHITE, true))
-
-
-func _style_bouton(fond: Color, bordure: Color, illumine: bool) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = fond
-	style.border_color = bordure
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(8)
-	style.content_margin_left = 12
-	style.content_margin_right = 12
-	style.content_margin_top = 6
-	style.content_margin_bottom = 6
-	if illumine:
-		style.shadow_color = Color(0.0, 1.0, 0.62, 0.6)
-		style.shadow_size = 10
-	return style

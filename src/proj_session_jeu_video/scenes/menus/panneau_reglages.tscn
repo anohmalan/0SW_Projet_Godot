@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" uid="uid://bduhs3edfmwwe" path="res://scripts/menus/panneau_reglages.gd" id="1_panneau"]
+[ext_resource type="Theme" path="res://assets/menu/theme_reglages.tres" id="2_theme"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panneau"]
 content_margin_left = 32.0
@@ -43,6 +44,7 @@ outline_size = 4
 outline_color = Color(0.0275, 0.2275, 0.196, 1)
 
 [node name="PanneauReglages" type="PanelContainer"]
+theme = ExtResource("2_theme")
 theme_override_styles/panel = SubResource("StyleBoxFlat_panneau")
 script = ExtResource("1_panneau")
 style_texte = SubResource("LabelSettings_texte")
