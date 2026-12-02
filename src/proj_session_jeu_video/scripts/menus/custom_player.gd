@@ -37,10 +37,8 @@ func _ready() -> void:
 
 	_afficher_categorie(_categorie, false)
 
-	_styliser_action(_retour, true)
-	_styliser_action(_enregistrer, true)
-	_styliser_action(_enregistrer_et_quitter, true)
-	_styliser_action(_quitter_sans_sauver, false)
+	for bouton: Button in [_retour, _enregistrer, _enregistrer_et_quitter, _quitter_sans_sauver]:
+		Audio.brancher_bouton(bouton)
 
 	_donner_focus_initial.call_deferred()
 
@@ -117,22 +115,15 @@ func _focaliser_choix(groupe: ButtonGroup) -> void:
 		bouton.grab_focus()
 
 
+## Le Theme n'a pas d'état « focus + sélectionné » : on bascule sur la variante « Choisie ».
 func _actualiser_focus_categories() -> void:
 	for bouton: Button in _categories.get_children():
-		var fond := Color("#00A980") if bouton.button_pressed else Color("#0A3C33")
-		bouton.add_theme_stylebox_override(
-			"focus", _style_categorie(fond, Color.WHITE, true)
-		)
+		bouton.theme_type_variation = &"BoutonCategorieChoisie" if bouton.button_pressed else &"BoutonCategorie"
 
 
 func _actualiser_focus_choix() -> void:
 	for bouton: Button in _grille.get_children():
-		var selectionne := bouton.button_pressed
-		var fond := Color("#173F35") if selectionne else Color("#0B332D")
-		var bordure := Color("#FFD84F") if selectionne else Color.WHITE
-		bouton.add_theme_stylebox_override(
-			"focus", _style_carte(fond, bordure, true)
-		)
+		bouton.theme_type_variation = &"CarteTenueChoisie" if bouton.button_pressed else &"CarteTenue"
 
 
 func _choisir(categorie: String, carte: String) -> void:
@@ -165,88 +156,28 @@ func _on_retour_custom_pressed() -> void:
 func _ajouter_categorie(categorie: String) -> void:
 	var bouton := Button.new()
 	Audio.brancher_bouton(bouton)
-	bouton.focus_mode = Control.FOCUS_ALL
 	bouton.text = CATEGORIES[categorie]
 	bouton.custom_minimum_size = Vector2(190, 48)
 	bouton.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	bouton.icon = _custom_apercu.miniature_variante(categorie, "")
 	bouton.expand_icon = true
-	bouton.add_theme_constant_override("icon_max_width", 32)
-	bouton.add_theme_constant_override("h_separation", 12)
-	bouton.add_theme_font_size_override("font_size", 18)
-
 	bouton.toggle_mode = true
 	bouton.button_group = _groupe_categories
 	bouton.button_pressed = categorie == _categorie
+	bouton.theme_type_variation = &"BoutonCategorieChoisie" if bouton.button_pressed else &"BoutonCategorie"
 	bouton.pressed.connect(_afficher_categorie.bind(categorie))
-
-	bouton.add_theme_stylebox_override(
-		"normal", _style_categorie(Color("#062823"), Color("#1B5E51"))
-	)
-	bouton.add_theme_stylebox_override(
-		"hover", _style_categorie(Color("#104E42"), Color("#35DDA6"), true)
-	)
-	bouton.add_theme_stylebox_override(
-		"pressed", _style_categorie(Color("#00A980"), Color("#73FFD0"), true)
-	)
-	bouton.add_theme_stylebox_override(
-		"hover_pressed", _style_categorie(Color("#00C894"), Color("#A1FFE0"), true)
-	)
-	bouton.add_theme_stylebox_override(
-		"focus", _style_categorie(Color("#0A3C33"), Color.WHITE, true)
-	)
-
 	_categories.add_child(bouton)
-
-func _style_categorie(
-	fond: Color, bordure: Color, illumine: bool = false
-) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = fond
-	style.border_color = bordure
-	style.set_border_width_all(2)
-	style.corner_radius_top_left = 14
-	style.corner_radius_top_right = 5
-	style.corner_radius_bottom_right = 14
-	style.corner_radius_bottom_left = 5
-	style.content_margin_left = 12
-	style.content_margin_right = 12
-	style.content_margin_top = 6
-	style.content_margin_bottom = 6
-	if illumine:
-		style.shadow_color = Color(0.0, 1.0, 0.66, 0.38)
-		style.shadow_size = 8
-	return style
 
 func _ajouter_choix(carte: String, texte: String, groupe: ButtonGroup) -> void:
 	var bouton := Button.new()
 	Audio.brancher_bouton(bouton)
-	bouton.focus_mode = Control.FOCUS_ALL
 	bouton.custom_minimum_size = Vector2(106, 128)
 	bouton.toggle_mode = true
 	bouton.button_group = groupe
 	bouton.button_pressed = _selection.get(_categorie, "") == carte
+	bouton.theme_type_variation = &"CarteTenueChoisie" if bouton.button_pressed else &"CarteTenue"
 	bouton.tooltip_text = texte
 	bouton.pressed.connect(_choisir.bind(_categorie, carte))
-
-	bouton.add_theme_stylebox_override(
-		"normal", _style_carte(Color("#062723"), Color("#286B5D"))
-	)
-	bouton.add_theme_stylebox_override(
-		"hover", _style_carte(Color("#0D493D"), Color("#43E7B0"), true)
-	)
-	bouton.add_theme_stylebox_override(
-		"pressed", _style_carte(Color("#173F35"), Color("#FFD84F"), true)
-	)
-	bouton.add_theme_stylebox_override(
-		"hover_pressed", _style_carte(Color("#235646"), Color("#FFE98A"), true)
-	)
-	var fond_focus := Color("#173F35") if bouton.button_pressed else Color("#0B332D")
-	var bordure_focus := Color("#FFD84F") if bouton.button_pressed else Color.WHITE
-	bouton.add_theme_stylebox_override(
-		"focus", _style_carte(fond_focus, bordure_focus, true)
-	)
-
 	_grille.add_child(bouton)
 
 	var marge := MarginContainer.new()
@@ -276,53 +207,6 @@ func _ajouter_choix(carte: String, texte: String, groupe: ButtonGroup) -> void:
 	etiquette.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	etiquette.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	colonne.add_child(etiquette)
-
-func _style_carte(
-	fond: Color, bordure: Color, illumine: bool = false
-) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = fond
-	style.border_color = bordure
-	style.set_border_width_all(2)
-	style.corner_radius_top_left = 12
-	style.corner_radius_top_right = 4
-	style.corner_radius_bottom_right = 12
-	style.corner_radius_bottom_left = 4
-	style.content_margin_left = 5
-	style.content_margin_top = 5
-	style.content_margin_right = 5
-	style.content_margin_bottom = 5
-	if illumine:
-		style.shadow_color = Color(0.0, 1.0, 0.66, 0.4)
-		style.shadow_size = 10
-	return style
-
-func _styliser_action(bouton: Button, principale: bool) -> void:
-	Audio.brancher_bouton(bouton)
-	bouton.focus_mode = Control.FOCUS_ALL
-	bouton.custom_minimum_size = Vector2(180, 52)
-	bouton.add_theme_font_size_override("font_size", 20)
-	bouton.add_theme_color_override("font_color", Color("#FFFFFF"))
-	bouton.add_theme_color_override("font_hover_color", Color("#FFFFFF"))
-	bouton.add_theme_color_override("font_pressed_color", Color("#FFFFFF"))
-
-	var fond := Color("#00B77D") if principale else Color("#073A35")
-	var survol := Color("#00D995") if principale else Color("#10574B")
-	var appui := Color("#08745B") if principale else Color("#0A302B")
-	var bordure := Color("#8CFFD5") if principale else Color("#31977D")
-
-	bouton.add_theme_stylebox_override(
-		"normal", _style_categorie(fond, bordure)
-	)
-	bouton.add_theme_stylebox_override(
-		"hover", _style_categorie(survol, bordure)
-	)
-	bouton.add_theme_stylebox_override(
-		"pressed", _style_categorie(appui, bordure)
-	)
-	bouton.add_theme_stylebox_override(
-		"focus", _style_categorie(Color("#00C98A") if principale else fond, Color.WHITE, true)
-	)
 
 func _sauvegarder_et_quitter() -> void:
 	var erreur := ApparencePlayer.enregistrer(_selection)
