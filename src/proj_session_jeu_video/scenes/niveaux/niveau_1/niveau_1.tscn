@@ -35,17 +35,11 @@ scale = Vector2(0.9, 0.9)
 [node name="Enemy" parent="Ennemis" unique_id=2012770801 instance=ExtResource("6_enemy")]
 position = Vector2(420, 509)
 
-[node name="Enemy2" parent="Ennemis" unique_id=313784771 instance=ExtResource("6_enemy")]
-position = Vector2(128, 242)
-
 [node name="Kamikaze" parent="Ennemis" unique_id=1461450654 instance=ExtResource("8_kamikaze")]
 position = Vector2(1340, 450)
 
 [node name="Kamikaze9" parent="Ennemis" unique_id=1779483596 instance=ExtResource("8_kamikaze")]
 position = Vector2(233, 357)
-
-[node name="Kamikaze8" parent="Ennemis" unique_id=2092360399 instance=ExtResource("8_kamikaze")]
-position = Vector2(161, 452)
 
 [node name="Kamikaze6" parent="Ennemis" unique_id=663145996 instance=ExtResource("8_kamikaze")]
 position = Vector2(1831, -1004)
@@ -62,9 +56,6 @@ position = Vector2(1600, -1132)
 [node name="Sentinelle5" parent="Ennemis" unique_id=639873419 instance=ExtResource("9_sentinelle")]
 position = Vector2(1852, -294)
 
-[node name="Tireur2" parent="Ennemis" unique_id=1203458811 instance=ExtResource("6_enemy")]
-position = Vector2(591, 207)
-
 [node name="Tireur7" parent="Ennemis" unique_id=484129739 instance=ExtResource("6_enemy")]
 position = Vector2(-223, 126)
 
@@ -72,19 +63,10 @@ position = Vector2(-223, 126)
 position = Vector2(951, 647)
 
 [node name="Tireur4" parent="Ennemis" unique_id=1203458813 instance=ExtResource("6_enemy")]
-position = Vector2(1431, 719)
+position = Vector2(-58, -154)
 
 [node name="Sentinelle2" parent="Ennemis" unique_id=1203458814 instance=ExtResource("9_sentinelle")]
 position = Vector2(1719, 647)
-
-[node name="Sentinelle7" parent="Ennemis" unique_id=674317038 instance=ExtResource("9_sentinelle")]
-position = Vector2(-95, 295)
-
-[node name="Kamikaze2" parent="Ennemis" unique_id=1203458815 instance=ExtResource("8_kamikaze")]
-position = Vector2(1887, 151)
-
-[node name="Kamikaze5" parent="Ennemis" unique_id=2063821806 instance=ExtResource("8_kamikaze")]
-position = Vector2(1784, -1131)
 
 [node name="Kamikaze3" parent="Ennemis" unique_id=1203458816 instance=ExtResource("8_kamikaze")]
 position = Vector2(2391, 575)

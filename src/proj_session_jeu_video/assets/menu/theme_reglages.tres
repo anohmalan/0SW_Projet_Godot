@@ -1,11 +1,29 @@
-[gd_resource type="Theme" format=3]
+[gd_resource type="Theme" format=3 uid="uid://b3m04cpisk0ii"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_normal"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_focus_bouton"]
 content_margin_left = 12.0
 content_margin_top = 6.0
 content_margin_right = 12.0
 content_margin_bottom = 6.0
-bg_color = Color(0.027, 0.227, 0.208, 1)
+bg_color = Color(0.055, 0.42, 0.341, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 1, 0.62, 0.6)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_survol"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.063, 0.341, 0.294, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -16,12 +34,12 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_survol"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_normal"]
 content_margin_left = 12.0
 content_margin_top = 6.0
 content_margin_right = 12.0
 content_margin_bottom = 6.0
-bg_color = Color(0.063, 0.341, 0.294, 1)
+bg_color = Color(0.027, 0.227, 0.208, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -48,23 +66,11 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_focus_bouton"]
-content_margin_left = 12.0
-content_margin_top = 6.0
-content_margin_right = 12.0
-content_margin_bottom = 6.0
-bg_color = Color(0.055, 0.42, 0.341, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-shadow_color = Color(0, 1, 0.62, 0.6)
-shadow_size = 10
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_interrupteur"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_focus_champ"]
 draw_center = false
@@ -82,13 +88,9 @@ expand_margin_top = 4.0
 expand_margin_right = 4.0
 expand_margin_bottom = 4.0
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_interrupteur"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-
 [resource]
+BoutonTouche/base_type = &"Button"
+BoutonTouche/font_sizes/font_size = 15
 Button/colors/font_color = Color(0.945, 0.961, 0.875, 1)
 Button/colors/font_focus_color = Color(1, 1, 1, 1)
 Button/colors/font_hover_color = Color(1, 1, 1, 1)
@@ -97,8 +99,6 @@ Button/styles/focus = SubResource("StyleBoxFlat_focus_bouton")
 Button/styles/hover = SubResource("StyleBoxFlat_survol")
 Button/styles/normal = SubResource("StyleBoxFlat_normal")
 Button/styles/pressed = SubResource("StyleBoxFlat_appui")
-BoutonTouche/base_type = &"Button"
-BoutonTouche/font_sizes/font_size = 15
 CheckButton/styles/disabled = SubResource("StyleBoxEmpty_interrupteur")
 CheckButton/styles/focus = SubResource("StyleBoxFlat_focus_champ")
 CheckButton/styles/hover = SubResource("StyleBoxEmpty_interrupteur")

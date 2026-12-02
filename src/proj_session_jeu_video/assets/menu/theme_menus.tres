@@ -68,51 +68,17 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_carte_normal"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_carte_verrouillee"]
 content_margin_left = 18.0
 content_margin_top = 10.0
 content_margin_right = 18.0
 content_margin_bottom = 10.0
-bg_color = Color(0.027, 0.227, 0.208, 1)
+bg_color = Color(0.02, 0.12, 0.11, 0.8)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.282, 0.663, 0.569, 1)
-corner_radius_top_left = 18
-corner_radius_top_right = 8
-corner_radius_bottom_right = 18
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_carte_survol"]
-content_margin_left = 18.0
-content_margin_top = 10.0
-content_margin_right = 18.0
-content_margin_bottom = 10.0
-bg_color = Color(0.063, 0.341, 0.294, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.282, 0.663, 0.569, 1)
-corner_radius_top_left = 18
-corner_radius_top_right = 8
-corner_radius_bottom_right = 18
-corner_radius_bottom_left = 8
-shadow_color = Color(0, 1, 0.62, 0.6)
-shadow_size = 16
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_carte_appui"]
-content_margin_left = 18.0
-content_margin_top = 10.0
-content_margin_right = 18.0
-content_margin_bottom = 10.0
-bg_color = Color(0.043, 0.251, 0.216, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.282, 0.663, 0.569, 1)
+border_color = Color(0.2, 0.35, 0.32, 1)
 corner_radius_top_left = 18
 corner_radius_top_right = 8
 corner_radius_bottom_right = 18
@@ -136,17 +102,51 @@ corner_radius_bottom_left = 8
 shadow_color = Color(0, 1, 0.62, 0.6)
 shadow_size = 16
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_carte_verrouillee"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_carte_survol"]
 content_margin_left = 18.0
 content_margin_top = 10.0
 content_margin_right = 18.0
 content_margin_bottom = 10.0
-bg_color = Color(0.02, 0.12, 0.11, 0.8)
+bg_color = Color(0.063, 0.341, 0.294, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.2, 0.35, 0.32, 1)
+border_color = Color(0.282, 0.663, 0.569, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 8
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 1, 0.62, 0.6)
+shadow_size = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_carte_normal"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.027, 0.227, 0.208, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.282, 0.663, 0.569, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 8
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_carte_appui"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.043, 0.251, 0.216, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.282, 0.663, 0.569, 1)
 corner_radius_top_left = 18
 corner_radius_top_right = 8
 corner_radius_bottom_right = 18
