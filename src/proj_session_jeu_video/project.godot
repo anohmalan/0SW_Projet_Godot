@@ -13,6 +13,8 @@ config_version=5
 config/name="proj_session_jeu_video"
 run/main_scene="uid://buoswoxe8mro2"
 config/features=PackedStringArray("4.7")
+boot_splash/bg_color=Color(0.02, 0.06, 0.055, 1)
+boot_splash/show_image=false
 config/icon="res://assets/icon.svg"
 
 [autoload]

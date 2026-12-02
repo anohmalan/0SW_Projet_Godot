@@ -1,8 +1,14 @@
 extends Node
 
+signal ecran_revele
+
 const DUREE_FONDU_SORTIE := 0.2
 const DUREE_FONDU_ENTREE := 0.3
 const DELAI_BARRE := 0.25
+const DUREE_FONDU_LANCEMENT := 0.5
+const IMAGE_STABLE_MS := 34
+const IMAGES_STABLES_REQUISES := 3
+const IMAGES_ATTENTE_MAX := 90
 
 var _calque: CanvasLayer
 var _voile: ColorRect
@@ -17,6 +23,34 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_construire()
 	set_process(false)
+	_couvrir_au_lancement()
+
+
+func couvre_ecran() -> bool:
+	return _calque.visible
+
+
+func _couvrir_au_lancement() -> void:
+	_en_cours = true
+	_calque.visible = true
+	_voile.color.a = 1.0
+	_voile.mouse_filter = Control.MOUSE_FILTER_STOP
+	_boite.visible = false
+	_reveler_quand_stable.call_deferred()
+
+
+func _reveler_quand_stable() -> void:
+	var stables := 0
+	for i in IMAGES_ATTENTE_MAX:
+		var debut := Time.get_ticks_msec()
+		await get_tree().process_frame
+		stables = stables + 1 if Time.get_ticks_msec() - debut < IMAGE_STABLE_MS else 0
+		if stables >= IMAGES_STABLES_REQUISES:
+			break
+	var tween := create_tween()
+	tween.tween_property(_voile, "color:a", 0.0, DUREE_FONDU_LANCEMENT)
+	await tween.finished
+	_terminer()
 
 func aller_a(chemin: String, avant: Callable = Callable()) -> Error:
 	if _en_cours:
@@ -98,6 +132,7 @@ func _terminer() -> void:
 	_calque.visible = false
 	_voile.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_en_cours = false
+	ecran_revele.emit()
 
 
 func _construire() -> void:

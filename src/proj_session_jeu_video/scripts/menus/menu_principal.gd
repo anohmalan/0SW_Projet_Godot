@@ -15,7 +15,6 @@ var _transfert_confirmation := false
 var _position_fond_initiale := Vector2.ZERO
 
 func _ready() -> void:
-	Audio.musique("menu")
 	_position_fond_initiale = _fond.position
 	_visuel.appliquer_apparence(ApparencePlayer.selection)
 	_statut.text = ApparencePlayer.erreur_chargement
@@ -40,11 +39,15 @@ func _ready() -> void:
 
 	_vue.size_changed.connect(_centrer_soldat)
 	_centrer_soldat.call_deferred()
-	_titre.modulate.a = 0.0
+	_jouer.grab_focus.call_deferred()
+
+	_titre.modulate.a = 0.02
+	if Chargement.couvre_ecran():
+		await Chargement.ecran_revele
+	Audio.musique("menu")
 	create_tween().tween_property(
 		_titre, "modulate:a", 1.0, 0.7
 	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	_jouer.grab_focus.call_deferred()
 
 func _centrer_soldat() -> void:
 	var taille := Vector2(_vue.size)
