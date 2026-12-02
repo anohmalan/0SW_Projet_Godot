@@ -1,0 +1,261 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://bduhs3edfmwwe" path="res://scripts/menus/panneau_reglages.gd" id="1_panneau"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panneau"]
+content_margin_left = 32.0
+content_margin_top = 24.0
+content_margin_right = 32.0
+content_margin_bottom = 24.0
+bg_color = Color(0.027, 0.227, 0.208, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.282, 0.663, 0.569, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 12
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 12
+
+[sub_resource type="LabelSettings" id="LabelSettings_texte"]
+font_size = 18
+font_color = Color(0.945, 0.961, 0.875, 1)
+outline_size = 2
+outline_color = Color(0.0275, 0.2275, 0.196, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_accent"]
+font_size = 18
+font_color = Color(0, 0.851, 0.584, 1)
+outline_size = 2
+outline_color = Color(0.0275, 0.2275, 0.196, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sous_titre"]
+font_size = 16
+font_color = Color(0, 0.851, 0.584, 1)
+outline_size = 2
+outline_color = Color(0.0275, 0.2275, 0.196, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_titre"]
+font_size = 28
+font_color = Color(0, 0.851, 0.584, 1)
+outline_size = 4
+outline_color = Color(0.0275, 0.2275, 0.196, 1)
+
+[node name="PanneauReglages" type="PanelContainer"]
+theme_override_styles/panel = SubResource("StyleBoxFlat_panneau")
+script = ExtResource("1_panneau")
+style_texte = SubResource("LabelSettings_texte")
+style_accent = SubResource("LabelSettings_accent")
+
+[node name="Colonne" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Titre" type="Label" parent="Colonne"]
+layout_mode = 2
+text = "RÉGLAGES"
+label_settings = SubResource("LabelSettings_titre")
+horizontal_alignment = 1
+
+[node name="Corps" type="HBoxContainer" parent="Colonne"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="Gauche" type="VBoxContainer" parent="Colonne/Corps"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SousTitre" type="Label" parent="Colonne/Corps/Gauche"]
+layout_mode = 2
+text = "SON ET AFFICHAGE"
+label_settings = SubResource("LabelSettings_sous_titre")
+
+[node name="GrilleSon" type="GridContainer" parent="Colonne/Corps/Gauche"]
+layout_mode = 2
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 10
+columns = 3
+
+[node name="NomPleinEcran" type="Label" parent="Colonne/Corps/Gauche/GrilleSon"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Plein écran"
+label_settings = SubResource("LabelSettings_texte")
+
+[node name="PleinEcran" type="CheckButton" parent="Colonne/Corps/Gauche/GrilleSon"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 2
+
+[node name="Vide1" type="Control" parent="Colonne/Corps/Gauche/GrilleSon"]
+layout_mode = 2
+
+[node name="NomVolumeGeneral" type="Label" parent="Colonne/Corps/Gauche/GrilleSon"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Volume général"
+label_settings = SubResource("LabelSettings_texte")
+
+[node name="VolumeGeneral" type="HSlider" parent="Colonne/Corps/Gauche/GrilleSon"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+focus_mode = 2
+step = 5.0
+value = 100.0
+
+[node name="ValeurGeneral" type="Label" parent="Colonne/Corps/Gauche/GrilleSon"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "100 %"
+label_settings = SubResource("LabelSettings_texte")
+
+[node name="NomVolumeMusique" type="Label" parent="Colonne/Corps/Gauche/GrilleSon"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Musique"
+label_settings = SubResource("LabelSettings_texte")
+
+[node name="VolumeMusique" type="HSlider" parent="Colonne/Corps/Gauche/GrilleSon"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+focus_mode = 2
+step = 5.0
+value = 100.0
+
+[node name="ValeurMusique" type="Label" parent="Colonne/Corps/Gauche/GrilleSon"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "100 %"
+label_settings = SubResource("LabelSettings_texte")
+
+[node name="NomVolumeEffets" type="Label" parent="Colonne/Corps/Gauche/GrilleSon"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Effets sonores"
+label_settings = SubResource("LabelSettings_texte")
+
+[node name="VolumeEffets" type="HSlider" parent="Colonne/Corps/Gauche/GrilleSon"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+focus_mode = 2
+step = 5.0
+value = 100.0
+
+[node name="ValeurEffets" type="Label" parent="Colonne/Corps/Gauche/GrilleSon"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "100 %"
+label_settings = SubResource("LabelSettings_texte")
+
+[node name="NomSourdine" type="Label" parent="Colonne/Corps/Gauche/GrilleSon"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Sourdine"
+label_settings = SubResource("LabelSettings_texte")
+
+[node name="Sourdine" type="CheckButton" parent="Colonne/Corps/Gauche/GrilleSon"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 2
+
+[node name="Vide2" type="Control" parent="Colonne/Corps/Gauche/GrilleSon"]
+layout_mode = 2
+
+[node name="NomSortieAudio" type="Label" parent="Colonne/Corps/Gauche/GrilleSon"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Sortie audio"
+label_settings = SubResource("LabelSettings_texte")
+
+[node name="SortieAudio" type="OptionButton" parent="Colonne/Corps/Gauche/GrilleSon"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 2
+clip_text = true
+
+[node name="Vide3" type="Control" parent="Colonne/Corps/Gauche/GrilleSon"]
+layout_mode = 2
+
+[node name="Separateur" type="ColorRect" parent="Colonne/Corps"]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+color = Color(0.282, 0.663, 0.569, 0.45)
+
+[node name="Droite" type="VBoxContainer" parent="Colonne/Corps"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="SousTitre" type="Label" parent="Colonne/Corps/Droite"]
+layout_mode = 2
+text = "TOUCHES"
+label_settings = SubResource("LabelSettings_sous_titre")
+
+[node name="Defilement" type="ScrollContainer" parent="Colonne/Corps/Droite"]
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="GrilleTouches" type="GridContainer" parent="Colonne/Corps/Droite/Defilement"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 8
+columns = 3
+
+[node name="EnteteAction" type="Label" parent="Colonne/Corps/Droite/Defilement/GrilleTouches"]
+layout_mode = 2
+text = "Action"
+label_settings = SubResource("LabelSettings_accent")
+
+[node name="EnteteClavier" type="Label" parent="Colonne/Corps/Droite/Defilement/GrilleTouches"]
+layout_mode = 2
+text = "Clavier / souris"
+label_settings = SubResource("LabelSettings_accent")
+
+[node name="EnteteManette" type="Label" parent="Colonne/Corps/Droite/Defilement/GrilleTouches"]
+layout_mode = 2
+text = "Manette"
+label_settings = SubResource("LabelSettings_accent")
+
+[node name="Actions" type="HBoxContainer" parent="Colonne"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="Reinitialiser" type="Button" parent="Colonne/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Touches par défaut"
+
+[node name="Retour" type="Button" parent="Colonne/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+text = "Retour"
+
+[connection signal="toggled" from="Colonne/Corps/Gauche/GrilleSon/PleinEcran" to="." method="_on_plein_ecran_toggled"]
+[connection signal="value_changed" from="Colonne/Corps/Gauche/GrilleSon/VolumeGeneral" to="." method="_on_volume_general_value_changed"]
+[connection signal="value_changed" from="Colonne/Corps/Gauche/GrilleSon/VolumeMusique" to="." method="_on_volume_musique_value_changed"]
+[connection signal="value_changed" from="Colonne/Corps/Gauche/GrilleSon/VolumeEffets" to="." method="_on_volume_effets_value_changed"]
+[connection signal="toggled" from="Colonne/Corps/Gauche/GrilleSon/Sourdine" to="." method="_on_sourdine_toggled"]
+[connection signal="item_selected" from="Colonne/Corps/Gauche/GrilleSon/SortieAudio" to="." method="_on_sortie_audio_item_selected"]
+[connection signal="pressed" from="Colonne/Actions/Reinitialiser" to="." method="_on_reinitialiser_pressed"]
+[connection signal="pressed" from="Colonne/Actions/Retour" to="." method="_on_retour_pressed"]

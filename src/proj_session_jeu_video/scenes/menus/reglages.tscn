@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://jbcugp625jq2"]
 
 [ext_resource type="Script" uid="uid://cet1b1msnovii" path="res://scripts/menus/ecran_reglages.gd" id="1_ecran"]
-[ext_resource type="Script" uid="uid://bduhs3edfmwwe" path="res://scripts/menus/panneau_reglages.gd" id="2_panneau"]
+[ext_resource type="PackedScene" path="res://scenes/menus/panneau_reglages.tscn" id="2_panneau"]
 
 [node name="Reglages" type="Control" unique_id=1519443476]
 layout_mode = 3
@@ -30,9 +30,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PanneauReglages" type="PanelContainer" parent="Centre" unique_id=1253824032]
+[node name="PanneauReglages" parent="Centre" unique_id=1253824032 instance=ExtResource("2_panneau")]
 unique_name_in_owner = true
 layout_mode = 2
-script = ExtResource("2_panneau")
 
 [connection signal="fermer_demande" from="Centre/PanneauReglages" to="." method="_retour_menu"]

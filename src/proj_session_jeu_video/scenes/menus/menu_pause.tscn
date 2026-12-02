@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://f2237vcac10i"]
 
 [ext_resource type="Script" uid="uid://cktium8iqfd3m" path="res://scripts/menus/menu_pause.gd" id="1_pause"]
-[ext_resource type="Script" uid="uid://bduhs3edfmwwe" path="res://scripts/menus/panneau_reglages.gd" id="2_panneau"]
+[ext_resource type="PackedScene" path="res://scenes/menus/panneau_reglages.tscn" id="2_panneau"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_panneau"]
 content_margin_left = 36.0
@@ -76,11 +76,10 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Menu principal"
 
-[node name="PanneauReglages" type="PanelContainer" parent="Centre" unique_id=897405623]
+[node name="PanneauReglages" parent="Centre" unique_id=897405623 instance=ExtResource("2_panneau")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-script = ExtResource("2_panneau")
 
 [connection signal="pressed" from="Centre/Panneau/Colonne/Reprendre" to="." method="fermer"]
 [connection signal="pressed" from="Centre/Panneau/Colonne/Recommencer" to="." method="_recommencer_niveau"]

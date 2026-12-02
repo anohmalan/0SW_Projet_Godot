@@ -7,65 +7,40 @@ const COULEUR_TEXTE := Color("#F1F5DF")
 const COULEUR_ACCENT := Color("#00D995")
 const COULEUR_FOND := Color("#073A35")
 const COULEUR_BORDURE := Color("#48A991")
-
-var _plein_ecran: CheckButton
-var _sourdine: CheckButton
-var _sortie_audio: OptionButton
-var _volume_general: HSlider
-var _volume_musique: HSlider
-var _volume_effets: HSlider
-var _boutons_touches := {} 
-var _bouton_retour: Button
-
-var _capture := {}
-var _dernier_apercu := 0
 const INTERVALLE_APERCU_MS := 120
-
 const TAILLE_MAX := Vector2(1080, 540)
 const MARGE_ECRAN := 32.0
 
+## Styles partagés avec les étiquettes créées en code (grille des touches).
+@export var style_texte: LabelSettings
+@export var style_accent: LabelSettings
+
+var _boutons_touches := {}
+var _capture := {}
+var _dernier_apercu := 0
+
+@onready var _plein_ecran: CheckButton = %PleinEcran
+@onready var _sourdine: CheckButton = %Sourdine
+@onready var _sortie_audio: OptionButton = %SortieAudio
+@onready var _volume_general: HSlider = %VolumeGeneral
+@onready var _volume_musique: HSlider = %VolumeMusique
+@onready var _volume_effets: HSlider = %VolumeEffets
+@onready var _valeur_general: Label = %ValeurGeneral
+@onready var _valeur_musique: Label = %ValeurMusique
+@onready var _valeur_effets: Label = %ValeurEffets
+@onready var _grille_touches: GridContainer = %GrilleTouches
+@onready var _bouton_reinitialiser: Button = %Reinitialiser
+@onready var _bouton_retour: Button = %Retour
+
 
 func _ready() -> void:
-	add_theme_stylebox_override("panel", _style_panneau())
-	var colonne := VBoxContainer.new()
-	colonne.add_theme_constant_override("separation", 12)
-	add_child(colonne)
-	colonne.add_child(_titre("RÉGLAGES", 28))
-
-	var corps := HBoxContainer.new()
-	corps.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	corps.add_theme_constant_override("separation", 24)
-	colonne.add_child(corps)
-
-	var gauche := VBoxContainer.new()
-	gauche.add_theme_constant_override("separation", 10)
-	gauche.add_child(_sous_titre("SON ET AFFICHAGE"))
-	gauche.add_child(_section_son_affichage())
-	corps.add_child(gauche)
-
-	var separateur := ColorRect.new()
-	separateur.color = Color(COULEUR_BORDURE, 0.45)
-	separateur.custom_minimum_size.x = 2
-	corps.add_child(separateur)
-
-	var droite := VBoxContainer.new()
-	droite.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	droite.add_theme_constant_override("separation", 10)
-	droite.add_child(_sous_titre("TOUCHES"))
-	droite.add_child(_section_touches())
-	corps.add_child(droite)
-
-	var actions := HBoxContainer.new()
-	actions.alignment = BoxContainer.ALIGNMENT_END
-	actions.add_theme_constant_override("separation", 12)
-	var reinitialiser := _bouton("Touches par défaut")
-	reinitialiser.pressed.connect(Parametres.reinitialiser_touches)
-	actions.add_child(reinitialiser)
-	_bouton_retour = _bouton("Retour")
-	_bouton_retour.custom_minimum_size.x = 140
-	_bouton_retour.pressed.connect(func() -> void: fermer_demande.emit())
-	actions.add_child(_bouton_retour)
-	colonne.add_child(actions)
+	for controle: Control in [_plein_ecran, _volume_general, _volume_musique, _volume_effets, _sourdine, _sortie_audio]:
+		_styliser_controle(controle)
+	for bouton: BaseButton in [_plein_ecran, _sourdine, _sortie_audio]:
+		Audio.brancher_bouton(bouton)
+	_styliser_bouton(_bouton_reinitialiser)
+	_styliser_bouton(_bouton_retour)
+	_creer_boutons_touches()
 
 	Parametres.touches_changees.connect(_rafraichir_touches)
 	# La case suit aussi le raccourci (Ctrl+M / R3) pendant que le panneau est ouvert.
@@ -103,57 +78,46 @@ func donner_focus() -> void:
 	_plein_ecran.grab_focus()
 
 
-func _section_son_affichage() -> Control:
-	var grille := GridContainer.new()
-	grille.columns = 3
-	grille.add_theme_constant_override("h_separation", 18)
-	grille.add_theme_constant_override("v_separation", 10)
+# --- Signaux connectés dans panneau_reglages.tscn ---
 
-	_plein_ecran = CheckButton.new()
-	Audio.brancher_bouton(_plein_ecran)
-	_plein_ecran.toggled.connect(Parametres.definir_plein_ecran)
-	_ajouter_ligne(grille, "Plein écran", _plein_ecran, null)
+func _on_plein_ecran_toggled(actif: bool) -> void:
+	Parametres.definir_plein_ecran(actif)
 
-	_volume_general = _curseur()
-	var valeur_general := _etiquette("100 %")
-	_volume_general.value_changed.connect(func(v: float) -> void:
-		Parametres.definir_volume_general(v)
-		_apercu_sonore()
-		valeur_general.text = "%d %%" % v)
-	_volume_general.set_meta("etiquette", valeur_general)
-	_ajouter_ligne(grille, "Volume général", _volume_general, valeur_general)
 
-	_volume_musique = _curseur()
-	var valeur_musique := _etiquette("100 %")
-	_volume_musique.value_changed.connect(func(v: float) -> void:
-		Parametres.definir_volume_musique(v)
-		valeur_musique.text = "%d %%" % v)
-	_volume_musique.set_meta("etiquette", valeur_musique)
-	_ajouter_ligne(grille, "Musique", _volume_musique, valeur_musique)
+func _on_volume_general_value_changed(valeur: float) -> void:
+	Parametres.definir_volume_general(valeur)
+	_apercu_sonore()
+	_valeur_general.text = "%d %%" % valeur
 
-	_volume_effets = _curseur()
-	var valeur_effets := _etiquette("100 %")
-	_volume_effets.value_changed.connect(func(v: float) -> void:
-		Parametres.definir_volume_effets(v)
-		_apercu_sonore()
-		valeur_effets.text = "%d %%" % v)
-	_volume_effets.set_meta("etiquette", valeur_effets)
-	_ajouter_ligne(grille, "Effets sonores", _volume_effets, valeur_effets)
 
-	_sourdine = CheckButton.new()
-	Audio.brancher_bouton(_sourdine)
-	_sourdine.toggled.connect(Parametres.definir_sourdine)
-	_ajouter_ligne(grille, "Sourdine", _sourdine, null)
+func _on_volume_musique_value_changed(valeur: float) -> void:
+	Parametres.definir_volume_musique(valeur)
+	_valeur_musique.text = "%d %%" % valeur
 
-	_sortie_audio = OptionButton.new()
-	_sortie_audio.clip_text = true
-	_sortie_audio.custom_minimum_size.x = 160
-	Audio.brancher_bouton(_sortie_audio)
-	_sortie_audio.item_selected.connect(func(index: int) -> void:
-		Parametres.definir_sortie_audio(_sortie_audio.get_item_metadata(index)))
-	_ajouter_ligne(grille, "Sortie audio", _sortie_audio, null)
-	return grille
 
+func _on_volume_effets_value_changed(valeur: float) -> void:
+	Parametres.definir_volume_effets(valeur)
+	_apercu_sonore()
+	_valeur_effets.text = "%d %%" % valeur
+
+
+func _on_sourdine_toggled(actif: bool) -> void:
+	Parametres.definir_sourdine(actif)
+
+
+func _on_sortie_audio_item_selected(index: int) -> void:
+	Parametres.definir_sortie_audio(_sortie_audio.get_item_metadata(index))
+
+
+func _on_reinitialiser_pressed() -> void:
+	Parametres.reinitialiser_touches()
+
+
+func _on_retour_pressed() -> void:
+	fermer_demande.emit()
+
+
+# --- Contenu dynamique ---
 
 func _remplir_sorties_audio() -> void:
 	_sortie_audio.clear()
@@ -169,61 +133,24 @@ func _remplir_sorties_audio() -> void:
 	_sortie_audio.tooltip_text = _sortie_audio.get_item_text(choisie) if _sortie_audio.item_count > 0 else ""
 
 
-func _section_touches() -> Control:
-	var defilement := ScrollContainer.new()
-	defilement.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	defilement.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	defilement.follow_focus = true
-
-	var grille := GridContainer.new()
-	grille.columns = 3
-	grille.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	grille.add_theme_constant_override("h_separation", 12)
-	grille.add_theme_constant_override("v_separation", 8)
-	defilement.add_child(grille)
-
-	grille.add_child(_etiquette("Action", COULEUR_ACCENT))
-	grille.add_child(_etiquette("Clavier / souris", COULEUR_ACCENT))
-	grille.add_child(_etiquette("Manette", COULEUR_ACCENT))
-
+func _creer_boutons_touches() -> void:
 	for action in Parametres.ACTIONS_MODIFIABLES:
-		var nom := _etiquette(Parametres.NOMS_ACTIONS.get(action, String(action)))
+		var nom := Label.new()
+		nom.text = Parametres.NOMS_ACTIONS.get(action, String(action))
+		nom.label_settings = style_texte
 		nom.custom_minimum_size.x = 140
-		grille.add_child(nom)
+		_grille_touches.add_child(nom)
 		_boutons_touches[action] = {}
 		for peripherique in [Parametres.Peripherique.CLAVIER, Parametres.Peripherique.MANETTE]:
-			var bouton := _bouton("")
+			var bouton := Button.new()
+			_styliser_bouton(bouton)
 			bouton.custom_minimum_size = Vector2(170, 0)
 			bouton.add_theme_font_size_override("font_size", 15)
 			bouton.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			bouton.clip_text = true
 			bouton.pressed.connect(_demarrer_capture.bind(action, peripherique, bouton))
-			grille.add_child(bouton)
+			_grille_touches.add_child(bouton)
 			_boutons_touches[action][peripherique] = bouton
-	return defilement
-
-
-func _ajouter_ligne(grille: GridContainer, texte: String, controle: Control, valeur: Control) -> void:
-	var etiquette := _etiquette(texte)
-	etiquette.custom_minimum_size.x = 120
-	grille.add_child(etiquette)
-	controle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	controle.focus_mode = Control.FOCUS_ALL
-	var focus := StyleBoxFlat.new()
-	focus.draw_center = false
-	focus.border_color = COULEUR_ACCENT
-	focus.set_border_width_all(2)
-	focus.set_corner_radius_all(8)
-	focus.set_expand_margin_all(4)
-	controle.add_theme_stylebox_override("focus", focus)
-	if controle is OptionButton:
-		for etat in ["normal", "hover", "pressed"]:
-			controle.add_theme_stylebox_override(etat, _style_bouton(
-				COULEUR_FOND if etat == "normal" else Color("#10574B"), COULEUR_BORDURE, false))
-		controle.add_theme_color_override("font_color", COULEUR_TEXTE)
-		controle.add_theme_font_size_override("font_size", 16)
-	grille.add_child(controle)
-	grille.add_child(valeur if valeur != null else Control.new())
 
 
 func _demarrer_capture(action: StringName, peripherique: int, bouton: Button) -> void:
@@ -276,49 +203,31 @@ func _rafraichir_touches() -> void:
 
 
 func _mettre_a_jour_etiquettes() -> void:
-	for curseur in [_volume_general, _volume_musique, _volume_effets]:
-		var etiquette: Label = curseur.get_meta("etiquette")
-		etiquette.text = "%d %%" % curseur.value
+	_valeur_general.text = "%d %%" % _volume_general.value
+	_valeur_musique.text = "%d %%" % _volume_musique.value
+	_valeur_effets.text = "%d %%" % _volume_effets.value
 
 
-func _titre(texte: String, taille: int) -> Label:
-	var titre := _etiquette(texte, COULEUR_ACCENT)
-	titre.add_theme_font_size_override("font_size", taille)
-	titre.add_theme_constant_override("outline_size", 4)
-	titre.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	return titre
+# --- Styles des contrôles (à remplacer par un Theme) ---
+
+func _styliser_controle(controle: Control) -> void:
+	var focus := StyleBoxFlat.new()
+	focus.draw_center = false
+	focus.border_color = COULEUR_ACCENT
+	focus.set_border_width_all(2)
+	focus.set_corner_radius_all(8)
+	focus.set_expand_margin_all(4)
+	controle.add_theme_stylebox_override("focus", focus)
+	if controle is OptionButton:
+		for etat in ["normal", "hover", "pressed"]:
+			controle.add_theme_stylebox_override(etat, _style_bouton(
+				COULEUR_FOND if etat == "normal" else Color("#10574B"), COULEUR_BORDURE, false))
+		controle.add_theme_color_override("font_color", COULEUR_TEXTE)
+		controle.add_theme_font_size_override("font_size", 16)
 
 
-func _sous_titre(texte: String) -> Label:
-	var titre := _etiquette(texte, COULEUR_ACCENT)
-	titre.add_theme_font_size_override("font_size", 16)
-	return titre
-
-
-func _etiquette(texte: String, couleur: Color = COULEUR_TEXTE) -> Label:
-	var etiquette := Label.new()
-	etiquette.text = texte
-	etiquette.add_theme_color_override("font_color", couleur)
-	etiquette.add_theme_color_override("font_outline_color", Color("#073A32"))
-	etiquette.add_theme_constant_override("outline_size", 2)
-	etiquette.add_theme_font_size_override("font_size", 18)
-	return etiquette
-
-
-func _curseur() -> HSlider:
-	var curseur := HSlider.new()
-	curseur.min_value = 0.0
-	curseur.max_value = 100.0
-	curseur.step = 5.0
-	curseur.custom_minimum_size = Vector2(160, 24)
-	curseur.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	return curseur
-
-
-func _bouton(texte: String) -> Button:
-	var bouton := Button.new()
+func _styliser_bouton(bouton: Button) -> void:
 	Audio.brancher_bouton(bouton)
-	bouton.text = texte
 	bouton.focus_mode = Control.FOCUS_ALL
 	bouton.add_theme_font_size_override("font_size", 17)
 	bouton.add_theme_color_override("font_color", COULEUR_TEXTE)
@@ -328,7 +237,6 @@ func _bouton(texte: String) -> Button:
 	bouton.add_theme_stylebox_override("hover", _style_bouton(Color("#10574B"), COULEUR_BORDURE, false))
 	bouton.add_theme_stylebox_override("pressed", _style_bouton(Color("#0B4037"), COULEUR_BORDURE, false))
 	bouton.add_theme_stylebox_override("focus", _style_bouton(Color("#0E6B57"), Color.WHITE, true))
-	return bouton
 
 
 func _style_bouton(fond: Color, bordure: Color, illumine: bool) -> StyleBoxFlat:
@@ -344,20 +252,4 @@ func _style_bouton(fond: Color, bordure: Color, illumine: bool) -> StyleBoxFlat:
 	if illumine:
 		style.shadow_color = Color(0.0, 1.0, 0.62, 0.6)
 		style.shadow_size = 10
-	return style
-
-
-func _style_panneau() -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.027, 0.227, 0.208, 0.95)
-	style.border_color = COULEUR_BORDURE
-	style.set_border_width_all(2)
-	style.corner_radius_top_left = 24
-	style.corner_radius_top_right = 12
-	style.corner_radius_bottom_right = 24
-	style.corner_radius_bottom_left = 12
-	style.content_margin_left = 32
-	style.content_margin_right = 32
-	style.content_margin_top = 24
-	style.content_margin_bottom = 24
 	return style
