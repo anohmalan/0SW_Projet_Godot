@@ -23,8 +23,6 @@ const TAILLE_APERCU := Vector2(320, 180)
 const IMAGES_AVANT_FIGER := 4
 const COULEUR_TEXTE := Color("#F1F5DF")
 const COULEUR_ACCENT := Color("#00D995")
-const COULEUR_FOND := Color("#073A35")
-const COULEUR_BORDURE := Color("#48A991")
 
 @onready var _cartes: HBoxContainer = %Cartes
 @onready var _retour: Button = %Retour
@@ -43,7 +41,6 @@ func _ready() -> void:
 		_cartes.add_child(carte)
 		if premiere == null and not carte.disabled:
 			premiere = carte
-	_styliser_retour()
 	Audio.brancher_bouton(_retour)
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.3)
@@ -86,11 +83,7 @@ func _creer_carte(niveau: Dictionary, debloque: bool) -> Button:
 	carte.custom_minimum_size = TAILLE_APERCU + Vector2(28, 172)
 	carte.focus_mode = Control.FOCUS_ALL if disponible else Control.FOCUS_NONE
 	carte.disabled = not disponible
-	carte.add_theme_stylebox_override("normal", _style_carte(COULEUR_FOND, COULEUR_BORDURE, false))
-	carte.add_theme_stylebox_override("hover", _style_carte(Color("#10574B"), COULEUR_BORDURE, true))
-	carte.add_theme_stylebox_override("pressed", _style_carte(Color("#0B4037"), COULEUR_BORDURE, false))
-	carte.add_theme_stylebox_override("focus", _style_carte(Color("#0E6B57"), Color.WHITE, true))
-	carte.add_theme_stylebox_override("disabled", _style_carte(Color(0.02, 0.12, 0.11, 0.8), Color(0.2, 0.35, 0.32), false))
+	carte.theme_type_variation = &"CarteNiveau"
 	if disponible:
 		carte.pressed.connect(_lancer_niveau.bind(niveau["scene"]))
 		Audio.brancher_bouton(carte)
@@ -119,8 +112,7 @@ func _texte_progression(identifiant: String) -> String:
 	var texte := "TERMINÉ · Record %s · %d mort%s" % [
 		Progression.formater_temps(float(records.get("meilleur_temps", 0.0))), morts, "s" if morts > 1 else ""]
 	if records.has("meilleur_score"):
-		texte += "
-Meilleur score : %s" % EcranVictoire.formater_points(int(records["meilleur_score"]))
+		texte += "\nMeilleur score : %s" % EcranVictoire.formater_points(int(records["meilleur_score"]))
 	if records.has("etoiles"):
 		texte += " · %d/3 étoiles" % int(records["etoiles"])
 	return texte
@@ -217,34 +209,3 @@ func _etiquette(texte: String, taille: int, couleur: Color) -> Label:
 	etiquette.add_theme_color_override("font_outline_color", Color("#073A32"))
 	etiquette.add_theme_constant_override("outline_size", 3)
 	return etiquette
-
-
-func _styliser_retour() -> void:
-	_retour.focus_mode = Control.FOCUS_ALL
-	_retour.add_theme_font_size_override("font_size", 20)
-	_retour.add_theme_color_override("font_color", COULEUR_TEXTE)
-	_retour.add_theme_color_override("font_hover_color", Color.WHITE)
-	_retour.add_theme_color_override("font_focus_color", Color.WHITE)
-	_retour.add_theme_stylebox_override("normal", _style_carte(COULEUR_FOND, COULEUR_BORDURE, false))
-	_retour.add_theme_stylebox_override("hover", _style_carte(Color("#10574B"), COULEUR_BORDURE, true))
-	_retour.add_theme_stylebox_override("pressed", _style_carte(Color("#0B4037"), COULEUR_BORDURE, false))
-	_retour.add_theme_stylebox_override("focus", _style_carte(COULEUR_ACCENT, Color.WHITE, true))
-
-
-func _style_carte(fond: Color, bordure: Color, illumine: bool) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = fond
-	style.border_color = bordure
-	style.set_border_width_all(2)
-	style.corner_radius_top_left = 18
-	style.corner_radius_top_right = 8
-	style.corner_radius_bottom_right = 18
-	style.corner_radius_bottom_left = 8
-	style.content_margin_left = 18
-	style.content_margin_right = 18
-	style.content_margin_top = 10
-	style.content_margin_bottom = 10
-	if illumine:
-		style.shadow_color = Color(0.0, 1.0, 0.62, 0.6)
-		style.shadow_size = 16
-	return style

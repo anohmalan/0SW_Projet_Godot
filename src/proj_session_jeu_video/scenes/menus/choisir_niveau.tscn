@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b2p50i4i3f33b" path="res://assets/menu/title_wing_left.svg" id="3_aile_g"]
 [ext_resource type="Texture2D" uid="uid://b42yeilng0a0x" path="res://assets/menu/title_wing_right.svg" id="4_aile_d"]
 [ext_resource type="Texture2D" uid="uid://bu84tp008mrje" path="res://assets/menu/icon_back.svg" id="5_icone_retour"]
+[ext_resource type="Theme" path="res://assets/menu/theme_menus.tres" id="6_theme"]
 
 [node name="ChoisirNiveau" type="Control" unique_id=1309609750]
 layout_mode = 3
@@ -13,6 +14,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("6_theme")
 script = ExtResource("1_ecran")
 
 [node name="arriere_plan_menu" parent="." unique_id=1923148101 instance=ExtResource("2_fond")]
@@ -92,6 +94,7 @@ layout_mode = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(180, 52)
 layout_mode = 2
+theme_override_font_sizes/font_size = 20
 text = "Retour"
 icon = ExtResource("5_icone_retour")
 
